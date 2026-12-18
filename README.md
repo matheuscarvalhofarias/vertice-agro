@@ -2,6 +2,8 @@
 
 POC estática de inteligência de crédito rural — originação, análise de risco, compliance socioambiental (ESG) e visualização geoespacial (CAR/talhões).
 
+![TecnologyX Agro — tela de login](docs/screenshot.png)
+
 ## Demo
 
 Acesse a aplicação publicada no GitHub Pages:
