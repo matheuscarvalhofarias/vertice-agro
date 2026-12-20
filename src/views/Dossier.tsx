@@ -268,7 +268,7 @@ export function Dossier({ person, propostas, farmInicial, voltar, novaConsulta, 
               ).map(([titulo, resultado, arquivo]) => (
                 <details className="check-row" key={titulo}>
                   <summary>
-                    <img className="asset-icon" alt="" src={`/assets/${arquivo}`} />
+                    <img className="asset-icon" alt="" src={`assets/${arquivo}`} />
                     <span>{titulo}</span>
                     <b>+</b>
                   </summary>
