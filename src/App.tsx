@@ -25,6 +25,8 @@ export default function App() {
   const [anterior, setAnterior] = useState<View>('home')
   const [person, setPerson] = useState<Produtor>(people[0])
   const [farm, setFarm] = useState(0)
+  const [abaDossie, setAbaDossie] = useState<'overview' | 'farms'>('overview')
+  const [parcelaDossie, setParcelaDossie] = useState<string | null>(null)
   const [propostas, setPropostas] = useState<Proposta[]>(() => {
     try {
       const salvo = JSON.parse(localStorage.getItem('agro-poc-v1') ?? 'null') as { proposals?: Proposta[] } | null
@@ -89,6 +91,19 @@ export default function App() {
     if (!encontrado) return
     setPerson(encontrado)
     setFarm(farmIndex)
+    setAbaDossie('overview')
+    setParcelaDossie(null)
+    setModal(null)
+    irPara('dossier')
+  }
+
+  function abrirPropriedade(personId: string, codigoParcela: string) {
+    const encontrado = people.find((p) => p.id === personId)
+    if (!encontrado) return
+    setPerson(encontrado)
+    setFarm(0)
+    setAbaDossie('farms')
+    setParcelaDossie(codigoParcela)
     setModal(null)
     irPara('dossier')
   }
@@ -154,7 +169,11 @@ export default function App() {
   return (
     <Shell view={view} irPara={irPara} alternarTema={alternarTema} sair={sair}>
       {view === 'home' && (
-        <Home abrirProdutor={abrirProdutor} novaConsulta={() => setModal({ tipo: 'busca' })} />
+        <Home
+          abrirProdutor={abrirProdutor}
+          abrirPropriedade={abrirPropriedade}
+          novaConsulta={() => setModal({ tipo: 'busca' })}
+        />
       )}
       {(view === 'contacts' || view === 'credit') && (
         <Hub
@@ -169,10 +188,12 @@ export default function App() {
       )}
       {view === 'dossier' && (
         <Dossier
-          key={person.id}
+          key={`${person.id}-${parcelaDossie ?? 'geral'}`}
           person={person}
           propostas={propostas}
           farmInicial={farm}
+          abaInicial={abaDossie}
+          parcelaInicial={parcelaDossie}
           voltar={() => irPara(anterior)}
           novaConsulta={() => setModal({ tipo: 'busca' })}
           novaProposta={() => setModal({ tipo: 'nova-proposta' })}

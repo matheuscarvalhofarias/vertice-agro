@@ -4,7 +4,8 @@ import { historicoDePower } from '../src/services/nasaPower'
 import { municipioCorrespondente, normalizar, producaoDeAgregados } from '../src/services/ibge'
 import { distanciaKm, focosDeCsv } from '../src/services/inpe'
 import { dolarDePtax } from '../src/services/ptax'
-import { propriedadesDeGeoJson, urlParcelasSigef } from '../src/services/sigef'
+import { misturarParcelas, propriedadesDeGeoJson, urlParcelasSigef } from '../src/services/sigef'
+import { camadasGeoServer, urlTileWms } from '../src/services/camadas'
 
 const lugar = {
   nome: 'Brazlândia',
@@ -201,5 +202,45 @@ describe('sigef', () => {
     expect(decodeURIComponent(url)).toContain('CQL_FILTER=municipio_id=2928901')
     expect(url).toContain('sortBy=area_hectares+D')
     expect(url).toContain('count=30')
+  })
+
+  it('mistura parcelas de municípios em rodízio respeitando o limite', () => {
+    const grupo = (municipio: string, uf: string, nomes: string[]) => ({
+      municipio,
+      uf,
+      totalMunicipio: nomes.length,
+      parcelas: nomes.map((nome, indice) => ({
+        codigo: `${municipio}-${indice}`,
+        nome,
+        areaHa: 100 - indice,
+        status: 'CERTIFICADA',
+        natureza: 'Particular',
+        centro: [-45, -12] as [number, number],
+        geometria: { type: 'Polygon' as const, coordinates: [] },
+      })),
+    })
+    const misturadas = misturarParcelas(
+      [grupo('São Desidério', 'BA', ['A1', 'A2', 'A3']), grupo('Sorriso', 'MT', ['B1'])],
+      3,
+    )
+    expect(misturadas.map((item) => item.parcela.nome)).toEqual(['A1', 'B1', 'A2'])
+    expect(misturadas[1].municipio).toBe('Sorriso')
+    expect(misturadas[1].uf).toBe('MT')
+    expect(misturarParcelas([], 6)).toEqual([])
+  })
+})
+
+describe('camadas geoserver', () => {
+  it('monta tile WMS transparente em EPSG:3857 para o Mapbox', () => {
+    expect(camadasGeoServer).toHaveLength(5)
+    for (const camada of camadasGeoServer) {
+      const url = urlTileWms(camada)
+      expect(url).toContain('service=WMS')
+      expect(url).toContain('request=GetMap')
+      expect(url).toContain('transparent=true')
+      expect(url).toContain('srs=EPSG%3A3857')
+      expect(url.endsWith('&bbox={bbox-epsg-3857}')).toBe(true)
+      expect(decodeURIComponent(url)).toContain(`layers=${camada.camadas}`)
+    }
   })
 })

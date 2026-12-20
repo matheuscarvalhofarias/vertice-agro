@@ -33,16 +33,18 @@
   --wine-hover: #1e6bf2;
   --wine-light: #e8f7ff;
   --wine-badge: #0e2a5c;
-  --text: #0e1e38;
-  --text-muted: #5a6b85;
-  --muted: #8c9eb5;
-  --line: #edf2f7;
-  --border: #e2e8f0;
+  --text: #0c1a30;
+  --text-muted: #3f4f68;
+  --muted: #5b6b82;
+  --line: #d5dee9;
+  --border: #bcc9da;
   --green: #00bc7d;
   --red: #fb2c36;
   --live: #00e0ff;
-  --bg: #f4f6fa;
-  --card-bg: #ffffff;
+  --bg: #e6ebf2;
+  --card-bg: #fcfdfe;
+  --surface-muted: #eef2f7;
+  --sidebar-bg: #f7f9fc;
   --radius: 16px;
 }
 
@@ -82,8 +84,13 @@ button:disabled {
   cursor: default;
 }
 
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
 input, select, textarea {
-  background: white;
+  background: var(--sidebar-bg);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -122,7 +129,7 @@ a {
 
 .app-sidebar {
   width: 80px;
-  background: #ffffff;
+  background: var(--sidebar-bg);
   border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
@@ -297,7 +304,7 @@ a {
 
 .ticker-bar {
   width: 100%;
-  background: #ffffff;
+  background: var(--card-bg);
   border: 1px solid var(--line);
   border-radius: 14px;
   height: 38px;
@@ -326,7 +333,7 @@ a {
   padding-right: 14px;
   border-right: 1px solid var(--line);
   flex-shrink: 0;
-  background: #ffffff;
+  background: var(--card-bg);
   z-index: 5;
   height: 100%;
 }
@@ -341,7 +348,7 @@ a {
   padding-left: 14px;
   border-left: 1px solid var(--line);
   flex-shrink: 0;
-  background: #ffffff;
+  background: var(--card-bg);
   z-index: 5;
   height: 100%;
 }
@@ -403,7 +410,7 @@ a {
 
 .ticker-quote .quote-price {
   font-weight: 600;
-  color: #101828;
+  color: var(--text);
   font-size: 12px;
 }
 
@@ -460,6 +467,185 @@ a {
   overflow: hidden;
 }
 
+.home-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.disponiveis-card {
+  width: 100%;
+  flex-shrink: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 24px 18px;
+  box-shadow: 0 1px 2px rgba(14, 42, 92, 0.07), 0 10px 28px rgba(14, 42, 92, 0.06);
+  box-sizing: border-box;
+}
+
+.disponiveis-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.disponiveis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.disponivel-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-muted);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.disponivel-item:hover {
+  background: linear-gradient(90deg, rgba(232, 247, 255, 0.7) 0%, rgba(244, 246, 250, 0.5) 100%);
+  border-color: rgba(0, 200, 248, 0.35);
+}
+
+.disponivel-item-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.disponivel-item-topo .recent-item-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.disponivel-item-acao {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0284c7;
+}
+
+.disponiveis-estado {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.camadas-mapa {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 5;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(13, 21, 34, 0.88);
+  color: #f8fafc;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  max-width: 240px;
+}
+
+.camadas-mapa legend {
+  float: left;
+  width: 100%;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.camadas-mapa-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  font-size: 12.5px;
+  line-height: 1.25;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.camadas-mapa-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.camadas-mapa-item input {
+  width: 15px;
+  height: 15px;
+  accent-color: #00c8f8;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.camadas-mapa-cor {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+
+.camadas-mapa-item small {
+  display: block;
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+.dark .recent-tab.active {
+  color: #38bdf8;
+}
+
+.dark .disponiveis-card {
+  background: #0c1830;
+  border: 1px solid rgba(0, 224, 255, 0.18);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.dark .disponivel-item {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark .disponivel-item:hover {
+  background: rgba(0, 200, 248, 0.08);
+  border-color: rgba(0, 200, 248, 0.3);
+}
+
+@media (max-width: 1100px) {
+  .disponiveis-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .home-layout {
+    overflow-y: auto;
+  }
+  .disponiveis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 .tractor-card {
   position: relative;
@@ -469,7 +655,7 @@ a {
   border-radius: 16px;
   overflow: hidden;
   background: #0d1522 url('assets/tractor-clean-card-2x.png') center bottom / cover no-repeat;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 1px 2px rgba(14, 42, 92, 0.07), 0 10px 28px rgba(14, 42, 92, 0.06);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -566,13 +752,13 @@ a {
   width: 100%;
   height: 100%;
   min-height: 0;
-  background: #ffffff;
+  background: var(--card-bg);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 22px 24px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 1px 2px rgba(14, 42, 92, 0.07), 0 10px 28px rgba(14, 42, 92, 0.06);
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -586,7 +772,7 @@ a {
   font-size: 15px;
   line-height: 22px;
   font-weight: 600;
-  color: #101828;
+  color: var(--text);
 }
 
 .recent-subtitle {
@@ -614,18 +800,22 @@ a {
 .recent-search-input {
   width: 100%;
   height: 36px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0 14px 0 36px;
   font-size: 13px;
-  color: #101828;
+  color: var(--text);
   box-sizing: border-box;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
+input::placeholder, textarea::placeholder {
+  color: #71829a;
+}
+
 .recent-search-input:focus {
-  background: #ffffff;
+  background: var(--card-bg);
   border-color: var(--wine);
   outline: none;
 }
@@ -760,7 +950,7 @@ a {
 .recent-item-name {
   font-size: 13px;
   font-weight: 500;
-  color: #101828;
+  color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -792,7 +982,7 @@ a {
   display: flex;
   min-height: 100vh;
   width: 100vw;
-  background: #ffffff;
+  background: var(--card-bg);
   overflow: hidden;
 }
 
@@ -803,7 +993,7 @@ a {
   align-items: center;
   justify-content: center;
   padding: 40px;
-  background: #ffffff;
+  background: var(--card-bg);
 }
 
 .login-form-box {
@@ -930,7 +1120,7 @@ a {
 }
 
 .login-input:focus {
-  background: #ffffff;
+  background: var(--card-bg);
   border-color: var(--tx-blue);
   box-shadow: 0 0 0 3px rgba(0, 200, 248, 0.15);
   outline: none;
@@ -1041,7 +1231,7 @@ button.outline {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #ffffff;
+  background: var(--card-bg);
   color: #334155;
   font-size: 12.5px;
   font-weight: 600;
@@ -1087,8 +1277,8 @@ button.text-link:hover {
 }
 
 .badge.green {
-  background: #ecfdf5;
-  color: #059669;
+  background: #d9f5e8;
+  color: #047857;
   border: 1px solid rgba(16, 185, 129, 0.25);
 }
 
@@ -1100,7 +1290,7 @@ button.text-link:hover {
 
 
 dialog {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 20px;
   box-shadow: 0 25px 70px rgba(14, 42, 92, 0.25), 0 10px 30px rgba(0, 0, 0, 0.08);
   padding: 26px 28px;
@@ -1108,7 +1298,7 @@ dialog {
   color: var(--text);
   max-height: 88vh;
   overflow-y: auto;
-  background: #ffffff;
+  background: var(--card-bg);
   position: fixed;
   inset: 0;
   margin: auto;
@@ -1185,7 +1375,7 @@ dialog textarea {
   border-radius: 10px;
   padding: 10px 14px;
   font-size: 13.5px;
-  color: #101828;
+  color: var(--text);
   outline: none;
   transition: all 0.15s ease;
   font-family: inherit;
@@ -1194,7 +1384,7 @@ dialog textarea {
 dialog input:focus,
 dialog select:focus,
 dialog textarea:focus {
-  background: #ffffff;
+  background: var(--card-bg);
   border-color: var(--tx-blue);
   box-shadow: 0 0 0 3px rgba(0, 200, 248, 0.18);
 }
@@ -1340,7 +1530,7 @@ dialog textarea {
   align-items: center;
   justify-content: space-between;
   padding: 8px 14px;
-  background: #ffffff;
+  background: var(--card-bg);
   border: 1px solid var(--line);
   border-radius: 14px;
   margin-bottom: 8px;
@@ -1461,7 +1651,7 @@ dialog textarea {
   display: flex;
   align-items: center;
   gap: 4px;
-  background: #ffffff;
+  background: var(--card-bg);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 4px 6px;
@@ -1528,13 +1718,13 @@ dialog textarea {
   max-width: 460px;
   flex-shrink: 0;
   height: 100%;
-  background: #ffffff;
+  background: var(--card-bg);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 16px 18px;
   box-sizing: border-box;
   overflow-y: auto;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 1px 2px rgba(14, 42, 92, 0.07), 0 10px 28px rgba(14, 42, 92, 0.06);
   display: flex;
   flex-direction: column;
 }
@@ -1689,7 +1879,7 @@ dialog textarea {
   padding: 3px 10px;
   border-radius: 8px;
   border: 1px solid #d0d5dd;
-  background: #ffffff;
+  background: var(--card-bg);
   font-size: 12px;
   font-weight: 600;
   color: #1e293b;
@@ -1856,7 +2046,7 @@ dialog textarea {
   border-radius: 10px;
   padding: 9px 12px;
   margin-bottom: 6px;
-  background: #ffffff;
+  background: var(--card-bg);
   font-size: 12px;
   transition: all 0.15s ease;
 }
@@ -1911,7 +2101,7 @@ dialog textarea {
 .farm-card {
   width: 100%;
   text-align: left;
-  background: #ffffff;
+  background: var(--card-bg);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 12px 14px;
@@ -2039,7 +2229,7 @@ dialog textarea {
   align-items: center;
   justify-content: space-between;
   padding: 10px 12px;
-  background: #ffffff;
+  background: var(--card-bg);
   border: 1px solid var(--line);
   border-radius: 10px;
   margin-top: 8px;
@@ -2121,7 +2311,7 @@ dialog textarea {
   background: #e2e8f0;
   border-radius: 16px;
   border: 1px solid var(--line);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 1px 2px rgba(14, 42, 92, 0.07), 0 10px 28px rgba(14, 42, 92, 0.06);
   position: relative;
   overflow: hidden;
 }
@@ -2137,7 +2327,7 @@ dialog textarea {
 
 .detail-map .map-style,
 .detail-map .map-boundaries {
-  background: #ffffff;
+  background: var(--card-bg);
   color: #1e293b;
   border: 1px solid #d0d5dd;
   border-radius: 8px;
@@ -2228,7 +2418,7 @@ dialog textarea {
 .contacts-header-title {
   font-size: 21px;
   font-weight: 700;
-  color: #101828;
+  color: var(--text);
   margin: 0 0 3px 0;
   letter-spacing: -0.02em;
 }
@@ -2273,7 +2463,7 @@ dialog textarea {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #ffffff;
+  background: var(--card-bg);
   color: #344054;
   border: 1px solid #d0d5dd;
   border-radius: 10px;
@@ -2288,7 +2478,7 @@ dialog textarea {
 .btn-action-secondary:hover {
   background: #f8fafc;
   border-color: #98a2b3;
-  color: #101828;
+  color: var(--text);
 }
 
 
@@ -2301,7 +2491,7 @@ dialog textarea {
 }
 
 .kpi-card {
-  background: #ffffff;
+  background: var(--card-bg);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 12px 16px;
@@ -2383,14 +2573,14 @@ dialog textarea {
 
 
 .contacts-table-card {
-  background: #ffffff;
+  background: var(--card-bg);
   border: 1px solid var(--line);
   border-radius: 16px;
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 1px 2px rgba(14, 42, 92, 0.07), 0 10px 28px rgba(14, 42, 92, 0.06);
   overflow: hidden;
 }
 
@@ -2400,7 +2590,7 @@ dialog textarea {
   justify-content: space-between;
   padding: 10px 16px;
   border-bottom: 1px solid var(--line);
-  background: #ffffff;
+  background: var(--card-bg);
   gap: 16px;
   flex-shrink: 0;
 }
@@ -2434,7 +2624,7 @@ dialog textarea {
 }
 
 .contacts-tab-btn.active {
-  background: #ffffff;
+  background: var(--card-bg);
   color: #0e2a5c;
   font-weight: 600;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
@@ -2486,7 +2676,7 @@ dialog textarea {
 }
 
 .contacts-search-input:focus {
-  background: #ffffff;
+  background: var(--card-bg);
   border-color: var(--tx-blue);
   box-shadow: 0 0 0 3px rgba(0, 200, 248, 0.14);
 }
@@ -2500,7 +2690,7 @@ dialog textarea {
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
-  background: #ffffff;
+  background: var(--card-bg);
   border: 1px solid #e2e8f0;
   color: #475569;
   cursor: pointer;
@@ -3083,6 +3273,8 @@ html.dark {
   --wine-light: rgba(0, 200, 248, 0.12);
   --tx-tint: rgba(0, 200, 248, 0.12);
   --tx-tint-border: rgba(0, 200, 248, 0.35);
+  --surface-muted: #0a1526;
+  --sidebar-bg: #050b16;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -3100,6 +3292,8 @@ html.dark {
     --wine-light: rgba(0, 200, 248, 0.12);
     --tx-tint: rgba(0, 200, 248, 0.12);
     --tx-tint-border: rgba(0, 200, 248, 0.35);
+    --surface-muted: #0a1526;
+    --sidebar-bg: #050b16;
   }
 }
 

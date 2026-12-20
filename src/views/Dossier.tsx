@@ -27,15 +27,17 @@ interface Props {
   person: Produtor
   propostas: Proposta[]
   farmInicial: number
+  abaInicial?: Aba
+  parcelaInicial?: string | null
   voltar: () => void
   novaConsulta: () => void
   novaProposta: () => void
   analisarProposta: (proposta: Proposta) => void
 }
 
-export function Dossier({ person, propostas, farmInicial, voltar, novaConsulta, novaProposta, analisarProposta }: Props) {
-  const [aba, setAba] = useState<Aba>('overview')
-  const [selecionada, setSelecionada] = useState<string | null>(null)
+export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaInicial, voltar, novaConsulta, novaProposta, analisarProposta }: Props) {
+  const [aba, setAba] = useState<Aba>(abaInicial ?? 'overview')
+  const [selecionada, setSelecionada] = useState<string | null>(parcelaInicial ?? null)
   const sigef = useAsync(
     () => buscarPropriedadesSigef({ nome: person.city, uf: person.state }),
     [person.city, person.state],

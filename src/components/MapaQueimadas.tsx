@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import mapboxgl from 'mapbox-gl'
 import type { Feature, FeatureCollection, Point, Polygon } from 'geojson'
 import 'mapbox-gl/dist/mapbox-gl.css'
 import type { Lugar, ParcelaSigef, Queimadas } from '../types'
 import { useAsync } from '../hooks/useAsync'
 import { buscarQueimadas } from '../services/inpe'
+import { camadasGeoServer, urlTileWms } from '../services/camadas'
 
 const TOKEN_MAPBOX = import.meta.env.VITE_MAPBOX_TOKEN as string | undefined
 const RAIO_KM = 100
@@ -195,6 +196,45 @@ function destacar(mapa: mapboxgl.Map, codigo: string | null) {
   ])
 }
 
+function montarCamadasGeoServer(mapa: mapboxgl.Map, ativas: Set<string>) {
+  for (const camada of camadasGeoServer) {
+    if (mapa.getSource(`wms-${camada.id}`)) continue
+    mapa.addSource(`wms-${camada.id}`, {
+      type: 'raster',
+      tiles: [urlTileWms(camada)],
+      tileSize: 256,
+    })
+    mapa.addLayer(
+      {
+        id: `wms-${camada.id}`,
+        type: 'raster',
+        source: `wms-${camada.id}`,
+        layout: { visibility: ativas.has(camada.id) ? 'visible' : 'none' },
+        paint: { 'raster-opacity': 0.75 },
+      },
+      'raio-preenchimento',
+    )
+  }
+}
+
+function aplicarCamadasGeoServer(mapa: mapboxgl.Map, ativas: Set<string>) {
+  for (const camada of camadasGeoServer) {
+    if (!mapa.getLayer(`wms-${camada.id}`)) continue
+    mapa.setLayoutProperty(
+      `wms-${camada.id}`,
+      'visibility',
+      ativas.has(camada.id) ? 'visible' : 'none',
+    )
+  }
+}
+
+function voarParaParcela(mapa: mapboxgl.Map, parcelas: ParcelaSigef[], codigo: string | null) {
+  if (!codigo) return
+  const parcela = parcelas.find((item) => item.codigo === codigo)
+  if (!parcela) return
+  mapa.flyTo({ center: parcela.centro, zoom: 10, duration: 900 })
+}
+
 interface PropsMapa {
   lugar: Lugar
   parcelas: ParcelaSigef[]
@@ -209,11 +249,13 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa)
   )
   const mapaRef = useRef<HTMLDivElement>(null)
   const instanciaRef = useRef<mapboxgl.Map | null>(null)
-  const dadosRef = useRef<{ lugar: Lugar; queimadas: Queimadas; parcelas: ParcelaSigef[]; destacada: string | null } | null>(null)
+  const [camadasAtivas, setCamadasAtivas] = useState<Set<string>>(new Set())
+  const camadasRef = useRef<Set<string>>(new Set())
+  const dadosRef = useRef<{ lugar: Lugar; queimadas: Queimadas; parcelas: ParcelaSigef[]; destacada: string | null; foco: string | null } | null>(null)
 
   useEffect(() => {
     if (estado.status !== 'pronto' || !mapaRef.current || !TOKEN_MAPBOX) return
-    dadosRef.current = { lugar, queimadas: estado.dados, parcelas, destacada }
+    dadosRef.current = { lugar, queimadas: estado.dados, parcelas, destacada, foco }
     if (instanciaRef.current) {
       if (instanciaRef.current.isStyleLoaded()) {
         atualizar(instanciaRef.current, lugar, estado.dados, parcelas)
@@ -234,7 +276,9 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa)
     mapa.on('load', () => {
       if (dadosRef.current) {
         montarCamadas(mapa, dadosRef.current.lugar, dadosRef.current.queimadas, dadosRef.current.parcelas)
+        montarCamadasGeoServer(mapa, camadasRef.current)
         destacar(mapa, dadosRef.current.destacada)
+        voarParaParcela(mapa, dadosRef.current.parcelas, dadosRef.current.foco)
       }
     })
     mapa.on('click', 'focos', (evento) => {
@@ -278,14 +322,12 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa)
         mapa.getCanvas().style.cursor = ''
       })
     }
-  }, [estado, lugar, parcelas, destacada])
+  }, [estado, lugar, parcelas, destacada, foco])
 
   useEffect(() => {
     const mapa = instanciaRef.current
     if (!mapa || !foco) return
-    const parcela = parcelas.find((item) => item.codigo === foco)
-    if (!parcela) return
-    mapa.flyTo({ center: parcela.centro, zoom: 10, duration: 900 })
+    voarParaParcela(mapa, parcelas, foco)
   }, [foco, parcelas])
 
   useEffect(
@@ -296,8 +338,21 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa)
     [],
   )
 
+  function alternarCamada(id: string) {
+    const novas = new Set(camadasRef.current)
+    if (novas.has(id)) {
+      novas.delete(id)
+    } else {
+      novas.add(id)
+    }
+    camadasRef.current = novas
+    setCamadasAtivas(novas)
+    const mapa = instanciaRef.current
+    if (mapa) aplicarCamadasGeoServer(mapa, novas)
+  }
+
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', padding: '16px 16px 52px', background: '#ffffff', boxSizing: 'border-box' }}>
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', padding: '16px 16px 52px', background: 'var(--card-bg)', boxSizing: 'border-box' }}>
       <h2 className="section-title left">Focos de queimada hoje · raio de 100 km</h2>
       {estado.status === 'carregando' && <p>Carregando focos do INPE…</p>}
       {estado.status === 'erro' && <p>Fonte indisponível agora: {estado.mensagem}</p>}
@@ -313,13 +368,37 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa)
               ? ` · o mais próximo a ${estado.dados.maisProximoKm.toFixed(0)} km`
               : ' · nenhum no raio, boa notícia'}
           </p>
-          <div
-            ref={mapaRef}
-            style={{ flex: 1, minHeight: 280, width: '100%', borderRadius: 12, overflow: 'hidden', marginTop: 8 }}
-            aria-label="Mapa de focos de queimada"
-          />
+          <div style={{ position: 'relative', flex: 1, minHeight: 280, marginTop: 8 }}>
+            <div
+              ref={mapaRef}
+              style={{ position: 'absolute', inset: 0, borderRadius: 12, overflow: 'hidden' }}
+              aria-label="Mapa de focos de queimada"
+            />
+            <fieldset className="camadas-mapa">
+              <legend>Camadas GeoServer</legend>
+              {camadasGeoServer.map((camada) => (
+                <label key={camada.id} className="camadas-mapa-item">
+                  <input
+                    type="checkbox"
+                    checked={camadasAtivas.has(camada.id)}
+                    onChange={() => alternarCamada(camada.id)}
+                  />
+                  <span
+                    className="camadas-mapa-cor"
+                    style={{ background: camada.cor }}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {camada.nome}
+                    <small>{camada.fonte}</small>
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+          </div>
           <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8 }}>
-            Fonte: INPE Queimadas (focos) · SIGEF/INCRA (polígonos verdes das parcelas) · mapa Mapbox dark
+            Fonte: INPE Queimadas (focos) · SIGEF/INCRA (polígonos verdes das parcelas) ·
+            camadas WMS públicas (INPE/TerraBrasilis e ICMBio/INDE) · mapa Mapbox dark
           </p>
         </div>
       )}

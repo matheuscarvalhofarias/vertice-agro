@@ -1,5 +1,5 @@
 import type { MultiPolygon, Polygon, Position } from 'geojson'
-import type { Lugar, ParcelaSigef, PropriedadesSigef } from '../types'
+import type { Lugar, ParcelaSigef, PropriedadeDisponivel, PropriedadesSigef } from '../types'
 import { buscarJson } from './http'
 import { buscarMunicipioIbge } from './ibge'
 
@@ -114,4 +114,20 @@ export async function buscarPropriedadesSigef(
     60 * 60_000,
   )
   return propriedadesDeGeoJson(resposta, municipio.nome, lugar.uf)
+}
+
+export function misturarParcelas(
+  grupos: PropriedadesSigef[],
+  limiteTotal: number,
+): PropriedadeDisponivel[] {
+  const misturadas: PropriedadeDisponivel[] = []
+  const maiorGrupo = Math.max(0, ...grupos.map((grupo) => grupo.parcelas.length))
+  for (let indice = 0; indice < maiorGrupo && misturadas.length < limiteTotal; indice += 1) {
+    for (const grupo of grupos) {
+      const parcela = grupo.parcelas[indice]
+      if (!parcela || misturadas.length >= limiteTotal) continue
+      misturadas.push({ municipio: grupo.municipio, uf: grupo.uf, parcela })
+    }
+  }
+  return misturadas
 }

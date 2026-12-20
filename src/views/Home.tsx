@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { IconeBusca } from '../components/Icones'
+import { PropriedadesDisponiveis } from '../components/PropriedadesDisponiveis'
 import { recentContacts, recentProperties } from '../data/poc'
 
 interface Props {
   abrirProdutor: (personId: string, farmIndex?: number) => void
+  abrirPropriedade: (personId: string, codigoParcela: string) => void
   novaConsulta: () => void
 }
 
-export function Home({ abrirProdutor, novaConsulta }: Props) {
+export function Home({ abrirProdutor, abrirPropriedade, novaConsulta }: Props) {
   const [aba, setAba] = useState<'properties' | 'contacts'>('properties')
   const [filtro, setFiltro] = useState('')
   const termo = filtro.toLowerCase().trim()
@@ -19,6 +21,7 @@ export function Home({ abrirProdutor, novaConsulta }: Props) {
   )
   const isProps = aba === 'properties'
   return (
+    <div className="home-layout">
     <div className="home-dashboard-grid">
       <section className="tractor-card">
         <div className="tractor-card-overlay" />
@@ -41,10 +44,10 @@ export function Home({ abrirProdutor, novaConsulta }: Props) {
       </section>
       <section className="recent-card">
         <div className="recent-header">
-          <h2 className="recent-title" style={{ fontSize: 15.2, lineHeight: '22.8px', fontWeight: 600, color: '#101828' }}>
+          <h2 className="recent-title" style={{ fontSize: 15.2, lineHeight: '22.8px', fontWeight: 600, color: 'var(--text)' }}>
             Consultas recentes
           </h2>
-          <p className="recent-subtitle" style={{ fontSize: 12, color: '#99a1af' }}>
+          <p className="recent-subtitle" style={{ fontSize: 12, color: 'var(--muted)' }}>
             Últimas consultas realizadas · dados de demonstração (POC)
           </p>
         </div>
@@ -71,7 +74,7 @@ export function Home({ abrirProdutor, novaConsulta }: Props) {
               style={
                 isProps
                   ? { background: '#e8f7ff', color: '#0284c7', border: '1px solid rgba(0, 200, 248, 0.25)' }
-                  : { background: '#f3f4f6', color: '#99a1af' }
+                  : { background: 'var(--surface-muted)', color: 'var(--muted)' }
               }
             >
               {recentProperties.length}
@@ -85,7 +88,7 @@ export function Home({ abrirProdutor, novaConsulta }: Props) {
               style={
                 !isProps
                   ? { background: '#e8f7ff', color: '#0284c7', border: '1px solid rgba(0, 200, 248, 0.25)' }
-                  : { background: '#f3f4f6', color: '#99a1af' }
+                  : { background: 'var(--surface-muted)', color: 'var(--muted)' }
               }
             >
               {recentContacts.length}
@@ -104,13 +107,13 @@ export function Home({ abrirProdutor, novaConsulta }: Props) {
                       <img src="assets/figma_3732_7131.svg" alt="" style={{ width: 16, height: 16 }} />
                     </div>
                     <div className="recent-item-info">
-                      <strong className="recent-item-name" style={{ fontSize: 14, fontWeight: 500, color: '#101828' }}>{p.name}</strong>
-                      <span className="recent-item-meta" style={{ fontSize: 12, color: '#6a7282' }}>
+                      <strong className="recent-item-name" style={{ fontSize: 14, fontWeight: 500, color: 'var(--text)' }}>{p.name}</strong>
+                      <span className="recent-item-meta" style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                         {p.location} · {p.area}
                       </span>
                     </div>
                   </div>
-                  <span className="recent-item-date" style={{ fontSize: 12, color: '#99a1af' }}>{p.date}</span>
+                  <span className="recent-item-date" style={{ fontSize: 12, color: 'var(--muted)' }}>{p.date}</span>
                 </button>
               ))
             ))}
@@ -125,18 +128,20 @@ export function Home({ abrirProdutor, novaConsulta }: Props) {
                       <img src="assets/figma_3732_7121.svg" alt="" style={{ width: 16, height: 16 }} />
                     </div>
                     <div className="recent-item-info">
-                      <strong className="recent-item-name" style={{ fontSize: 14, fontWeight: 500, color: '#101828' }}>{c.name}</strong>
-                      <span className="recent-item-meta" style={{ fontSize: 12, color: '#6a7282' }}>
+                      <strong className="recent-item-name" style={{ fontSize: 14, fontWeight: 500, color: 'var(--text)' }}>{c.name}</strong>
+                      <span className="recent-item-meta" style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                         {c.location} · {c.area}
                       </span>
                     </div>
                   </div>
-                  <span className="recent-item-date" style={{ fontSize: 12, color: '#99a1af' }}>{c.date}</span>
+                  <span className="recent-item-date" style={{ fontSize: 12, color: 'var(--muted)' }}>{c.date}</span>
                 </button>
               ))
             ))}
         </div>
       </section>
+    </div>
+    <PropriedadesDisponiveis abrirPropriedade={abrirPropriedade} />
     </div>
   )
 }

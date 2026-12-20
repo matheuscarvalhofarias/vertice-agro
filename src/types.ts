@@ -100,3 +100,9 @@ export interface PropriedadesSigef {
   totalMunicipio: number
   parcelas: ParcelaSigef[]
 }
+
+export interface PropriedadeDisponivel {
+  municipio: string
+  uf: string
+  parcela: ParcelaSigef
+}
