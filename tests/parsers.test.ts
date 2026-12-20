@@ -4,6 +4,7 @@ import { historicoDePower } from '../src/services/nasaPower'
 import { municipioCorrespondente, normalizar, producaoDeAgregados } from '../src/services/ibge'
 import { distanciaKm, focosDeCsv } from '../src/services/inpe'
 import { dolarDePtax } from '../src/services/ptax'
+import { propriedadesDeGeoJson, urlParcelasSigef } from '../src/services/sigef'
 
 const lugar = {
   nome: 'Brazlândia',
@@ -139,5 +140,66 @@ describe('ptax', () => {
 
   it('sem cotação lança erro honesto', () => {
     expect(() => dolarDePtax({ value: [] })).toThrow()
+  })
+})
+
+describe('sigef', () => {
+  const resposta = {
+    numberMatched: 1752,
+    features: [
+      {
+        properties: {
+          nome_area: 'Fazenda Indiana - PARTE 1',
+          area_hectares: 19770.3969,
+          status: 'CERTIFICADA',
+          natureza: 'Particular',
+          parcela_codigo: 'abc-123',
+        },
+        geometry: {
+          type: 'MultiPolygon',
+          coordinates: [[[[-45.9, -13.0], [-45.7, -13.0], [-45.7, -12.8], [-45.9, -13.0]]]],
+        },
+      },
+      {
+        properties: { nome_area: '  ', area_hectares: null, status: '', natureza: null },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[[-44.8, -12.9], [-44.6, -12.9], [-44.6, -12.7], [-44.8, -12.9]]],
+        },
+      },
+      {
+        properties: { nome_area: 'Sem geometria', area_hectares: 10 },
+        geometry: null,
+      },
+      {
+        properties: { nome_area: 'Ponto solto', area_hectares: 5 },
+        geometry: { type: 'Point', coordinates: [-45, -12] },
+      },
+    ],
+  }
+
+  it('mapeia parcelas reais, descarta inválidas e ordena por área', () => {
+    const resultado = propriedadesDeGeoJson(resposta, 'São Desidério', 'BA')
+    expect(resultado.totalMunicipio).toBe(1752)
+    expect(resultado.parcelas).toHaveLength(2)
+    expect(resultado.parcelas[0].nome).toBe('Fazenda Indiana - PARTE 1')
+    expect(resultado.parcelas[0].areaHa).toBeCloseTo(19770.3969)
+    expect(resultado.parcelas[0].centro).toEqual([-45.8, -12.9])
+    expect(resultado.parcelas[1].nome).toBe('Parcela sem denominação')
+    expect(resultado.parcelas[1].areaHa).toBeNull()
+    expect(resultado.parcelas[1].status).toBe('Não informado')
+  })
+
+  it('resposta sem features lança erro honesto', () => {
+    expect(() => propriedadesDeGeoJson({}, 'X', 'BA')).toThrow()
+  })
+
+  it('url do WFS filtra por município e pede as maiores', () => {
+    const url = urlParcelasSigef(2928901, 30)
+    expect(url).toContain('geoportal.incra.gov.br/geoserver/wfs')
+    expect(decodeURIComponent(url)).toContain('typeNames=geonode:sigef_geo')
+    expect(decodeURIComponent(url)).toContain('CQL_FILTER=municipio_id=2928901')
+    expect(url).toContain('sortBy=area_hectares+D')
+    expect(url).toContain('count=30')
   })
 })

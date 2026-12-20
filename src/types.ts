@@ -1,3 +1,5 @@
+import type { MultiPolygon, Polygon } from 'geojson'
+
 export interface Lugar {
   nome: string
   uf: string
@@ -80,4 +82,21 @@ export interface Dolar {
   venda: number
   variacaoPct: number | null
   dataHora: string
+}
+
+export interface ParcelaSigef {
+  codigo: string
+  nome: string
+  areaHa: number | null
+  status: string
+  natureza: string
+  centro: [number, number]
+  geometria: Polygon | MultiPolygon
+}
+
+export interface PropriedadesSigef {
+  municipio: string
+  uf: string
+  totalMunicipio: number
+  parcelas: ParcelaSigef[]
 }

@@ -76,7 +76,9 @@ export function producaoDeAgregados(resposta: RespostaAgregado[], cultura: strin
   return { municipio, cultura, anos }
 }
 
-export async function buscarProducao(lugar: Lugar, culturaId: number): Promise<Producao> {
+export async function buscarMunicipioIbge(
+  lugar: Pick<Lugar, 'nome' | 'uf'>,
+): Promise<MunicipioIbge> {
   if (!lugar.uf) throw new Error('Não identifiquei a UF deste lugar')
   const municipios = await buscarJson<MunicipioIbge[]>(
     `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${lugar.uf}/municipios`,
@@ -84,6 +86,11 @@ export async function buscarProducao(lugar: Lugar, culturaId: number): Promise<P
   )
   const municipio = municipioCorrespondente(municipios, lugar.nome)
   if (!municipio) throw new Error(`${lugar.nome} não é município do IBGE`)
+  return municipio
+}
+
+export async function buscarProducao(lugar: Lugar, culturaId: number): Promise<Producao> {
+  const municipio = await buscarMunicipioIbge(lugar)
   const cultura = CULTURAS.find((c) => c.id === culturaId)?.nome ?? ''
   const url =
     `https://servicodados.ibge.gov.br/api/v3/agregados/5457/periodos/-10` +

@@ -4,6 +4,7 @@ import { IconeBusca } from '../components/Icones'
 import { money, num, type Produtor, type Proposta } from '../data/poc'
 import { useAsync } from '../hooks/useAsync'
 import { buscarLugares } from '../services/openMeteo'
+import { buscarPropriedadesSigef } from '../services/sigef'
 
 const ModuloQueimadas = lazy(() =>
   import('../components/MapaQueimadas').then((modulo) => ({ default: modulo.ModuloQueimadas })),
@@ -14,7 +15,7 @@ const abas = [
   { id: 'clima', label: 'Clima & Safra' },
   { id: 'contact', label: 'Dados Cadastrais' },
   { id: 'check', label: 'Agrocheck' },
-  { id: 'farms', label: 'Propriedades', count: true },
+  { id: 'farms', label: 'Propriedades' },
   { id: 'files', label: 'Arquivos' },
   { id: 'financial', label: 'Análise de Crédito' },
   { id: 'history', label: 'Histórico' },
@@ -34,7 +35,13 @@ interface Props {
 
 export function Dossier({ person, propostas, farmInicial, voltar, novaConsulta, novaProposta, analisarProposta }: Props) {
   const [aba, setAba] = useState<Aba>('overview')
-  const [farm, setFarm] = useState(farmInicial)
+  const [selecionada, setSelecionada] = useState<string | null>(null)
+  const sigef = useAsync(
+    () => buscarPropriedadesSigef({ nome: person.city, uf: person.state }),
+    [person.city, person.state],
+  )
+  const parcelas = sigef.status === 'pronto' ? sigef.dados.parcelas : []
+  const destacada = selecionada ?? parcelas[farmInicial]?.codigo ?? null
   const [ano, setAno] = useState('2026')
   const [monitorando, setMonitorando] = useState(false)
   const isGoodScore = person.score >= 75
@@ -120,7 +127,7 @@ export function Dossier({ person, propostas, farmInicial, voltar, novaConsulta, 
                   <b>Email:</b> contato{person.id.slice(-1)}@verticeagro.com.br
                 </p>
                 <p>
-                  <b>Área Georreferenciada:</b> {num(person.area)} ha ({person.farms} propriedades)
+                  <b>Área total (POC):</b> {num(person.area)} ha ({person.farms} propriedades demonstrativas)
                 </p>
               </div>
               <h2 className="section-title">Score de Risco</h2>
@@ -273,39 +280,65 @@ export function Dossier({ person, propostas, farmInicial, voltar, novaConsulta, 
           {aba === 'farms' && (
             <div>
               <h2 className="section-title left">
-                Propriedades vinculadas <span>{person.farms}</span>
+                Propriedades reais do município{' '}
+                {sigef.status === 'pronto' && <span>{num(sigef.dados.totalMunicipio)}</span>}
               </h2>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 12 }}>
-                Área total: {num(person.area)} ha
-              </p>
-              {Array.from({ length: person.farms }, (_, i) => (
-                <button key={i} className={`farm-card ${farm === i ? 'chosen' : ''}`} onClick={() => setFarm(i)}>
-                  <span>
-                    <strong>
-                      Fazenda{' '}
-                      {person.id === 'DEMO-001' ? 'Horizonte' : person.id === 'DEMO-002' ? 'Boa Vista' : 'Vale do Sol'}{' '}
-                      {['I', 'II', 'III', 'IV'][i]}
-                    </strong>
-                    <span className="badge green">CAR ativo</span>
-                  </span>
-                  <p>
-                    {person.city} / {person.state}
+              {sigef.status === 'carregando' && (
+                <p>Buscando parcelas certificadas no SIGEF/INCRA…</p>
+              )}
+              {sigef.status === 'erro' && (
+                <p>Fonte indisponível agora: {sigef.mensagem}</p>
+              )}
+              {sigef.status === 'pronto' && sigef.dados.parcelas.length === 0 && (
+                <p>
+                  Nenhuma parcela certificada no SIGEF/INCRA para {person.city} / {person.state}.
+                </p>
+              )}
+              {sigef.status === 'pronto' && sigef.dados.parcelas.length > 0 && (
+                <>
+                  <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 12 }}>
+                    Parcelas certificadas no SIGEF/INCRA em {sigef.dados.municipio} /{' '}
+                    {sigef.dados.uf}: {num(sigef.dados.totalMunicipio)} no município, mostrando
+                    as {sigef.dados.parcelas.length} maiores. O INCRA não publica o dono da
+                    parcela (LGPD), então elas não comprovam vínculo com o produtor da POC.
+                    Clique numa parcela para ver o polígono no mapa.
                   </p>
-                  <dl className="details" style={{ margin: '4px 0 10px' }}>
-                    <div>
-                      <dt>Área estimada</dt>
-                      <dd>{num(Math.round(person.area / person.farms))} ha</dd>
-                    </div>
-                    <div>
-                      <dt>Cultura</dt>
-                      <dd>{i % 2 ? 'Milho' : 'Soja'}</dd>
-                    </div>
-                  </dl>
-                  <small>
-                    CAR: DEMO-{person.state}-0000{i + 1}
-                  </small>
-                </button>
-              ))}
+                  {sigef.dados.parcelas.map((parcela, indice) => (
+                    <button
+                      key={parcela.codigo}
+                      className={`farm-card ${destacada === parcela.codigo ? 'chosen' : ''}`}
+                      onClick={() => setSelecionada(parcela.codigo)}
+                    >
+                      <span>
+                        <strong>{parcela.nome}</strong>
+                        <span
+                          className={`badge ${/CERTIFICADA|REGISTRADA/.test(parcela.status) ? 'green' : ''}`}
+                        >
+                          {parcela.status}
+                        </span>
+                      </span>
+                      <p>
+                        {sigef.dados.municipio} / {sigef.dados.uf} · {parcela.natureza}
+                      </p>
+                      <dl className="details" style={{ margin: '4px 0 10px' }}>
+                        <div>
+                          <dt>Área certificada</dt>
+                          <dd>
+                            {parcela.areaHa != null
+                              ? `${num(Math.round(parcela.areaHa))} ha`
+                              : 'Não informada'}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Posição na lista</dt>
+                          <dd>{indice + 1}ª maior do município</dd>
+                        </div>
+                      </dl>
+                      <small>Parcela SIGEF {parcela.codigo.slice(0, 8)}…</small>
+                    </button>
+                  ))}
+                </>
+              )}
             </div>
           )}
           {aba === 'files' && (
@@ -417,7 +450,7 @@ export function Dossier({ person, propostas, farmInicial, voltar, novaConsulta, 
         <section className="detail-map live-map-shell">
           {lugar.status === 'pronto' ? (
             <Suspense fallback={<div className="map-status">Carregando mapa interativo…</div>}>
-              <ModuloQueimadas lugar={lugar.dados} />
+              <ModuloQueimadas lugar={lugar.dados} parcelas={parcelas} destacada={destacada} foco={selecionada} />
             </Suspense>
           ) : (
             <div className="map-status" role="status">
@@ -429,7 +462,9 @@ export function Dossier({ person, propostas, farmInicial, voltar, novaConsulta, 
               {person.city} / {person.state}
             </span>
             <span>
-              {person.farms} propriedades · {num(person.area)} ha
+              {sigef.status === 'pronto'
+                ? `${num(sigef.dados.totalMunicipio)} parcelas SIGEF no município`
+                : 'Parcelas SIGEF/INCRA'}
             </span>
           </div>
         </section>
