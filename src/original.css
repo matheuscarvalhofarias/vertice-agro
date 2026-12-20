@@ -468,7 +468,7 @@ a {
   min-height: 0;
   border-radius: 16px;
   overflow: hidden;
-  background: #0d1522 url('/assets/tractor-clean-card-2x.png') center bottom / cover no-repeat;
+  background: #0d1522 url('assets/tractor-clean-card-2x.png') center bottom / cover no-repeat;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
   display: flex;
   flex-direction: column;
@@ -1003,7 +1003,7 @@ a {
 
 .login-right-panel {
   flex: 1;
-  background: url('/assets/login-hero-2x.jpg') center/cover no-repeat;
+  background: url('assets/login-hero-2x.jpg') center/cover no-repeat;
   min-height: 100vh;
 }
 

@@ -12,7 +12,7 @@ export function Login({ entrar, alternarTema }: { entrar: () => void; alternarTe
       <div className="login-left-panel">
         <div className="login-form-box">
           <div className="login-logo-container">
-            <img src="/assets/tx-logo-assinatura.svg" alt="TecnologyX" className="login-brand-img" />
+            <img src="assets/tx-logo-assinatura.svg" alt="TecnologyX" className="login-brand-img" />
           </div>
           <form
             className="login-form"

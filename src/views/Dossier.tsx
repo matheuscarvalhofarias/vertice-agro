@@ -161,28 +161,28 @@ export function Dossier({ person, propostas, farmInicial, voltar, novaConsulta, 
               </div>
               <div className="environment-stats">
                 <div>
-                  <img src="/assets/dossier-5dba2.svg" alt="" />
+                  <img src="assets/dossier-5dba2.svg" alt="" />
                   <strong>{ano === '2026' ? '0,00 ha' : '1,20 ha'}</strong>
                   <span>Área desmatada</span>
                 </div>
                 <div>
-                  <img src="/assets/dossier-afab8.png" alt="" />
+                  <img src="assets/dossier-afab8.png" alt="" />
                   <strong>{ano === '2026' ? 'Nenhum' : '2025'}</strong>
                   <span>Ano do desmatamento</span>
                 </div>
                 <div>
-                  <img src="/assets/dossier-5a32d.png" alt="" />
+                  <img src="assets/dossier-5a32d.png" alt="" />
                   <strong>0</strong>
                   <span>Propriedades vizinhas</span>
                 </div>
                 <div>
-                  <img src="/assets/dossier-e8839.png" alt="" />
+                  <img src="assets/dossier-e8839.png" alt="" />
                   <strong>Não</strong>
                   <span>Desmatamento contínuo</span>
                 </div>
               </div>
               <div className="gauge">
-                <img src="/assets/dossier-62f00.svg" alt="Indicador de desmatamento" />
+                <img src="assets/dossier-62f00.svg" alt="Indicador de desmatamento" />
                 <strong>
                   {ano === '2026' ? '0' : '0,003'}
                   <small>/dia</small>
@@ -313,7 +313,7 @@ export function Dossier({ person, propostas, farmInicial, voltar, novaConsulta, 
               <h2 className="section-title left">Arquivos do dossiê</h2>
               {['Resumo cadastral', 'Laudo socioambiental', 'Resumo das garantias'].map((titulo) => (
                 <div className="file-row" key={titulo}>
-                  <img className="asset-icon" alt="" src="/assets/dossier-9dd0f.svg" />
+                  <img className="asset-icon" alt="" src="assets/dossier-9dd0f.svg" />
                   <div>
                     <strong>{titulo}</strong>
                     <small>Documento demonstrativo · TXT</small>

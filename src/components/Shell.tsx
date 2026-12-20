@@ -51,7 +51,7 @@ function Ticker() {
   return (
     <header className="ticker-bar">
       <div className="ticker-label">
-        <img src="/assets/figma_3732_6938.svg" alt="" style={{ width: 14, height: 14 }} />
+        <img src="assets/figma_3732_6938.svg" alt="" style={{ width: 14, height: 14 }} />
         <span>Safras</span>
       </div>
       <div className="ticker-track-wrap">
@@ -74,7 +74,7 @@ export function Shell({ view, irPara, alternarTema, sair, children }: Props) {
       <aside className="app-sidebar" style={{ width: 80 }}>
         <div className="sidebar-top">
           <button className="sidebar-logo-btn" onClick={() => irPara('home')} aria-label="Página inicial" title="TecnologyX">
-            <img src="/assets/tx-logo-mark.svg" alt="TecnologyX" className="sidebar-logo-img" />
+            <img src="assets/tx-logo-mark.svg" alt="TecnologyX" className="sidebar-logo-img" />
           </button>
           <nav className="sidebar-nav">
             <button className={`sidebar-nav-btn ${view === 'home' ? 'active' : ''}`} onClick={() => irPara('home')} data-tip="Início" aria-label="Início" style={{ width: 55, height: 44 }}>
