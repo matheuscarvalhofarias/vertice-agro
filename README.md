@@ -1,60 +1,74 @@
-# TecnologyX Agro
+# Vértice Agro — TecnologyX Agro
 
-POC estática de inteligência de crédito rural — originação, análise de risco, compliance socioambiental (ESG) e visualização geoespacial (CAR/talhões).
+Inteligência de crédito rural em **React + TypeScript**, reconstruída a partir do layout
+original da POC (sidebar, ticker de safras, hero, consultas recentes, dossiê do produtor)
+com dado real de APIs públicas entrando junto dos dados demonstrativos.
 
-![TecnologyX Agro — tela de login](docs/screenshot.png)
+![Home no layout original](docs/screenshot.png)
 
-## Demo
+![Aba Clima & Safra com dado real e mapa de queimadas](docs/screenshot-clima-safra.png)
 
-Acesse a aplicação publicada no GitHub Pages:
+## O que é POC e o que é real
 
-👉 https://matheuscarvalhofarias.github.io/vertice-agro/
+**POC demonstrativa** (marcada como POC na tela): produtores, propriedades, contatos,
+propostas de crédito, score, Agrocheck e a faixa de commodities do ticker — os mesmos
+dados mockados do projeto original.
 
-## Stack
+**Dado real**, direto do navegador, sem backend:
 
-- **Frontend:** HTML5, CSS3 e JavaScript estático (sem bundler ou dependências de build)
-- **Mapas:** Mapbox GL JS (`dist/assets/mapbox-gl.js` e `dist/assets/mapbox-gl.css`)
-- **Servidor local:** Node.js nativo (`server.js`, sem dependências externas)
-- **Deploy:** GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`), publicando a pasta `dist/` a cada push na `main`
+- **Dólar PTAX no ticker** — cotação oficial do Banco Central ao lado das commodities.
+- **Aba Clima & Safra do dossiê** — para o município do produtor: clima agora, umidade
+  do solo e evapotranspiração (Open-Meteo), chuva dos últimos 90 dias (NASA POWER),
+  produção agrícola com série de 10 anos e seletor de cultura (IBGE PAM) e dólar PTAX.
+- **Mapa do dossiê** — focos de queimada de hoje num raio de 100 km do município
+  (INPE Queimadas) sobre Mapbox GL dark, com popup por foco.
 
-## Estrutura de pastas
+Cada fonte carrega e falha sozinha, com mensagem honesta em vez de número inventado.
 
-```text
-vertice-agro/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml          # Workflow de deploy da pasta dist/ no GitHub Pages
-├── dist/                       # Aplicação estática servida no GitHub Pages
-│   ├── index.html
-│   ├── app.js
-│   ├── style.css
-│   ├── maps.js
-│   ├── maps.css
-│   ├── map-config.js
-│   └── assets/                 # Ícones, imagens e Mapbox GL referenciados pela POC
-├── docs/
-│   └── casos-de-uso-e-fluxos.md
-├── index.html                  # Redirecionamento da raiz para dist/
-├── server.js                   # Servidor HTTP estático local (Node.js puro)
-├── package.json
-├── .gitignore
-└── README.md
-```
+## Fontes e limites
 
-## Como rodar localmente
+| Fonte | Dado | Limite conhecido |
+|---|---|---|
+| Open-Meteo | Clima, previsão, solo, geocoding do município | Modelo meteorológico, não estação no local |
+| NASA POWER | Chuva histórica diária | Alguns dias de atraso; grade de satélite/reanálise |
+| IBGE (PAM) | Produção por município e cultura | Anual |
+| INPE Queimadas | Focos de calor do dia (CSV) | Detecção por satélite; nuvem esconde foco |
+| BCB PTAX | Dólar oficial | Só dias úteis; fim de semana mostra a última cotação |
 
-Não é necessário instalar dependências (`npm install`). Basta ter o Node.js instalado e iniciar o servidor estático:
+Preço de commodity ao vivo (CEPEA) continua fora: não existe API oficial, só scraping —
+por isso a faixa de commodities segue demonstrativa e rotulada como POC.
 
-```bash
-node server.js
-```
+## Tecnologias
 
-Ou via script npm:
+React 19, TypeScript, Vite, Tailwind CSS 4, Mapbox GL JS, gráficos em SVG próprio,
+Vitest. O visual vem do CSS e dos assets originais da POC (`src/original.css` e
+`public/assets`), portados para componentes React com as mesmas classes.
+
+## Como rodar
 
 ```bash
-npm start
+npm install
+npm run dev
 ```
 
-A aplicação ficará disponível em `http://localhost:3000` (ou na próxima porta livre, caso a 3000 esteja ocupada).
+Abre em http://localhost:5173 — tela de login da POC (qualquer credencial entra),
+depois home, contatos, propostas e dossiê. As APIs são públicas e liberam CORS.
 
-Alternativamente, você pode servir a pasta `dist/` diretamente com qualquer servidor HTTP estático (ex.: `python -m http.server --directory dist 3000`).
+```bash
+npm test        # testes dos parsers
+npm run build   # typecheck + build estático em dist/
+```
+
+## Estrutura
+
+```
+src/
+  data/        dados demonstrativos da POC (produtores, propostas, commodities)
+  views/       Login, Home, Hub (contatos/propostas), Dossier
+  components/  Shell (sidebar + ticker), DadosReais, MapaQueimadas, gráfico SVG
+  services/    uma fonte por arquivo: http, openMeteo, nasaPower, ibge, inpe, ptax
+  hooks/       useAsync (carregando / pronto / erro por módulo)
+  original.css CSS original da POC
+public/assets  logos, ícones e imagens originais
+tests/         parsers: clima, histórico, IBGE, CSV do INPE, PTAX
+```

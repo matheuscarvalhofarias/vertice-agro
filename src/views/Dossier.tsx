@@ -1,0 +1,439 @@
+import { lazy, Suspense, useState } from 'react'
+import { DadosReais } from '../components/DadosReais'
+import { IconeBusca } from '../components/Icones'
+import { money, num, type Produtor, type Proposta } from '../data/poc'
+import { useAsync } from '../hooks/useAsync'
+import { buscarLugares } from '../services/openMeteo'
+
+const ModuloQueimadas = lazy(() =>
+  import('../components/MapaQueimadas').then((modulo) => ({ default: modulo.ModuloQueimadas })),
+)
+
+const abas = [
+  { id: 'overview', label: 'Visão Geral' },
+  { id: 'clima', label: 'Clima & Safra' },
+  { id: 'contact', label: 'Dados Cadastrais' },
+  { id: 'check', label: 'Agrocheck' },
+  { id: 'farms', label: 'Propriedades', count: true },
+  { id: 'files', label: 'Arquivos' },
+  { id: 'financial', label: 'Análise de Crédito' },
+  { id: 'history', label: 'Histórico' },
+] as const
+
+type Aba = (typeof abas)[number]['id']
+
+interface Props {
+  person: Produtor
+  propostas: Proposta[]
+  farmInicial: number
+  voltar: () => void
+  novaConsulta: () => void
+  novaProposta: () => void
+  analisarProposta: (proposta: Proposta) => void
+}
+
+export function Dossier({ person, propostas, farmInicial, voltar, novaConsulta, novaProposta, analisarProposta }: Props) {
+  const [aba, setAba] = useState<Aba>('overview')
+  const [farm, setFarm] = useState(farmInicial)
+  const [ano, setAno] = useState('2026')
+  const [monitorando, setMonitorando] = useState(false)
+  const isGoodScore = person.score >= 75
+  const lugar = useAsync(async () => {
+    const lugares = await buscarLugares(person.city)
+    const encontrado = lugares.find((item) => item.uf === person.state) ?? lugares[0]
+    if (!encontrado) throw new Error(`Município ${person.city} não encontrado`)
+    return encontrado
+  }, [person.city, person.state])
+  const propostasDoProdutor = propostas.filter((p) => p.person === person.id)
+
+  return (
+    <div className="dossier-shell">
+      <header className="dossier-top-bar">
+        <div className="dossier-header-left">
+          <button className="btn-dossier-back" onClick={voltar} title="Voltar à tela anterior">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span>Voltar</span>
+          </button>
+          <span className="dossier-header-sep" />
+          <div className="dossier-producer-info">
+            <h1 className="dossier-producer-name">{person.name}</h1>
+            <span className={`badge ${isGoodScore ? 'green' : 'red'}`}>
+              {isGoodScore ? 'Baixo risco' : 'Atenção'} ({person.score}/100)
+            </span>
+            <span className="dossier-meta-tag">{person.doc}</span>
+            <span className="dossier-meta-tag">
+              📍 {person.city} / {person.state}
+            </span>
+            <span className="dossier-meta-tag">POC</span>
+          </div>
+        </div>
+        <div className="dossier-header-right">
+          <button className="btn-dossier-search-highlight" onClick={novaConsulta} title="Iniciar nova consulta de produtor ou imóvel">
+            <IconeBusca />
+            <span>Nova Consulta</span>
+          </button>
+          <button className="btn-action-secondary" onClick={novaProposta} title="Criar nova proposta de crédito">
+            <span>+ Nova Proposta</span>
+          </button>
+          <button className="btn-action-secondary" onClick={() => window.print()} title="Imprimir dossiê">
+            <span>Imprimir</span>
+          </button>
+        </div>
+      </header>
+      <nav className="dossier-tabs-bar" role="tablist">
+        {abas.map((item) => (
+          <button
+            key={item.id}
+            className={`dossier-tab-btn ${aba === item.id ? 'active' : ''}`}
+            onClick={() => setAba(item.id)}
+            role="tab"
+            aria-selected={aba === item.id}
+          >
+            <span>
+              {item.label}
+              {'count' in item && item.count ? ` (${person.farms})` : ''}
+            </span>
+          </button>
+        ))}
+      </nav>
+      <div className="dossier-workspace">
+        <section className="dossier-panel">
+          {aba === 'overview' && (
+            <div>
+              <div className="identity">
+                <div className="identity-heading">
+                  <h1>RESUMO DO PRODUTOR</h1>
+                  <button className="text-link" onClick={() => setAba('clima')} title="Ver dados reais do município">
+                    Clima & Safra →
+                  </button>
+                </div>
+                <p>
+                  <b>Cultura Principal:</b> {person.crop}
+                </p>
+                <p>
+                  <b>Telefone:</b> (00) 00000-000{person.id.slice(-1)}
+                </p>
+                <p>
+                  <b>Email:</b> contato{person.id.slice(-1)}@verticeagro.com.br
+                </p>
+                <p>
+                  <b>Área Georreferenciada:</b> {num(person.area)} ha ({person.farms} propriedades)
+                </p>
+              </div>
+              <h2 className="section-title">Score de Risco</h2>
+              <div className="scores">
+                {(
+                  [
+                    ['Propriedade', 77],
+                    ['Produtividade', 86],
+                    ['Bancário', 71],
+                    ['Legal', person.score < 75 ? 42 : 84],
+                    ['Patrimonial', 71],
+                  ] as Array<[string, number]>
+                ).map(([titulo, valor]) => (
+                  <div key={titulo}>
+                    <div className="score-label">
+                      <span>{titulo}</span>
+                      <strong style={{ color: valor < 50 ? 'var(--red)' : valor > 85 ? 'var(--wine)' : 'var(--green)' }}>
+                        {valor}% ({valor > 85 ? 'Excelente' : valor < 50 ? 'Atenção' : 'Bom'})
+                      </strong>
+                    </div>
+                    <div className="track">
+                      <i
+                        style={{
+                          width: `${valor}%`,
+                          background: valor < 50 ? 'var(--red)' : valor > 85 ? 'var(--wine)' : 'var(--green)',
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="deforest-head">
+                <h2>Desmatamento</h2>
+                <select aria-label="Ano da análise ambiental" value={ano} onChange={(evento) => setAno(evento.target.value)}>
+                  <option>2026</option>
+                  <option>2025</option>
+                </select>
+              </div>
+              <div className="environment-stats">
+                <div>
+                  <img src="/assets/dossier-5dba2.svg" alt="" />
+                  <strong>{ano === '2026' ? '0,00 ha' : '1,20 ha'}</strong>
+                  <span>Área desmatada</span>
+                </div>
+                <div>
+                  <img src="/assets/dossier-afab8.png" alt="" />
+                  <strong>{ano === '2026' ? 'Nenhum' : '2025'}</strong>
+                  <span>Ano do desmatamento</span>
+                </div>
+                <div>
+                  <img src="/assets/dossier-5a32d.png" alt="" />
+                  <strong>0</strong>
+                  <span>Propriedades vizinhas</span>
+                </div>
+                <div>
+                  <img src="/assets/dossier-e8839.png" alt="" />
+                  <strong>Não</strong>
+                  <span>Desmatamento contínuo</span>
+                </div>
+              </div>
+              <div className="gauge">
+                <img src="/assets/dossier-62f00.svg" alt="Indicador de desmatamento" />
+                <strong>
+                  {ano === '2026' ? '0' : '0,003'}
+                  <small>/dia</small>
+                </strong>
+                <span>Taxa de desmatamento · {ano}</span>
+              </div>
+              <div className="panel-callout">
+                <h3>Da informação à decisão</h3>
+                <p>Confira os riscos e avance para a análise de crédito.</p>
+                <button className="primary" onClick={() => setAba('financial')}>
+                  Analisar crédito →
+                </button>
+              </div>
+            </div>
+          )}
+          {aba === 'clima' &&
+            (lugar.status === 'carregando' ? (
+              <p>Localizando {person.city} / {person.state}…</p>
+            ) : lugar.status === 'erro' ? (
+              <p>Fonte indisponível agora: {lugar.mensagem}</p>
+            ) : (
+              <DadosReais person={person} lugar={lugar.dados} />
+            ))}
+          {aba === 'contact' && (
+            <div>
+              <h2 className="section-title left">Dados cadastrais</h2>
+              <dl className="details">
+                <div>
+                  <dt>Identificador</dt>
+                  <dd>{person.id}</dd>
+                </div>
+                <div>
+                  <dt>Situação cadastral</dt>
+                  <dd>Ativa (simulada)</dd>
+                </div>
+                <div>
+                  <dt>Atividade</dt>
+                  <dd>Produção agrícola</dd>
+                </div>
+                <div>
+                  <dt>Culturas</dt>
+                  <dd>{person.crop}</dd>
+                </div>
+                <div>
+                  <dt>Área total</dt>
+                  <dd>{num(person.area)} ha</dd>
+                </div>
+                <div>
+                  <dt>Propriedades</dt>
+                  <dd>{person.farms}</dd>
+                </div>
+              </dl>
+              <button className="outline" onClick={() => setMonitorando(!monitorando)}>
+                {monitorando ? 'Remover do monitoramento' : 'Monitorar produtor'}
+              </button>
+            </div>
+          )}
+          {aba === 'check' && (
+            <div>
+              <h2 className="agrocheck">
+                ✓ AGRO<span>CHECK</span>
+                <small>Verificações simuladas</small>
+              </h2>
+              {(
+                [
+                  ['Processos · Polo passivo', '2 ocorrências demonstrativas', 'check-36211.svg'],
+                  ['Processos · Polo ativo', 'Nenhum registro neste cenário', 'check-b9d8e.svg'],
+                  ['Dívida ativa da União', 'Sem pendências neste cenário', 'check-92d2e.svg'],
+                  ['Situação na Receita Federal', 'Situação cadastral ativa', 'check-df8f7.svg'],
+                  ['DAP / CAF', 'Cadastro regular', 'check-beb6b.svg'],
+                  ['Trabalho escravo', 'Nenhum registro encontrado', 'check-03fac.svg'],
+                  ['Infrações ambientais', 'Nenhuma ocorrência', 'check-47800.svg'],
+                  ['Embargos', '0,00 ha embargados', 'check-6d61e.svg'],
+                  ['Quadro societário', '2 sócios cadastrados', 'check-7d7a3.svg'],
+                ] as Array<[string, string, string]>
+              ).map(([titulo, resultado, arquivo]) => (
+                <details className="check-row" key={titulo}>
+                  <summary>
+                    <img className="asset-icon" alt="" src={`/assets/${arquivo}`} />
+                    <span>{titulo}</span>
+                    <b>+</b>
+                  </summary>
+                  <p>{resultado}. Base simulada atualizada em 09/11/2026.</p>
+                </details>
+              ))}
+            </div>
+          )}
+          {aba === 'farms' && (
+            <div>
+              <h2 className="section-title left">
+                Propriedades vinculadas <span>{person.farms}</span>
+              </h2>
+              <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 12 }}>
+                Área total: {num(person.area)} ha
+              </p>
+              {Array.from({ length: person.farms }, (_, i) => (
+                <button key={i} className={`farm-card ${farm === i ? 'chosen' : ''}`} onClick={() => setFarm(i)}>
+                  <span>
+                    <strong>
+                      Fazenda{' '}
+                      {person.id === 'DEMO-001' ? 'Horizonte' : person.id === 'DEMO-002' ? 'Boa Vista' : 'Vale do Sol'}{' '}
+                      {['I', 'II', 'III', 'IV'][i]}
+                    </strong>
+                    <span className="badge green">CAR ativo</span>
+                  </span>
+                  <p>
+                    {person.city} / {person.state}
+                  </p>
+                  <dl className="details" style={{ margin: '4px 0 10px' }}>
+                    <div>
+                      <dt>Área estimada</dt>
+                      <dd>{num(Math.round(person.area / person.farms))} ha</dd>
+                    </div>
+                    <div>
+                      <dt>Cultura</dt>
+                      <dd>{i % 2 ? 'Milho' : 'Soja'}</dd>
+                    </div>
+                  </dl>
+                  <small>
+                    CAR: DEMO-{person.state}-0000{i + 1}
+                  </small>
+                </button>
+              ))}
+            </div>
+          )}
+          {aba === 'files' && (
+            <div>
+              <h2 className="section-title left">Arquivos do dossiê</h2>
+              {['Resumo cadastral', 'Laudo socioambiental', 'Resumo das garantias'].map((titulo) => (
+                <div className="file-row" key={titulo}>
+                  <img className="asset-icon" alt="" src="/assets/dossier-9dd0f.svg" />
+                  <div>
+                    <strong>{titulo}</strong>
+                    <small>Documento demonstrativo · TXT</small>
+                  </div>
+                  <button
+                    className="text-link"
+                    onClick={() => {
+                      const url = URL.createObjectURL(
+                        new Blob([`${titulo} — ${person.name} (documento demonstrativo da POC)`], {
+                          type: 'text/plain;charset=utf-8',
+                        }),
+                      )
+                      const link = document.createElement('a')
+                      link.href = url
+                      link.download = `${titulo.toLowerCase().replaceAll(' ', '-')}.txt`
+                      link.click()
+                      URL.revokeObjectURL(url)
+                    }}
+                  >
+                    Baixar
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+          {aba === 'financial' && (
+            <div>
+              <h2 className="section-title left">Análise de crédito</h2>
+              <div className="financial-cards">
+                <div>
+                  <span>Receita projetada</span>
+                  <strong>{money(person.revenue)}</strong>
+                </div>
+                <div>
+                  <span>Limite de referência</span>
+                  <strong>{money(person.limit)}</strong>
+                </div>
+              </div>
+              <dl className="details">
+                <div>
+                  <dt>Classificação</dt>
+                  <dd>{person.score >= 75 ? 'A · Baixo risco' : 'B · Atenção'}</dd>
+                </div>
+                <div>
+                  <dt>Índice demonstrativo</dt>
+                  <dd>{person.score}/100</dd>
+                </div>
+                <div>
+                  <dt>Garantia sugerida</dt>
+                  <dd>Imóvel rural</dd>
+                </div>
+                <div>
+                  <dt>Finalidade</dt>
+                  <dd>Custeio da próxima safra</dd>
+                </div>
+              </dl>
+              <div className="panel-callout">
+                <h3>Pronto para avançar?</h3>
+                <p>Simule a operação e registre o parecer do analista.</p>
+                <button className="primary" onClick={novaProposta}>
+                  + Nova proposta
+                </button>
+              </div>
+              {propostasDoProdutor.map((p) => (
+                <button key={p.id} className="proposal-mini" onClick={() => analisarProposta(p)}>
+                  <span>
+                    {p.id}
+                    <strong>{money(p.value)}</strong>
+                  </span>
+                  <span className={`badge ${/Aprov/.test(p.status) ? 'green' : /Recus/.test(p.status) ? 'red' : ''}`}>
+                    {p.status}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+          {aba === 'history' && (
+            <div>
+              <h2 className="section-title left">Histórico do produtor</h2>
+              <div className="timeline">
+                <article>
+                  <small>09/11/2026 · 09:11</small>
+                  <strong>Consulta inicial concluída</strong>
+                  <p>Dossiê de demonstração disponibilizado.</p>
+                </article>
+                {propostasDoProdutor.map((p) => (
+                  <article key={p.id}>
+                    <small>{p.date}</small>
+                    <strong>
+                      {p.id} · {p.status}
+                    </strong>
+                    <p>
+                      {money(p.value)} · {p.opinion || 'Parecer registrado.'}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+        <section className="detail-map live-map-shell">
+          {lugar.status === 'pronto' ? (
+            <Suspense fallback={<div className="map-status">Carregando mapa interativo…</div>}>
+              <ModuloQueimadas lugar={lugar.dados} />
+            </Suspense>
+          ) : (
+            <div className="map-status" role="status">
+              {lugar.status === 'erro' ? `Mapa indisponível: ${lugar.mensagem}` : 'Carregando mapa interativo…'}
+            </div>
+          )}
+          <div className="map-footer">
+            <span>
+              {person.city} / {person.state}
+            </span>
+            <span>
+              {person.farms} propriedades · {num(person.area)} ha
+            </span>
+          </div>
+        </section>
+      </div>
+    </div>
+  )
+}

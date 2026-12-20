@@ -14,7 +14,7 @@
     color-scheme: light;
   }
 
-  /* TecnologyX (TX) Brand Identity */
+  
   --tx-navy: #0e2a5c;
   --tx-navy-dark: #061428;
   --tx-navy-light: #123c7a;
@@ -26,7 +26,7 @@
   --tx-tint: #e8f7ff;
   --tx-tint-border: rgba(0, 200, 248, 0.25);
 
-  /* Semantic UI mappings */
+  
   --navy: #0e2a5c;
   --navy-dark: #061428;
   --wine: #2f7bff;
@@ -101,9 +101,7 @@ a {
   text-decoration: none;
 }
 
-/* ==========================================================================
-   APP SHELL LAYOUT (Exact Figma Node 3732:6932)
-   ========================================================================== */
+
 .app-shell {
   display: flex;
   height: 100vh;
@@ -121,7 +119,7 @@ a {
   background: var(--bg);
 }
 
-/* Left Sidebar Rail (80px width) */
+
 .app-sidebar {
   width: 80px;
   background: #ffffff;
@@ -273,7 +271,7 @@ a {
   box-shadow: 0 4px 16px rgba(0, 224, 255, 0.6);
 }
 
-/* Main Content Area */
+
 .app-main {
   flex: 1;
   margin-left: 80px;
@@ -296,9 +294,7 @@ a {
   overflow: hidden;
 }
 
-/* ==========================================================================
-   TOP COMMODITIES TICKER BAR (Safras - Rotating End to End)
-   ========================================================================== */
+
 .ticker-bar {
   width: 100%;
   background: #ffffff;
@@ -350,7 +346,7 @@ a {
   height: 100%;
 }
 
-/* Continuous Horizontal Rotation (Ponta a Ponta) */
+
 .ticker-track-wrap {
   flex: 1;
   min-width: 0;
@@ -452,9 +448,7 @@ a {
   }
 }
 
-/* ==========================================================================
-   DASHBOARD HOME GRID (Full Viewport - No Whitespace - No Scroll)
-   ========================================================================== */
+
 .home-dashboard-grid {
   width: 100%;
   flex: 1;
@@ -466,7 +460,7 @@ a {
   overflow: hidden;
 }
 
-/* Left Card: Tractor / Nova Consulta (Clean Crisp Typography) */
+
 .tractor-card {
   position: relative;
   width: 100%;
@@ -474,7 +468,7 @@ a {
   min-height: 0;
   border-radius: 16px;
   overflow: hidden;
-  background: #0d1522 url('assets/tractor-clean-card-2x.png') center bottom / cover no-repeat;
+  background: #0d1522 url('/assets/tractor-clean-card-2x.png') center bottom / cover no-repeat;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
   display: flex;
   flex-direction: column;
@@ -482,12 +476,12 @@ a {
   box-sizing: border-box;
 }
 
-/* Card hover: NO LIFTING, static and stable */
+
 .tractor-card:hover {
-  /* No transform, no translateY - card stays completely flat */
+  
 }
 
-/* Dark gradient overlay for contrast */
+
 .tractor-card-overlay {
   position: absolute;
   inset: 0;
@@ -567,7 +561,7 @@ a {
   transform: scale(0.98);
 }
 
-/* Right Card: Consultas Recentes (Full Space) */
+
 .recent-card {
   width: 100%;
   height: 100%;
@@ -793,9 +787,7 @@ a {
   font-size: 13px;
 }
 
-/* ==========================================================================
-   LOGIN SCREEN (Split Layout Matching Image 2)
-   ========================================================================== */
+
 .login-screen {
   display: flex;
   min-height: 100vh;
@@ -842,9 +834,7 @@ a {
   transform: scale(1.02);
 }
 
-/* ==========================================================================
-   LOGIN TRANSITION ANIMATION (Clean Geometric Transition - No Drop Shadow)
-   ========================================================================== */
+
 .login-screen.authenticating {
   pointer-events: none;
 }
@@ -884,7 +874,7 @@ a {
   }
 }
 
-/* Spinner for button */
+
 .login-spinner-wrap {
   display: inline-flex;
   align-items: center;
@@ -1013,13 +1003,11 @@ a {
 
 .login-right-panel {
   flex: 1;
-  background: url('assets/login-hero-2x.jpg') center/cover no-repeat;
+  background: url('/assets/login-hero-2x.jpg') center/cover no-repeat;
   min-height: 100vh;
 }
 
-/* ==========================================================================
-   BUTTONS & BADGES (Shared System)
-   ========================================================================== */
+
 button.primary {
   display: inline-flex;
   align-items: center;
@@ -1110,9 +1098,7 @@ button.text-link:hover {
   border: 1px solid rgba(239, 68, 68, 0.25);
 }
 
-/* ==========================================================================
-   MODALS & DIALOGS (TecnologyX Design System)
-   ========================================================================== */
+
 dialog {
   border: 1px solid #e2e8f0;
   border-radius: 20px;
@@ -1123,7 +1109,10 @@ dialog {
   max-height: 88vh;
   overflow-y: auto;
   background: #ffffff;
-  position: relative;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
   box-sizing: border-box;
 }
 
@@ -1334,9 +1323,7 @@ dialog textarea {
   pointer-events: none;
 }
 
-/* ==========================================================================
-   DOSSIER & CONSULTA VIEW (TecnologyX Top Bar & Tabs - No Second Sidebar)
-   ========================================================================== */
+
 .dossier-shell {
   width: 100%;
   height: 100%;
@@ -1347,7 +1334,7 @@ dialog textarea {
   min-height: 0;
 }
 
-/* 1. Dossier Top Bar (Header & Actions) */
+
 .dossier-top-bar {
   display: flex;
   align-items: center;
@@ -1469,7 +1456,7 @@ dialog textarea {
   flex-shrink: 0;
 }
 
-/* 2. Horizontal Navigation Tabs */
+
 .dossier-tabs-bar {
   display: flex;
   align-items: center;
@@ -1525,7 +1512,7 @@ dialog textarea {
   stroke: #ffffff;
 }
 
-/* 3. Main Workspace: Two Columns (Left Data Panel + Right Map) */
+
 .dossier-workspace {
   display: flex;
   gap: 12px;
@@ -2196,9 +2183,7 @@ dialog textarea {
   pointer-events: none;
 }
 
-/* ==========================================================================
-   CONTATOS & CONTRATOS VIEW (TecnologyX Enterprise Layout)
-   ========================================================================== */
+
 .contacts-page-shell {
   width: 100%;
   height: 100%;
@@ -2306,7 +2291,7 @@ dialog textarea {
   color: #101828;
 }
 
-/* KPI Metric Cards */
+
 .contacts-kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -2396,7 +2381,7 @@ dialog textarea {
   text-overflow: ellipsis;
 }
 
-/* Contacts Table Card Container */
+
 .contacts-table-card {
   background: #ffffff;
   border: 1px solid var(--line);
@@ -2528,7 +2513,7 @@ dialog textarea {
   color: #0f172a;
 }
 
-/* Scrollable Table */
+
 .contacts-table-scroll {
   flex: 1;
   min-height: 0;
@@ -2717,7 +2702,7 @@ dialog textarea {
   transform: translateY(-1px);
 }
 
-/* Contract Table Specifics */
+
 .proposal-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 12px;
@@ -2783,7 +2768,7 @@ dialog textarea {
   background: currentColor;
 }
 
-/* Empty State */
+
 .tx-empty-state {
   display: flex;
   flex-direction: column;
@@ -2812,7 +2797,7 @@ dialog textarea {
   margin: 0;
 }
 
-/* Responsiveness for Dossier */
+
 @media (max-width: 1024px) {
   .dossier-shell {
     overflow-y: auto;
@@ -2843,7 +2828,7 @@ dialog textarea {
   }
 }
 
-/* Responsiveness for Contacts */
+
 @media (max-width: 1100px) {
   .contacts-kpi-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2863,7 +2848,7 @@ dialog textarea {
   }
 }
 
-/* Responsiveness */
+
 @media (max-width: 768px) {
   .home-dashboard-grid {
     grid-template-columns: 1fr;
@@ -2908,9 +2893,7 @@ dialog textarea {
   }
 }
 
-/* ==========================================================================
-   GIS MAP LEGEND OVERLAY (TecnologyX Agro CAR)
-   ========================================================================== */
+
 .map-gis-legend {
   position: absolute;
   bottom: 44px;
@@ -2980,9 +2963,7 @@ dialog textarea {
   box-shadow: 0 0 6px #a855f7;
 }
 
-/* ==========================================================================
-   PROPOSALS STATUS FILTER CHIPS
-   ========================================================================== */
+
 .proposals-filter-chips {
   display: flex;
   align-items: center;
@@ -3015,9 +2996,7 @@ dialog textarea {
   box-shadow: 0 2px 8px rgba(14, 42, 92, 0.25);
 }
 
-/* ==========================================================================
-   PRINT / PDF EXECUTIVE REPORT STYLING (@media print)
-   ========================================================================== */
+
 @media print {
   body {
     background: #ffffff !important;
@@ -3086,9 +3065,7 @@ dialog textarea {
   }
 }
 
-/* ==========================================================================
-   TECNOLOGYX AGRO — DARK MODE THEME SYSTEM
-   ========================================================================== */
+
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]),
 :root.dark,
@@ -3126,7 +3103,7 @@ html.dark {
   }
 }
 
-/* Sidebar Theme Toggle Button */
+
 .sidebar-theme-btn {
   width: 44px;
   height: 44px;
@@ -3169,7 +3146,7 @@ html.dark .sidebar-theme-btn .icon-moon {
   display: none;
 }
 
-/* Login Screen Theme Toggle Button */
+
 .login-theme-toggle-btn {
   position: absolute;
   top: 20px;
@@ -3216,11 +3193,11 @@ html.dark .login-theme-toggle-btn .icon-moon {
   display: none;
 }
 
-/* Dark Mode Overrides for UI Components */
+
 :root:has(> head > meta[name="color-scheme"][content="dark"]),
 :root.dark,
 html.dark {
-  /* Ticker Bar */
+  
   .ticker-bar {
     background: #091326;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -3237,13 +3214,13 @@ html.dark {
     border-color: rgba(0, 200, 248, 0.25);
   }
 
-  /* Sidebar */
+  
   .app-sidebar {
     background: #050b16;
     border-right: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  /* Home Recent Card */
+  
   .recent-card {
     background: #0c1830;
     border: 1px solid rgba(0, 224, 255, 0.18);
@@ -3289,7 +3266,7 @@ html.dark {
     border-color: rgba(255, 255, 255, 0.1);
   }
 
-  /* Dossier Header & Tabs */
+  
   .dossier-top-bar {
     background: #0c1830;
     border: 1px solid rgba(0, 224, 255, 0.18);
@@ -3328,7 +3305,7 @@ html.dark {
     border-color: rgba(0, 200, 248, 0.4);
   }
 
-  /* Dossier Panel */
+  
   .dossier-panel {
     background: #0c1830;
     border: 1px solid rgba(0, 224, 255, 0.18);
@@ -3477,7 +3454,7 @@ html.dark {
     color: #cbd5e1;
   }
 
-  /* Contacts & Contracts Page */
+  
   .contacts-header-title {
     color: #ffffff;
   }
@@ -3594,7 +3571,7 @@ html.dark {
     border-color: #00c8f8;
   }
 
-  /* Modals */
+  
   dialog {
     background: #0c1830;
     border: 1px solid rgba(0, 224, 255, 0.3);
@@ -3661,7 +3638,7 @@ html.dark {
     color: #00e0ff;
   }
 
-  /* Login Screen in Dark Mode */
+  
   .login-screen {
     background: #07101f;
   }

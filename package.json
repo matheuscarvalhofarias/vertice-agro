@@ -1,10 +1,29 @@
 {
-  "name": "agro-credit-poc",
-  "version": "1.0.0",
+  "name": "vertice-agro",
   "private": true,
-  "description": "POC estática de crédito rural — TecnologyX Agro",
+  "version": "0.1.0",
+  "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "check": "node --check dist/app.js"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "mapbox-gl": "^3.37.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/geojson": "^7946.0.16",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0",
+    "vitest": "^3.1.0"
   }
 }

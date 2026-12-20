@@ -1,0 +1,83 @@
+export interface Lugar {
+  nome: string
+  uf: string
+  estado: string
+  latitude: number
+  longitude: number
+}
+
+export interface ClimaAtual {
+  temperatura: number
+  umidadeAr: number
+  vento: number
+  chuvaAgora: number
+  atualizadoEm: string
+}
+
+export interface DiaPrevisao {
+  data: string
+  chuvaMm: number
+  chanceChuva: number | null
+  evapotranspiracao: number | null
+}
+
+export interface Solo {
+  superficie: number
+  raiz: number
+  evapotranspiracaoHoje: number | null
+}
+
+export interface Clima {
+  atual: ClimaAtual
+  previsao: DiaPrevisao[]
+  solo: Solo
+}
+
+export interface DiaChuva {
+  data: string
+  chuvaMm: number
+}
+
+export interface HistoricoChuva {
+  dias: DiaChuva[]
+  totalMm: number
+  inicio: string
+  fim: string
+}
+
+export interface AnoProducao {
+  ano: number
+  areaPlantadaHa: number | null
+  producaoT: number | null
+  rendimentoKgHa: number | null
+}
+
+export interface Producao {
+  municipio: string
+  cultura: string
+  anos: AnoProducao[]
+}
+
+export interface Foco {
+  latitude: number
+  longitude: number
+  municipio: string
+  estado: string
+  satelite: string
+  horarioGmt: string
+  distanciaKm: number
+}
+
+export interface Queimadas {
+  data: string
+  raioKm: number
+  focos: Foco[]
+  maisProximoKm: number | null
+}
+
+export interface Dolar {
+  compra: number
+  venda: number
+  variacaoPct: number | null
+  dataHora: string
+}
