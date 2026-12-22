@@ -2,13 +2,13 @@
   <title>TecnologyX — símbolo TX</title>
   <defs>
     <linearGradient id="txBadgeM" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#123C7A"/>
-      <stop offset="55%" stop-color="#0E2A5C"/>
-      <stop offset="100%" stop-color="#061428"/>
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="55%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
     </linearGradient>
     <linearGradient id="txAccentM" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#00E0FF"/>
-      <stop offset="100%" stop-color="#2F7BFF"/>
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#a1a1aa"/>
     </linearGradient>
   </defs>
   <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#txBadgeM)"/>
