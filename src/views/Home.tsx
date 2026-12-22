@@ -84,7 +84,7 @@ export function Home({ abrirProdutor, abrirPropriedade, novaConsulta }: Props) {
               className="tab-badge"
               style={
                 isProps
-                  ? { background: '#e8f7ff', color: '#0284c7', border: '1px solid rgba(0, 200, 248, 0.25)' }
+                  ? { background: '#f4f4f5', color: '#18181b', border: '1px solid rgba(24, 24, 27, 0.25)' }
                   : { background: 'var(--surface-muted)', color: 'var(--muted)' }
               }
             >
@@ -98,7 +98,7 @@ export function Home({ abrirProdutor, abrirPropriedade, novaConsulta }: Props) {
               className="tab-badge"
               style={
                 !isProps
-                  ? { background: '#e8f7ff', color: '#0284c7', border: '1px solid rgba(0, 200, 248, 0.25)' }
+                  ? { background: '#f4f4f5', color: '#18181b', border: '1px solid rgba(24, 24, 27, 0.25)' }
                   : { background: 'var(--surface-muted)', color: 'var(--muted)' }
               }
             >
@@ -114,7 +114,7 @@ export function Home({ abrirProdutor, abrirPropriedade, novaConsulta }: Props) {
               propriedades.map((p) => (
                 <button key={p.id} className="recent-item-btn" onClick={() => abrirProdutor(p.personId, p.farmIndex)}>
                   <div className="recent-item-left">
-                    <div className="recent-item-icon-box" style={{ background: '#e8f7ff', border: '1px solid rgba(0, 200, 248, 0.2)', borderRadius: 8 }}>
+                    <div className="recent-item-icon-box" style={{ background: '#f4f4f5', border: '1px solid rgba(24, 24, 27, 0.2)', borderRadius: 8 }}>
                       <img src="assets/figma_3732_7131.svg" alt="" style={{ width: 16, height: 16 }} />
                     </div>
                     <div className="recent-item-info">
@@ -135,7 +135,7 @@ export function Home({ abrirProdutor, abrirPropriedade, novaConsulta }: Props) {
               contatos.map((c) => (
                 <button key={c.id} className="recent-item-btn" onClick={() => abrirProdutor(c.personId)}>
                   <div className="recent-item-left">
-                    <div className="recent-item-icon-box" style={{ background: '#e8f7ff', border: '1px solid rgba(0, 200, 248, 0.2)', borderRadius: 8 }}>
+                    <div className="recent-item-icon-box" style={{ background: '#f4f4f5', border: '1px solid rgba(24, 24, 27, 0.2)', borderRadius: 8 }}>
                       <img src="assets/figma_3732_7121.svg" alt="" style={{ width: 16, height: 16 }} />
                     </div>
                     <div className="recent-item-info">

@@ -198,10 +198,10 @@ export function ResumoDossie({ person, parcela, totalMunicipio, lugar, mapa }: P
           <div className="resumo-mapa-quadro">
             <img src={mapa.imagem} alt="Mapa da área visível na consulta, sem os controles da tela" />
             <svg className="resumo-rosa-ventos" viewBox="0 0 44 56" aria-label="Rosa dos ventos, norte para cima" role="img">
-              <polygon points="22,2 28,26 22,21 16,26" fill="#0e2a5c" />
-              <polygon points="22,54 27,32 22,36 17,32" fill="#94a3b8" />
-              <polygon points="2,28 18,24 15,28 18,32" fill="#cbd5e1" />
-              <polygon points="42,28 26,24 29,28 26,32" fill="#cbd5e1" />
+              <polygon points="22,2 28,26 22,21 16,26" fill="#18181b" />
+              <polygon points="22,54 27,32 22,36 17,32" fill="#a1a1aa" />
+              <polygon points="2,28 18,24 15,28 18,32" fill="#d4d4d8" />
+              <polygon points="42,28 26,24 29,28 26,32" fill="#d4d4d8" />
               <text x="22" y="14" textAnchor="middle" fontSize="10" fontWeight="800" fill="#ffffff">N</text>
             </svg>
             <span className="resumo-coord resumo-coord-nw">

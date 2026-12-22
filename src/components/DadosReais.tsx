@@ -166,7 +166,7 @@ function Producao({ lugar }: { lugar: Lugar }) {
                   : ': sem produção registrada na série'}
               </p>
               <GraficoBarras
-                cor="#0e2a5c"
+                cor="#18181b"
                 pontos={producao.anos.map((ano) => ({
                   rotulo: String(ano.ano).slice(2),
                   valor: ano.producaoT,

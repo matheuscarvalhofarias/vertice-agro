@@ -5,6 +5,8 @@ import { BarraAnimada, NumeroAnimado } from '../components/NumeroAnimado'
 import { ResumoDossie } from '../components/ResumoDossie'
 import { Tooltip } from '../components/Tooltip'
 import { simularAgrocheck } from '../services/agrocheck'
+import { HistoricoQueimadas } from '../components/HistoricoQueimadas'
+import { buscarListaSuja, consultarListaSuja } from '../services/dadosPublicos'
 import { money, num, type Produtor, type Proposta } from '../data/poc'
 import { useAsync } from '../hooks/useAsync'
 import { buscarLugares } from '../services/openMeteo'
@@ -94,6 +96,7 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
   }
   const [ano, setAno] = useState('2026')
   const [monitorando, setMonitorando] = useState(false)
+  const listaSuja = useAsync(buscarListaSuja, [])
   const isGoodScore = person.score >= 75
   const lugar = useAsync(async () => {
     const lugares = await buscarLugares(person.city)
@@ -306,6 +309,7 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
                   {ano === '2026' ? 'Sem desmatamento no período' : 'Taxa baixa no período'}
                 </span>
               </div>
+              <HistoricoQueimadas cidade={person.city} uf={person.state} />
               <div className="panel-callout">
                 <h3>Da informação à decisão</h3>
                 <p>Confira os riscos e avance para a análise de crédito.</p>
@@ -361,9 +365,57 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
             <div>
               <h2 className="agrocheck">
                 ✓ AGRO<span>CHECK</span>
-                <small>Verificações simuladas</small>
+                <small>Verificações simuladas, exceto trabalho escravo (dado real)</small>
               </h2>
-              {simularAgrocheck(person).map((item) => (
+              <details className="check-row">
+                <summary>
+                  <img className="asset-icon" alt="" src="assets/check-03fac.svg" />
+                  <span>Trabalho escravo · lista suja do MTE</span>
+                  <span
+                    className={`badge ${
+                      listaSuja.status === 'pronto' &&
+                      consultarListaSuja(listaSuja.dados, person.doc)
+                        ? 'red'
+                        : 'green'
+                    }`}
+                  >
+                    {listaSuja.status === 'pronto' &&
+                    consultarListaSuja(listaSuja.dados, person.doc)
+                      ? 'Risco'
+                      : 'Regular'}
+                  </span>
+                  <b>+</b>
+                </summary>
+                <p>
+                  {listaSuja.status === 'carregando' && 'Consultando o cadastro oficial do MTE…'}
+                  {listaSuja.status === 'erro' &&
+                    `Cadastro indisponível agora: ${listaSuja.mensagem}`}
+                  {listaSuja.status === 'pronto' &&
+                    (() => {
+                      const registro = consultarListaSuja(listaSuja.dados, person.doc)
+                      return registro ? (
+                        <>
+                          <strong>Documento encontrado no cadastro.</strong> {registro.empregador},
+                          fiscalização de {registro.anoFiscalizacao} em {registro.uf},{' '}
+                          {registro.trabalhadores} trabalhador(es) envolvidos, inclusão em{' '}
+                          {registro.inclusao}. Fonte: {listaSuja.dados.fonte}, base de{' '}
+                          {listaSuja.dados.atualizadoEm.split('-').reverse().join('/')}.
+                        </>
+                      ) : (
+                        <>
+                          <strong>Nenhum registro encontrado.</strong> O documento {person.doc} não
+                          consta entre os {listaSuja.dados.total} empregadores do cadastro oficial.
+                          Fonte: {listaSuja.dados.fonte}, base de{' '}
+                          {listaSuja.dados.atualizadoEm.split('-').reverse().join('/')}. Documento
+                          demonstrativo da POC sempre retorna limpo.
+                        </>
+                      )
+                    })()}
+                </p>
+              </details>
+              {simularAgrocheck(person)
+                .filter((item) => item.titulo !== 'Trabalho escravo')
+                .map((item) => (
                 <details className="check-row" key={item.titulo}>
                   <summary>
                     <img className="asset-icon" alt="" src={`assets/${item.arquivo}`} />
