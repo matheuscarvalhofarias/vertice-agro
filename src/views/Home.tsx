@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { IconeBusca } from '../components/Icones'
 import { PropriedadesDisponiveis } from '../components/PropriedadesDisponiveis'
-import { recentContacts } from '../data/poc'
+import { recentContacts, type Proposta } from '../data/poc'
+import { MinhaCarteira } from '../components/MinhaCarteira'
+import type { View } from '../components/Shell'
 
 interface Props {
   abrirProdutor: (personId: string, farmIndex?: number) => void
@@ -9,8 +11,10 @@ interface Props {
   novaConsulta: () => void
   creditos: number
   desbloqueadas: Set<string>
-  desbloquearPropriedade: (codigo: string, custo: number) => boolean
+  desbloquearPropriedade: (codigo: string, custo: number, detalhe?: { nome: string; municipio: string; uf: string; personId: string }) => boolean
   comprarCreditos: (quantidade: number) => void
+  propostas: Proposta[]
+  irPara: (destino: View) => void
 }
 
 export function Home({
@@ -21,6 +25,8 @@ export function Home({
   desbloqueadas,
   desbloquearPropriedade,
   comprarCreditos,
+  propostas,
+  irPara,
 }: Props) {
   const [aba, setAba] = useState<'properties' | 'contacts'>('properties')
   const [filtro, setFiltro] = useState('')
@@ -151,6 +157,14 @@ export function Home({
           )}
         </section>
       </div>
+      <MinhaCarteira
+        creditos={creditos}
+        desbloqueadas={desbloqueadas}
+        comprarCreditos={comprarCreditos}
+        propostas={propostas}
+        abrirPropriedade={abrirPropriedade}
+        verPropostas={() => irPara('credit')}
+      />
     </div>
   )
 }

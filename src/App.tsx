@@ -49,7 +49,11 @@ export default function App() {
     }
   })
 
-  function desbloquearPropriedade(codigo: string, custo: number): boolean {
+  function desbloquearPropriedade(
+    codigo: string,
+    custo: number,
+    detalhe?: { nome: string; municipio: string; uf: string; personId: string },
+  ): boolean {
     if (desbloqueadas.has(codigo)) return true
     if (creditos < custo) return false
     const novoSaldo = creditos - custo
@@ -58,6 +62,23 @@ export default function App() {
     setDesbloqueadas(novas)
     localStorage.setItem('vertice-creditos', String(novoSaldo))
     localStorage.setItem('vertice-desbloqueadas', JSON.stringify([...novas]))
+    if (detalhe) {
+      try {
+        const atuais = JSON.parse(
+          localStorage.getItem('vertice-desbloqueadas-detalhe') ?? '[]',
+        ) as Array<Record<string, string>>
+        const semDuplicar = atuais.filter((item) => item.codigo !== codigo)
+        localStorage.setItem(
+          'vertice-desbloqueadas-detalhe',
+          JSON.stringify([{ codigo, ...detalhe }, ...semDuplicar]),
+        )
+      } catch {
+        localStorage.setItem(
+          'vertice-desbloqueadas-detalhe',
+          JSON.stringify([{ codigo, ...detalhe }]),
+        )
+      }
+    }
     return true
   }
 
@@ -203,6 +224,8 @@ export default function App() {
           desbloqueadas={desbloqueadas}
           desbloquearPropriedade={desbloquearPropriedade}
           comprarCreditos={comprarCreditos}
+          propostas={propostas}
+          irPara={irPara}
         />
       )}
       {(view === 'contacts' || view === 'credit') && (

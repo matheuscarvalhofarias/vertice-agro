@@ -30,7 +30,7 @@ interface Props {
   abrirPropriedade: (personId: string, codigoParcela: string) => void
   creditos: number
   desbloqueadas: Set<string>
-  desbloquearPropriedade: (codigo: string, custo: number) => boolean
+  desbloquearPropriedade: (codigo: string, custo: number, detalhe?: { nome: string; municipio: string; uf: string; personId: string }) => boolean
   comprarCreditos: (quantidade: number) => void
   embutido?: boolean
   filtro?: string
@@ -85,7 +85,7 @@ export function PropriedadesDisponiveis({
 
   function confirmarDesbloqueio() {
     if (!pendente) return
-    if (desbloquearPropriedade(pendente.parcela.codigo, CUSTO_DESBLOQUEIO)) {
+    if (desbloquearPropriedade(pendente.parcela.codigo, CUSTO_DESBLOQUEIO, { nome: pendente.parcela.nome, municipio: pendente.municipio, uf: pendente.uf, personId: pendente.personId })) {
       const item = pendente
       setPendente(null)
       abrirPropriedade(item.personId, item.parcela.codigo)
