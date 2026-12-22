@@ -4,6 +4,7 @@ import { IconeBusca } from '../components/Icones'
 import { BarraAnimada, NumeroAnimado } from '../components/NumeroAnimado'
 import { ResumoDossie } from '../components/ResumoDossie'
 import { Tooltip } from '../components/Tooltip'
+import { simularAgrocheck } from '../services/agrocheck'
 import { money, num, type Produtor, type Proposta } from '../data/poc'
 import { useAsync } from '../hooks/useAsync'
 import { buscarLugares } from '../services/openMeteo'
@@ -362,26 +363,22 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
                 ✓ AGRO<span>CHECK</span>
                 <small>Verificações simuladas</small>
               </h2>
-              {(
-                [
-                  ['Processos · Polo passivo', '2 ocorrências demonstrativas', 'check-36211.svg'],
-                  ['Processos · Polo ativo', 'Nenhum registro neste cenário', 'check-b9d8e.svg'],
-                  ['Dívida ativa da União', 'Sem pendências neste cenário', 'check-92d2e.svg'],
-                  ['Situação na Receita Federal', 'Situação cadastral ativa', 'check-df8f7.svg'],
-                  ['DAP / CAF', 'Cadastro regular', 'check-beb6b.svg'],
-                  ['Trabalho escravo', 'Nenhum registro encontrado', 'check-03fac.svg'],
-                  ['Infrações ambientais', 'Nenhuma ocorrência', 'check-47800.svg'],
-                  ['Embargos', '0,00 ha embargados', 'check-6d61e.svg'],
-                  ['Quadro societário', '2 sócios cadastrados', 'check-7d7a3.svg'],
-                ] as Array<[string, string, string]>
-              ).map(([titulo, resultado, arquivo]) => (
-                <details className="check-row" key={titulo}>
+              {simularAgrocheck(person).map((item) => (
+                <details className="check-row" key={item.titulo}>
                   <summary>
-                    <img className="asset-icon" alt="" src={`assets/${arquivo}`} />
-                    <span>{titulo}</span>
+                    <img className="asset-icon" alt="" src={`assets/${item.arquivo}`} />
+                    <span>{item.titulo}</span>
+                    <span
+                      className={`badge ${item.nivel === 'ok' ? 'green' : item.nivel === 'risco' ? 'red' : ''}`}
+                    >
+                      {item.nivel === 'ok' ? 'Regular' : item.nivel === 'risco' ? 'Risco' : 'Atenção'}
+                    </span>
                     <b>+</b>
                   </summary>
-                  <p>{resultado}. Base simulada atualizada em 09/11/2026.</p>
+                  <p>
+                    <strong>{item.resultado}.</strong> {item.detalhe} Base simulada atualizada em
+                    22/12/2026.
+                  </p>
                 </details>
               ))}
             </div>
