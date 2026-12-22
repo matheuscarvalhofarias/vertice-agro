@@ -5,7 +5,7 @@ import 'mapbox-gl/dist/mapbox-gl.css'
 import type { Lugar, ParcelaSigef, Queimadas } from '../types'
 import { useAsync } from '../hooks/useAsync'
 import { buscarQueimadas } from '../services/inpe'
-import { camadasGeoServer, urlTileWms } from '../services/camadas'
+import { camadaVisivelNaBbox, camadasGeoServer, urlTileWms } from '../services/camadas'
 
 const TOKEN_MAPBOX = import.meta.env.VITE_MAPBOX_TOKEN as string | undefined
 const RAIOS_KM = [25, 50, 100, 200] as const
@@ -282,7 +282,7 @@ interface PropsMapa {
   destacada: string | null
   foco: string | null
   visivel?: boolean
-  aoRegistrarCaptura?: (capturar: (() => MapaRelatorio | null) | null) => void
+  aoRegistrarCaptura?: (capturar: (() => Promise<MapaRelatorio | null>) | null) => void
 }
 
 export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = true, aoRegistrarCaptura }: PropsMapa) {
@@ -459,16 +459,26 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
 
   useEffect(() => {
     if (!aoRegistrarCaptura) return
-    aoRegistrarCaptura(() => {
+    aoRegistrarCaptura(async () => {
       const mapa = instanciaRef.current
       const limites = mapa?.getBounds()
       if (!mapa || !limites) return null
-      const legenda: LegendaMapa[] = camadasGeoServer
-        .filter((camada) => camadasRef.current.has(camada.id))
+      const bbox: [number, number, number, number] = [
+        limites.getWest(),
+        limites.getSouth(),
+        limites.getEast(),
+        limites.getNorth(),
+      ]
+      const ativas = camadasGeoServer.filter((camada) => camadasRef.current.has(camada.id))
+      const presencas = await Promise.all(
+        ativas.map((camada) => camadaVisivelNaBbox(camada, bbox)),
+      )
+      const legenda: LegendaMapa[] = ativas
+        .filter((_, indice) => presencas[indice])
         .map((camada) => ({ nome: camada.nome, detalhe: camada.fonte, cor: camada.cor }))
       return {
         imagem: mapa.getCanvas().toDataURL('image/png'),
-        bbox: [limites.getWest(), limites.getSouth(), limites.getEast(), limites.getNorth()],
+        bbox,
         zoom: mapa.getZoom(),
         estilo: ESTILOS_MAPA.find((item) => item.id === estilo)?.nome ?? estilo,
         legenda,

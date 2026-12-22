@@ -72,16 +72,22 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
   ]
   const destacada = selecionada ?? parcelas[farmInicial]?.codigo ?? null
   const parcelaDestacada = parcelasMapa.find((parcela) => parcela.codigo === destacada) ?? null
-  const capturarMapaRef = useRef<(() => MapaRelatorio | null) | null>(null)
+  const capturarMapaRef = useRef<(() => Promise<MapaRelatorio | null>) | null>(null)
+  const [gerandoPdf, setGerandoPdf] = useState(false)
   const [mapaRelatorio, setMapaRelatorio] = useState<MapaRelatorio | null>(null)
   const registrarCapturaMapa = useCallback(
-    (capturar: (() => MapaRelatorio | null) | null) => {
+    (capturar: (() => Promise<MapaRelatorio | null>) | null) => {
       capturarMapaRef.current = capturar
     },
     [],
   )
-  function exportarPdf() {
-    setMapaRelatorio(capturarMapaRef.current?.() ?? null)
+  async function exportarPdf() {
+    setGerandoPdf(true)
+    try {
+      setMapaRelatorio((await capturarMapaRef.current?.()) ?? null)
+    } finally {
+      setGerandoPdf(false)
+    }
     window.setTimeout(() => window.print(), 250)
   }
   const [ano, setAno] = useState('2026')
@@ -149,8 +155,8 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
           <button className="btn-action-secondary" onClick={novaProposta} title="Criar nova proposta de crédito">
             <span>+ Nova Proposta</span>
           </button>
-          <button className="btn-action-secondary btn-imprimir" onClick={exportarPdf} title="Exportar o dossiê em PDF pela janela de impressão">
-            <span>Exportar PDF</span>
+          <button className="btn-action-secondary btn-imprimir" onClick={exportarPdf} disabled={gerandoPdf} title="Exportar o dossiê em PDF pela janela de impressão">
+            <span>{gerandoPdf ? 'Gerando…' : 'Exportar PDF'}</span>
           </button>
         </div>
       </header>

@@ -138,3 +138,46 @@ export function urlTileWms(camada: CamadaGeoServer): string {
   })
   return `${camada.servidor}?${parametros.toString()}&bbox={bbox-epsg-3857}`
 }
+
+
+export async function camadaVisivelNaBbox(
+  camada: CamadaGeoServer,
+  bbox: [number, number, number, number],
+): Promise<boolean> {
+  const largura = 512
+  const altura = Math.min(512, Math.max(128, Math.round((512 * (bbox[3] - bbox[1])) / (bbox[2] - bbox[0]))))
+  const parametros = new URLSearchParams({
+    service: 'WMS',
+    version: '1.1.1',
+    request: 'GetMap',
+    layers: camada.camadas,
+    styles: '',
+    format: 'image/png',
+    transparent: 'true',
+    width: String(largura),
+    height: String(altura),
+    srs: 'EPSG:4326',
+    bbox: bbox.join(','),
+  })
+  try {
+    const resposta = await fetch(`${camada.servidor}?${parametros.toString()}`, {
+      signal: AbortSignal.timeout(6000),
+    })
+    if (!resposta.ok) return false
+    const imagem = await createImageBitmap(await resposta.blob())
+    const tela = document.createElement('canvas')
+    tela.width = imagem.width
+    tela.height = imagem.height
+    const contexto = tela.getContext('2d')
+    if (!contexto) return false
+    contexto.drawImage(imagem, 0, 0)
+    const pixels = contexto.getImageData(0, 0, tela.width, tela.height).data
+    let visiveis = 0
+    for (let i = 3; i < pixels.length; i += 4) {
+      if (pixels[i] > 16 && ++visiveis >= 20) return true
+    }
+    return false
+  } catch {
+    return false
+  }
+}
