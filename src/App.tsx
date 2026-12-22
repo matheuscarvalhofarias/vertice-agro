@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Shell, type View } from './components/Shell'
-import { barter, initialProposals, money, people, type Produtor, type Proposta } from './data/poc'
+import { barter, initialProposals, money, people, recentProperties, type Produtor, type Proposta } from './data/poc'
 import { Dossier } from './views/Dossier'
 import { Home } from './views/Home'
 import { Hub } from './views/Hub'
@@ -37,56 +37,6 @@ export default function App() {
     return initialProposals
   })
   const [modal, setModal] = useState<Modal>(null)
-  const [creditos, setCreditos] = useState<number>(() => {
-    const salvo = Number(localStorage.getItem('vertice-creditos'))
-    return Number.isFinite(salvo) && localStorage.getItem('vertice-creditos') != null ? salvo : 30
-  })
-  const [desbloqueadas, setDesbloqueadas] = useState<Set<string>>(() => {
-    try {
-      return new Set(JSON.parse(localStorage.getItem('vertice-desbloqueadas') ?? '[]') as string[])
-    } catch {
-      return new Set()
-    }
-  })
-
-  function desbloquearPropriedade(
-    codigo: string,
-    custo: number,
-    detalhe?: { nome: string; municipio: string; uf: string; personId: string },
-  ): boolean {
-    if (desbloqueadas.has(codigo)) return true
-    if (creditos < custo) return false
-    const novoSaldo = creditos - custo
-    const novas = new Set(desbloqueadas).add(codigo)
-    setCreditos(novoSaldo)
-    setDesbloqueadas(novas)
-    localStorage.setItem('vertice-creditos', String(novoSaldo))
-    localStorage.setItem('vertice-desbloqueadas', JSON.stringify([...novas]))
-    if (detalhe) {
-      try {
-        const atuais = JSON.parse(
-          localStorage.getItem('vertice-desbloqueadas-detalhe') ?? '[]',
-        ) as Array<Record<string, string>>
-        const semDuplicar = atuais.filter((item) => item.codigo !== codigo)
-        localStorage.setItem(
-          'vertice-desbloqueadas-detalhe',
-          JSON.stringify([{ codigo, ...detalhe }, ...semDuplicar]),
-        )
-      } catch {
-        localStorage.setItem(
-          'vertice-desbloqueadas-detalhe',
-          JSON.stringify([{ codigo, ...detalhe }]),
-        )
-      }
-    }
-    return true
-  }
-
-  function comprarCreditos(quantidade: number) {
-    const novoSaldo = creditos + quantidade
-    setCreditos(novoSaldo)
-    localStorage.setItem('vertice-creditos', String(novoSaldo))
-  }
   const [erroBusca, setErroBusca] = useState('')
   const dialogoRef = useRef<HTMLDialogElement>(null)
 
@@ -171,6 +121,13 @@ export default function App() {
     evento.preventDefault()
     const dados = new FormData(evento.currentTarget)
     const termo = String(dados.get('query') ?? '').toLowerCase().trim()
+    const propriedade = recentProperties.find((p) =>
+      `${p.name} ${p.location}`.toLowerCase().includes(termo),
+    )
+    if (propriedade) {
+      abrirProdutor(propriedade.personId, propriedade.farmIndex)
+      return
+    }
     const produtor = people.find((p) =>
       `${p.name} ${p.doc} ${p.city} ${p.crop}`.toLowerCase().includes(termo),
     )
@@ -220,12 +177,6 @@ export default function App() {
           abrirProdutor={abrirProdutor}
           abrirPropriedade={abrirPropriedade}
           novaConsulta={() => setModal({ tipo: 'busca' })}
-          creditos={creditos}
-          desbloqueadas={desbloqueadas}
-          desbloquearPropriedade={desbloquearPropriedade}
-          comprarCreditos={comprarCreditos}
-          propostas={propostas}
-          irPara={irPara}
         />
       )}
       {(view === 'contacts' || view === 'credit') && (
@@ -282,12 +233,12 @@ export default function App() {
                 </form>
                 <div className="demo-examples">
                   <span>EXEMPLOS DISPONÍVEIS NA DEMONSTRAÇÃO</span>
-                  {people.slice(0, 4).map((p) => (
-                    <button key={p.id} type="button" onClick={() => abrirProdutor(p.id)}>
+                  {recentProperties.map((p) => (
+                    <button key={p.id} type="button" onClick={() => abrirProdutor(p.personId, p.farmIndex)}>
                       <span>
                         <strong>{p.name}</strong>
                         <small>
-                          {p.city} / {p.state} · {p.crop}
+                          {p.location} · {p.area}
                         </small>
                       </span>
                       <span>→</span>
