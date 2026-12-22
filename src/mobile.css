@@ -2358,13 +2358,6 @@
   min-height: 0;
 }
 
-.disponiveis-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  height: 100%;
-  box-sizing: border-box;
-}
 
 .creditos-saldo {
   display: flex;
