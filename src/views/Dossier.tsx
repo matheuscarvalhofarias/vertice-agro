@@ -268,12 +268,30 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
                 </div>
               </div>
               <div className="gauge">
-                <img src="assets/dossier-62f00.svg" alt="Indicador de desmatamento" />
-                <strong>
-                  {ano === '2026' ? '0' : '0,003'}
-                  <small>/dia</small>
-                </strong>
-                <span>Taxa de desmatamento · {ano}</span>
+                <div className="gauge-head">
+                  <span>Taxa de desmatamento</span>
+                  <span className="gauge-ano">{ano}</span>
+                </div>
+                <div className="gauge-arc" role="img" aria-label={`Taxa de desmatamento em ${ano}: ${ano === '2026' ? '0' : '0,003'} hectares por dia`}>
+                  <svg viewBox="0 0 200 112" aria-hidden="true">
+                    <path d="M 16 104 A 84 84 0 0 1 184 104" fill="none" stroke="#e9ecf1" strokeWidth="16" strokeLinecap="round" />
+                    <path
+                      d="M 16 104 A 84 84 0 0 1 184 104"
+                      fill="none"
+                      stroke="#8fca4a"
+                      strokeWidth="16"
+                      strokeLinecap="round"
+                      strokeDasharray={`${ano === '2026' ? 6 : 52} 264`}
+                    />
+                  </svg>
+                  <strong>
+                    {ano === '2026' ? '0' : '0,003'}
+                    <small> ha/dia</small>
+                  </strong>
+                </div>
+                <span className="gauge-status">
+                  {ano === '2026' ? 'Sem desmatamento no período' : 'Taxa baixa no período'}
+                </span>
               </div>
               <div className="panel-callout">
                 <h3>Da informação à decisão</h3>

@@ -186,15 +186,20 @@ export function ResumoDossie({ person, parcela, totalMunicipio, lugar, mapa }: P
             sul {mapa.bbox[1].toFixed(5)}, leste {mapa.bbox[2].toFixed(5)}, norte{' '}
             {mapa.bbox[3].toFixed(5)}
           </figcaption>
-          <ul className="resumo-legenda" aria-label="Legenda das camadas ativas">
-            {mapa.legenda.map((item) => (
-              <li key={item.nome}>
-                <span className="resumo-legenda-cor" style={{ background: item.cor }} />
-                {item.nome}
-                {item.detalhe ? ` · ${item.detalhe}` : ''}
-              </li>
-            ))}
-          </ul>
+          {mapa.legenda.length > 0 && (
+            <>
+              <p className="resumo-legenda-titulo">Legenda das camadas ativas</p>
+              <ul className="resumo-legenda">
+                {mapa.legenda.map((item) => (
+                  <li key={item.nome}>
+                    <span className="resumo-legenda-cor" style={{ background: item.cor }} />
+                    {item.nome}
+                    {item.detalhe ? ` · ${item.detalhe}` : ''}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </figure>
       ) : (
         <p>Mapa não capturado: ele ainda não tinha carregado no momento da geração.</p>

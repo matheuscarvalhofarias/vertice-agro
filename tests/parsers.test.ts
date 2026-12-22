@@ -253,7 +253,7 @@ describe('sigef', () => {
 
 describe('camadas geoserver', () => {
   it('monta tile WMS transparente em EPSG:3857 para o Mapbox', () => {
-    expect(camadasGeoServer).toHaveLength(5)
+    expect(camadasGeoServer).toHaveLength(10)
     for (const camada of camadasGeoServer) {
       const url = urlTileWms(camada)
       expect(url).toContain('service=WMS')

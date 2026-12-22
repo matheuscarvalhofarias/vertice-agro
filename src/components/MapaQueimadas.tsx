@@ -462,20 +462,9 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
       const mapa = instanciaRef.current
       const limites = mapa?.getBounds()
       if (!mapa || !limites) return null
-      const legenda: LegendaMapa[] = [
-        { nome: 'Parcelas certificadas', detalhe: 'SIGEF/INCRA', cor: '#4caf50' },
-        { nome: 'Focos de queimada', detalhe: 'INPE', cor: '#f54900' },
-        { nome: `Raio de ${raioKm} km`, detalhe: 'área de busca dos focos', cor: '#2f7bff' },
-        { nome: 'Centro do município', cor: '#00c8f8' },
-      ]
-      if (estilo === 'satelite') {
-        legenda.push({ nome: 'Imagem de satélite', detalhe: 'Esri World Imagery', cor: '#6b7f59' })
-      }
-      for (const camada of camadasGeoServer) {
-        if (camadasRef.current.has(camada.id)) {
-          legenda.push({ nome: camada.nome, detalhe: camada.fonte, cor: camada.cor })
-        }
-      }
+      const legenda: LegendaMapa[] = camadasGeoServer
+        .filter((camada) => camadasRef.current.has(camada.id))
+        .map((camada) => ({ nome: camada.nome, detalhe: camada.fonte, cor: camada.cor }))
       return {
         imagem: mapa.getCanvas().toDataURL('image/png'),
         bbox: [limites.getWest(), limites.getSouth(), limites.getEast(), limites.getNorth()],
@@ -584,7 +573,7 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
           </div>
           <p className="mapa-fonte">
             Fonte: INPE Queimadas (focos) · SIGEF/INCRA (polígonos verdes das parcelas) ·
-            camadas WMS públicas (INPE/TerraBrasilis e ICMBio/INDE) · mapa Mapbox
+            camadas WMS públicas (INPE/TerraBrasilis, ICMBio, ANM e DNIT via INDE) · mapa Mapbox
           </p>
         </div>
       )}

@@ -39,6 +39,11 @@
   background: #0d1522;
 }
 
+.camadas-mapa {
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+}
+
 .mapa-fonte {
   font-size: 12px;
   color: var(--muted);
@@ -1136,8 +1141,8 @@
     padding: 14px;
   }
 
-  .gauge img {
-    width: 112px;
+  .gauge-arc {
+    width: 172px;
   }
 
   .panel-callout {
@@ -1621,6 +1626,13 @@
     font-size: 9pt;
     color: #3f4f68;
     margin-top: 4px;
+  }
+
+  .resumo-legenda-titulo {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #0e2a5c;
+    margin: 10px 0 0;
   }
 
   .resumo-legenda {

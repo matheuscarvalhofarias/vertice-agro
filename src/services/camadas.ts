@@ -9,6 +9,8 @@ export interface CamadaGeoServer {
 
 const INPE = 'https://terrabrasilis.dpi.inpe.br/geoserver/wms'
 const INDE_ICMBIO = 'https://geoservicos.inde.gov.br/geoserver/ICMBio/wms'
+const INDE_ANM = 'https://geoservicos.inde.gov.br/geoserver/ANM/wms'
+const INDE_DNIT = 'https://geoservicos.inde.gov.br/geoserver/DNIT/wms'
 
 export const camadasGeoServer: CamadaGeoServer[] = [
   {
@@ -45,7 +47,7 @@ export const camadasGeoServer: CamadaGeoServer[] = [
     id: 'desmatamento-deter',
     nome: 'Alertas de desmatamento (DETER)',
     fonte: 'INPE/TerraBrasilis',
-    cor: '#e07b39',
+    cor: '#8a5f4b',
     servidor: INPE,
     camadas: 'deter-cerrado-nb:deter_cerrado,deter-amz:deter_amz',
   },
@@ -61,7 +63,7 @@ export const camadasGeoServer: CamadaGeoServer[] = [
     id: 'hidrografia',
     nome: 'Hidrografia',
     fonte: 'INPE/PRODES',
-    cor: '#3388ff',
+    cor: '#0000ff',
     servidor: INPE,
     camadas: [
       'prodes-cerrado-nb:hydrography',
@@ -71,6 +73,53 @@ export const camadasGeoServer: CamadaGeoServer[] = [
       'prodes-pampa-nb:hydrography',
       'prodes-pantanal-nb:hydrography',
     ].join(','),
+  },
+  {
+    id: 'desmatamento-prodes',
+    nome: 'Desmatamento anual (PRODES)',
+    fonte: 'INPE/TerraBrasilis',
+    cor: '#ffc300',
+    servidor: INPE,
+    camadas: [
+      'prodes-cerrado-nb:yearly_deforestation',
+      'prodes-amazon-nb:yearly_deforestation_biome',
+      'prodes-caatinga-nb:yearly_deforestation',
+      'prodes-mata-atlantica-nb:yearly_deforestation',
+      'prodes-pantanal-nb:yearly_deforestation',
+      'prodes-pampa-nb:yearly_deforestation',
+    ].join(','),
+  },
+  {
+    id: 'processos-minerarios',
+    nome: 'Processos minerários ativos',
+    fonte: 'ANM/INDE',
+    cor: '#338dff',
+    servidor: INDE_ANM,
+    camadas: 'ANM:processos_minerarios_ativos',
+  },
+  {
+    id: 'rodovias-dnit',
+    nome: 'Rodovias (SNV)',
+    fonte: 'DNIT/INDE',
+    cor: '#ff0000',
+    servidor: INDE_DNIT,
+    camadas: 'DNIT:snv_202507a',
+  },
+  {
+    id: 'autos-infracao-icmbio',
+    nome: 'Autos de infração',
+    fonte: 'ICMBio/INDE',
+    cor: '#ad1457',
+    servidor: INDE_ICMBIO,
+    camadas: 'ICMBio:autos_infracao_icmbio',
+  },
+  {
+    id: 'cavidades-naturais',
+    nome: 'Cavidades naturais (cavernas)',
+    fonte: 'ICMBio/INDE',
+    cor: '#6d4c41',
+    servidor: INDE_ICMBIO,
+    camadas: 'ICMBio:canie_052026_p',
   },
 ]
 
