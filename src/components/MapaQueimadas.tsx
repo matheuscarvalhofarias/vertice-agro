@@ -308,6 +308,7 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
     () => typeof window !== 'undefined' && window.matchMedia('(min-width: 821px)').matches,
   )
   const [buscaCamada, setBuscaCamada] = useState('')
+  const [camadasCarregando, setCamadasCarregando] = useState<Set<string>>(new Set())
   const [erroMapa, setErroMapa] = useState('')
   const camadasRef = useRef<Set<string>>(new Set())
   const raioAplicadoRef = useRef<number>(100)
@@ -360,6 +361,17 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
         destacar(mapa, dadosRef.current.destacada)
         voarParaParcela(mapa, dadosRef.current.parcelas, dadosRef.current.foco)
       }
+    })
+    mapa.on('sourcedata', (evento) => {
+      const fonte = evento.sourceId
+      if (!fonte?.startsWith('wms-') || !evento.isSourceLoaded) return
+      const id = fonte.slice(4)
+      setCamadasCarregando((atuais) => {
+        if (!atuais.has(id)) return atuais
+        const novas = new Set(atuais)
+        novas.delete(id)
+        return novas
+      })
     })
     mapa.on('click', 'focos', (evento) => {
       const foco = evento.features?.[0]
@@ -494,8 +506,22 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
     const novas = new Set(camadasRef.current)
     if (novas.has(id)) {
       novas.delete(id)
+      setCamadasCarregando((atuais) => {
+        const restantes = new Set(atuais)
+        restantes.delete(id)
+        return restantes
+      })
     } else {
       novas.add(id)
+      setCamadasCarregando((atuais) => new Set(atuais).add(id))
+      window.setTimeout(() => {
+        setCamadasCarregando((atuais) => {
+          if (!atuais.has(id)) return atuais
+          const restantes = new Set(atuais)
+          restantes.delete(id)
+          return restantes
+        })
+      }, 30000)
     }
     camadasRef.current = novas
     setCamadasAtivas(novas)
@@ -567,6 +593,17 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
               </button>
             )}
             <span className="mapa-toque-dica">Arraste para explorar · pinça para zoom</span>
+            {camadasCarregando.size > 0 && (
+              <span className="mapa-carregando" role="status">
+                <span className="camada-spinner" aria-hidden="true" />
+                Carregando{' '}
+                {camadasGeoServer
+                  .filter((camada) => camadasCarregando.has(camada.id))
+                  .map((camada) => camada.nome)
+                  .join(', ')}
+                …
+              </span>
+            )}
             {camadasAbertas && (
               <section id="camadas-geoserver" className="camadas-mapa aberta" aria-label="Camadas GeoServer">
                 <div className="camadas-mapa-head">
@@ -622,6 +659,9 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
                           {camada.nome}
                           <small>{camada.fonte}</small>
                         </span>
+                        {camadasCarregando.has(camada.id) && (
+                          <span className="camada-spinner" aria-label="Carregando camada" role="status" />
+                        )}
                       </label>
                     ))}
                   {camadasGeoServer.every(

@@ -2257,3 +2257,60 @@
     background-image: url('/vertice-agro/assets/home-video-poster.jpg');
   }
 }
+
+
+.camada-spinner {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 2px solid #d5dee9;
+  border-top-color: #334155;
+  animation: girar 0.7s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mapa-carregando {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fcfdfe;
+  border: 1px solid #d5dee9;
+  color: #1c2430;
+  box-shadow: 0 4px 16px rgba(15, 23, 32, 0.14);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mapa-carregando .camada-spinner {
+  margin-left: 0;
+}
+
+.dark .mapa-carregando {
+  background: #1f2228;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f1f3f5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camada-spinner {
+    animation-duration: 2s;
+  }
+}
