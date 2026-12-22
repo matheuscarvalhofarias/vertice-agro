@@ -1,0 +1,189 @@
+import { money, num, type Produtor } from '../data/poc'
+import { useAsync } from '../hooks/useAsync'
+import { alertasDoClima } from '../services/alertas'
+import { buscarComparacaoChuva } from '../services/nasaPower'
+import { buscarClima } from '../services/openMeteo'
+import type { Lugar, ParcelaSigef } from '../types'
+
+interface Props {
+  person: Produtor
+  parcela: ParcelaSigef | null
+  totalMunicipio: number | null
+  lugar: Lugar | null
+}
+
+function decimal(valor: number, casas = 1): string {
+  return valor.toFixed(casas).replace('.', ',')
+}
+
+function ClimaResumo({ lugar }: { lugar: Lugar }) {
+  const clima = useAsync(() => buscarClima(lugar), [lugar.latitude, lugar.longitude])
+  const chuva = useAsync(
+    () => buscarComparacaoChuva(lugar, 90),
+    [lugar.latitude, lugar.longitude],
+  )
+  return (
+    <>
+      <h2>Clima e solo · {lugar.nome} / {lugar.uf} (dado real)</h2>
+      {clima.status === 'carregando' && <p>Carregando clima da Open-Meteo…</p>}
+      {clima.status === 'erro' && <p>Clima indisponível agora: {clima.mensagem}</p>}
+      {clima.status === 'pronto' && (
+        <>
+          <dl>
+            <div>
+              <dt>Temperatura agora</dt>
+              <dd>
+                {decimal(clima.dados.atual.temperatura)}°C · umidade do ar{' '}
+                {clima.dados.atual.umidadeAr}%
+              </dd>
+            </div>
+            <div>
+              <dt>Umidade do solo</dt>
+              <dd>
+                superfície {decimal(clima.dados.solo.superficie * 100)}% · raiz (9–27 cm){' '}
+                {decimal(clima.dados.solo.raiz * 100)}%
+              </dd>
+            </div>
+            <div>
+              <dt>Chuva prevista em 7 dias</dt>
+              <dd>
+                {decimal(
+                  clima.dados.previsao.reduce((soma, dia) => soma + dia.chuvaMm, 0),
+                )}{' '}
+                mm no total
+              </dd>
+            </div>
+          </dl>
+          {alertasDoClima(clima.dados).map((alerta) => (
+            <p key={alerta.tipo}>
+              <strong>{alerta.titulo}:</strong> {alerta.detalhe}
+            </p>
+          ))}
+        </>
+      )}
+      <h2>Chuva histórica · NASA POWER (dado real)</h2>
+      {chuva.status === 'carregando' && <p>Carregando histórico da NASA POWER…</p>}
+      {chuva.status === 'erro' && <p>Histórico indisponível agora: {chuva.mensagem}</p>}
+      {chuva.status === 'pronto' && (
+        <p>
+          {decimal(chuva.dados.atual.totalMm)} mm nos últimos 90 dias (
+          {chuva.dados.atual.inicio.split('-').reverse().join('/')} a{' '}
+          {chuva.dados.atual.fim.split('-').reverse().join('/')})
+          {chuva.dados.anterior
+            ? `, contra ${decimal(chuva.dados.anterior.totalMm)} mm no mesmo período do ano anterior${
+                chuva.dados.variacaoPct != null
+                  ? ` (${chuva.dados.variacaoPct >= 0 ? '+' : ''}${decimal(chuva.dados.variacaoPct)}%)`
+                  : ''
+              }.`
+            : '. Comparação com o ano anterior indisponível agora.'}
+        </p>
+      )}
+    </>
+  )
+}
+
+export function ResumoDossie({ person, parcela, totalMunicipio, lugar }: Props) {
+  const hoje = new Date().toLocaleDateString('pt-BR')
+  return (
+    <section className="resumo-impressao" aria-hidden="true">
+      <header>
+        <h1>Vértice Agro · Dossiê do produtor</h1>
+        <p>
+          {person.name} · {person.city} / {person.state} · gerado em {hoje}
+        </p>
+        <p>
+          <strong>Selo POC:</strong> produtor, score e valores financeiros são demonstrativos. As
+          seções marcadas como dado real vêm de SIGEF/INCRA, Open-Meteo e NASA POWER.
+        </p>
+      </header>
+      <h2>Produtor (POC)</h2>
+      <dl>
+        <div>
+          <dt>Documento</dt>
+          <dd>{person.doc}</dd>
+        </div>
+        <div>
+          <dt>Cultura principal</dt>
+          <dd>{person.crop}</dd>
+        </div>
+        <div>
+          <dt>Score de risco</dt>
+          <dd>
+            {person.score}/100 · {person.score >= 75 ? 'Baixo risco' : 'Atenção'}
+          </dd>
+        </div>
+        <div>
+          <dt>Área total demonstrativa</dt>
+          <dd>
+            {num(person.area)} ha em {person.farms} propriedades
+          </dd>
+        </div>
+        <div>
+          <dt>Receita projetada</dt>
+          <dd>{money(person.revenue)}</dd>
+        </div>
+        <div>
+          <dt>Limite de referência</dt>
+          <dd>{money(person.limit)}</dd>
+        </div>
+      </dl>
+      <h2>Propriedade selecionada · SIGEF/INCRA (dado real)</h2>
+      {parcela ? (
+        <dl>
+          <div>
+            <dt>Denominação</dt>
+            <dd>{parcela.nome}</dd>
+          </div>
+          <div>
+            <dt>Município</dt>
+            <dd>
+              {person.city} / {person.state}
+              {totalMunicipio != null
+                ? ` · ${num(totalMunicipio)} parcelas certificadas no município`
+                : ''}
+            </dd>
+          </div>
+          <div>
+            <dt>Área certificada</dt>
+            <dd>
+              {parcela.areaHa != null ? `${num(Math.round(parcela.areaHa))} ha` : 'Não informada'}
+            </dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{parcela.status}</dd>
+          </div>
+          <div>
+            <dt>Natureza</dt>
+            <dd>{parcela.natureza}</dd>
+          </div>
+          <div>
+            <dt>Código da parcela</dt>
+            <dd>{parcela.codigo}</dd>
+          </div>
+          <div>
+            <dt>Centro aproximado</dt>
+            <dd>
+              {parcela.centro[1].toFixed(5)}, {parcela.centro[0].toFixed(5)}
+            </dd>
+          </div>
+        </dl>
+      ) : (
+        <p>Nenhuma parcela do SIGEF selecionada ou fonte indisponível no momento da geração.</p>
+      )}
+      <p>
+        O INCRA não publica o dono da parcela (LGPD), então a parcela acima não comprova vínculo
+        com o produtor da POC.
+      </p>
+      {lugar ? (
+        <ClimaResumo lugar={lugar} />
+      ) : (
+        <p>Clima do município indisponível no momento da geração.</p>
+      )}
+      <footer>
+        Fontes: SIGEF/INCRA (parcelas), Open-Meteo (clima e solo), NASA POWER (chuva histórica).
+        Documento gerado pelo Vértice Agro.
+      </footer>
+    </section>
+  )
+}

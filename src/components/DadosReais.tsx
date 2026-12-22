@@ -2,7 +2,8 @@ import { useState } from 'react'
 import type { Produtor } from '../data/poc'
 import { useAsync, type EstadoAsync } from '../hooks/useAsync'
 import { CULTURAS, buscarProducao } from '../services/ibge'
-import { buscarHistoricoChuva } from '../services/nasaPower'
+import { buscarComparacaoChuva } from '../services/nasaPower'
+import { alertasDoClima } from '../services/alertas'
 import { buscarClima } from '../services/openMeteo'
 import { buscarDolar } from '../services/ptax'
 import type { Lugar } from '../types'
@@ -30,6 +31,20 @@ function ClimaSolo({ lugar }: { lugar: Lugar }) {
       <Corpo estado={estado}>
         {(clima) => (
           <div>
+            {alertasDoClima(clima).length > 0 ? (
+              <div className="alertas-clima" role="alert">
+                {alertasDoClima(clima).map((alerta) => (
+                  <div key={alerta.tipo} className={`alerta-clima ${alerta.nivel}`}>
+                    <strong>{alerta.titulo}</strong>
+                    <span>{alerta.detalhe}</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="sem-alerta-clima">
+                Sem alerta de seca, geada ou chuva forte para os próximos 7 dias.
+              </p>
+            )}
             <div className="environment-stats">
               <div>
                 <strong>{clima.atual.temperatura.toFixed(1).replace('.', ',')}°C</strong>
@@ -57,7 +72,7 @@ function ClimaSolo({ lugar }: { lugar: Lugar }) {
               pontos={clima.previsao.map((dia) => ({
                 rotulo: dia.data.slice(8, 10) + '/' + dia.data.slice(5, 7),
                 valor: dia.chuvaMm,
-                titulo: `${dia.data.split('-').reverse().join('/')}: ${dia.chuvaMm.toFixed(1)} mm`,
+                titulo: `${dia.data.split('-').reverse().join('/')}: ${dia.chuvaMm.toFixed(1)} mm${dia.temperaturaMinima != null ? ` · mínima ${dia.temperaturaMinima.toFixed(1).replace('.', ',')}°C` : ''}`,
               }))}
             />
           </div>
@@ -69,21 +84,41 @@ function ClimaSolo({ lugar }: { lugar: Lugar }) {
 }
 
 function Historico({ lugar }: { lugar: Lugar }) {
-  const estado = useAsync(() => buscarHistoricoChuva(lugar, 90), [lugar.latitude, lugar.longitude])
+  const estado = useAsync(() => buscarComparacaoChuva(lugar, 90), [lugar.latitude, lugar.longitude])
   return (
     <div>
       <h2 className="section-title left">Histórico de chuva · últimos 90 dias</h2>
       <Corpo estado={estado}>
-        {(historico) => (
+        {({ atual, anterior, variacaoPct }) => (
           <div>
             <p>
-              <strong>{historico.totalMm.toFixed(1).replace('.', ',')} mm</strong> acumulados de{' '}
-              {historico.inicio.split('-').reverse().join('/')} a{' '}
-              {historico.fim.split('-').reverse().join('/')}
+              <strong>{atual.totalMm.toFixed(1).replace('.', ',')} mm</strong> acumulados de{' '}
+              {atual.inicio.split('-').reverse().join('/')} a{' '}
+              {atual.fim.split('-').reverse().join('/')}
             </p>
+            {anterior ? (
+              <p className="comparacao-chuva">
+                Mesmo período do ano anterior:{' '}
+                <strong>{anterior.totalMm.toFixed(1).replace('.', ',')} mm</strong>
+                {variacaoPct != null && (
+                  <>
+                    {' · '}
+                    <strong className={variacaoPct >= 0 ? 'chuva-mais' : 'chuva-menos'}>
+                      {variacaoPct >= 0 ? '↑' : '↓'}{' '}
+                      {Math.abs(variacaoPct).toFixed(1).replace('.', ',')}%
+                    </strong>{' '}
+                    {variacaoPct >= 0 ? 'mais chuva que no ano passado' : 'menos chuva que no ano passado'}
+                  </>
+                )}
+              </p>
+            ) : (
+              <p className="comparacao-chuva">
+                Comparação com o ano anterior indisponível agora na NASA POWER.
+              </p>
+            )}
             <GraficoBarras
               cor="#00bc7d"
-              pontos={historico.dias.map((dia, i) => ({
+              pontos={atual.dias.map((dia, i) => ({
                 rotulo: i % 15 === 0 ? dia.data.slice(8, 10) + '/' + dia.data.slice(5, 7) : '',
                 valor: dia.chuvaMm,
                 titulo: `${dia.data.split('-').reverse().join('/')}: ${dia.chuvaMm.toFixed(1)} mm`,
@@ -179,7 +214,7 @@ export function DadosReais({ person, lugar }: { person: Produtor; lugar: Lugar }
           POC demonstrativa.
         </p>
       </div>
-      <div style={{ display: 'grid', gap: 28 }}>
+      <div className="dados-reais-grid">
         <ClimaSolo lugar={lugar} />
         <Historico lugar={lugar} />
         <Producao lugar={lugar} />

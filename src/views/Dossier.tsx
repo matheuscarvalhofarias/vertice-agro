@@ -1,10 +1,11 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { DadosReais } from '../components/DadosReais'
 import { IconeBusca } from '../components/Icones'
+import { ResumoDossie } from '../components/ResumoDossie'
 import { money, num, type Produtor, type Proposta } from '../data/poc'
 import { useAsync } from '../hooks/useAsync'
 import { buscarLugares } from '../services/openMeteo'
-import { buscarPropriedadesSigef } from '../services/sigef'
+import { buscarPropriedadesSigef, buscarPropriedadesSigefPorNome } from '../services/sigef'
 
 const ModuloQueimadas = lazy(() =>
   import('../components/MapaQueimadas').then((modulo) => ({ default: modulo.ModuloQueimadas })),
@@ -37,13 +38,38 @@ interface Props {
 
 export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaInicial, voltar, novaConsulta, novaProposta, analisarProposta }: Props) {
   const [aba, setAba] = useState<Aba>(abaInicial ?? 'overview')
+  const [modoMobile, setModoMobile] = useState<'dados' | 'mapa'>(parcelaInicial ? 'mapa' : 'dados')
   const [selecionada, setSelecionada] = useState<string | null>(parcelaInicial ?? null)
   const sigef = useAsync(
     () => buscarPropriedadesSigef({ nome: person.city, uf: person.state }),
     [person.city, person.state],
   )
+  const [termoBusca, setTermoBusca] = useState('')
+  const [buscaAplicada, setBuscaAplicada] = useState('')
+  useEffect(() => {
+    const temporizador = window.setTimeout(() => {
+      setBuscaAplicada(termoBusca.trim().length >= 2 ? termoBusca.trim() : '')
+    }, 600)
+    return () => window.clearTimeout(temporizador)
+  }, [termoBusca])
+  const buscaSigef = useAsync(
+    () =>
+      buscaAplicada
+        ? buscarPropriedadesSigefPorNome({ nome: person.city, uf: person.state }, buscaAplicada)
+        : Promise.resolve(null),
+    [buscaAplicada, person.city, person.state],
+  )
   const parcelas = sigef.status === 'pronto' ? sigef.dados.parcelas : []
+  const parcelasBusca =
+    buscaAplicada && buscaSigef.status === 'pronto' ? buscaSigef.dados?.parcelas ?? [] : []
+  const buscando = buscaAplicada.length > 0
+  const parcelasExibidas = buscando && buscaSigef.status === 'pronto' ? parcelasBusca : parcelas
+  const parcelasMapa = [
+    ...parcelas,
+    ...parcelasBusca.filter((parcela) => !parcelas.some((item) => item.codigo === parcela.codigo)),
+  ]
   const destacada = selecionada ?? parcelas[farmInicial]?.codigo ?? null
+  const parcelaDestacada = parcelasMapa.find((parcela) => parcela.codigo === destacada) ?? null
   const [ano, setAno] = useState('2026')
   const [monitorando, setMonitorando] = useState(false)
   const isGoodScore = person.score >= 75
@@ -54,6 +80,28 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
     return encontrado
   }, [person.city, person.state])
   const propostasDoProdutor = propostas.filter((p) => p.person === person.id)
+
+  useEffect(() => {
+    if (!window.matchMedia('(max-width: 820px)').matches) return
+    const quadro = requestAnimationFrame(() => {
+      if (modoMobile === 'mapa') {
+        document.querySelector('.detail-map')?.scrollIntoView({ block: 'start' })
+      } else {
+        document.querySelector('#app-content')?.scrollTo({ top: 0 })
+      }
+    })
+    return () => cancelAnimationFrame(quadro)
+  }, [aba, modoMobile])
+
+  function trocarAba(novaAba: Aba) {
+    setAba(novaAba)
+    setModoMobile('dados')
+  }
+
+  function selecionarParcela(codigo: string) {
+    setSelecionada(codigo)
+    if (window.matchMedia('(max-width: 820px)').matches) setModoMobile('mapa')
+  }
 
   return (
     <div className="dossier-shell">
@@ -87,8 +135,8 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
           <button className="btn-action-secondary" onClick={novaProposta} title="Criar nova proposta de crédito">
             <span>+ Nova Proposta</span>
           </button>
-          <button className="btn-action-secondary" onClick={() => window.print()} title="Imprimir dossiê">
-            <span>Imprimir</span>
+          <button className="btn-action-secondary btn-imprimir" onClick={() => window.print()} title="Exportar o dossiê em PDF pela janela de impressão">
+            <span>Exportar PDF</span>
           </button>
         </div>
       </header>
@@ -97,7 +145,7 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
           <button
             key={item.id}
             className={`dossier-tab-btn ${aba === item.id ? 'active' : ''}`}
-            onClick={() => setAba(item.id)}
+            onClick={() => trocarAba(item.id)}
             role="tab"
             aria-selected={aba === item.id}
           >
@@ -108,14 +156,30 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
           </button>
         ))}
       </nav>
-      <div className="dossier-workspace">
+      <div className="dossier-mobile-switch" role="group" aria-label="Alternar entre dados e mapa">
+        <button
+          className={modoMobile === 'dados' ? 'active' : ''}
+          onClick={() => setModoMobile('dados')}
+          aria-pressed={modoMobile === 'dados'}
+        >
+          Dados
+        </button>
+        <button
+          className={modoMobile === 'mapa' ? 'active' : ''}
+          onClick={() => setModoMobile('mapa')}
+          aria-pressed={modoMobile === 'mapa'}
+        >
+          Mapa e camadas
+        </button>
+      </div>
+      <div className={`dossier-workspace modo-${modoMobile}`}>
         <section className="dossier-panel">
           {aba === 'overview' && (
             <div>
               <div className="identity">
                 <div className="identity-heading">
                   <h1>RESUMO DO PRODUTOR</h1>
-                  <button className="text-link" onClick={() => setAba('clima')} title="Ver dados reais do município">
+                  <button className="text-link" onClick={() => trocarAba('clima')} title="Ver dados reais do município">
                     Clima & Safra →
                   </button>
                 </div>
@@ -201,7 +265,7 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
               <div className="panel-callout">
                 <h3>Da informação à decisão</h3>
                 <p>Confira os riscos e avance para a análise de crédito.</p>
-                <button className="primary" onClick={() => setAba('financial')}>
+                <button className="primary" onClick={() => trocarAba('financial')}>
                   Analisar crédito →
                 </button>
               </div>
@@ -285,31 +349,57 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
                 Propriedades reais do município{' '}
                 {sigef.status === 'pronto' && <span>{num(sigef.dados.totalMunicipio)}</span>}
               </h2>
-              {sigef.status === 'carregando' && (
+              <div className="busca-sigef">
+                <input
+                  type="search"
+                  value={termoBusca}
+                  onChange={(evento) => setTermoBusca(evento.target.value)}
+                  placeholder="Buscar propriedade pelo nome no SIGEF"
+                  aria-label="Buscar propriedade pelo nome no SIGEF"
+                />
+                {termoBusca && (
+                  <button type="button" className="text-link" onClick={() => setTermoBusca('')}>
+                    Limpar
+                  </button>
+                )}
+              </div>
+              {sigef.status === 'carregando' && !buscando && (
                 <p>Buscando parcelas certificadas no SIGEF/INCRA…</p>
               )}
-              {sigef.status === 'erro' && (
+              {sigef.status === 'erro' && !buscando && (
                 <p>Fonte indisponível agora: {sigef.mensagem}</p>
               )}
-              {sigef.status === 'pronto' && sigef.dados.parcelas.length === 0 && (
+              {buscando && buscaSigef.status === 'carregando' && (
+                <p>Buscando “{buscaAplicada}” no SIGEF/INCRA…</p>
+              )}
+              {buscando && buscaSigef.status === 'erro' && (
+                <p>Busca indisponível agora: {buscaSigef.mensagem}. Mostrando as maiores.</p>
+              )}
+              {buscando && buscaSigef.status === 'pronto' && parcelasBusca.length === 0 && (
+                <p>
+                  Nenhuma parcela com “{buscaAplicada}” no nome em {person.city} / {person.state}.
+                  Confira a grafia, a busca usa o nome como está no SIGEF.
+                </p>
+              )}
+              {!buscando && sigef.status === 'pronto' && parcelas.length === 0 && (
                 <p>
                   Nenhuma parcela certificada no SIGEF/INCRA para {person.city} / {person.state}.
                 </p>
               )}
-              {sigef.status === 'pronto' && sigef.dados.parcelas.length > 0 && (
+              {parcelasExibidas.length > 0 && sigef.status === 'pronto' && (
                 <>
                   <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 12 }}>
-                    Parcelas certificadas no SIGEF/INCRA em {sigef.dados.municipio} /{' '}
-                    {sigef.dados.uf}: {num(sigef.dados.totalMunicipio)} no município, mostrando
-                    as {sigef.dados.parcelas.length} maiores. O INCRA não publica o dono da
-                    parcela (LGPD), então elas não comprovam vínculo com o produtor da POC.
-                    Clique numa parcela para ver o polígono no mapa.
+                    {buscando && buscaSigef.status === 'pronto'
+                      ? `${num(buscaSigef.dados?.totalMunicipio ?? parcelasBusca.length)} parcela(s) com “${buscaAplicada}” no nome em ${sigef.dados.municipio} / ${sigef.dados.uf}, mostrando ${parcelasBusca.length}. `
+                      : `Parcelas certificadas no SIGEF/INCRA em ${sigef.dados.municipio} / ${sigef.dados.uf}: ${num(sigef.dados.totalMunicipio)} no município, mostrando as ${parcelas.length} maiores. `}
+                    O INCRA não publica o dono da parcela (LGPD), então elas não comprovam vínculo
+                    com o produtor da POC. Clique numa parcela para ver o polígono no mapa.
                   </p>
-                  {sigef.dados.parcelas.map((parcela, indice) => (
+                  {parcelasExibidas.map((parcela, indice) => (
                     <button
                       key={parcela.codigo}
                       className={`farm-card ${destacada === parcela.codigo ? 'chosen' : ''}`}
-                      onClick={() => setSelecionada(parcela.codigo)}
+                      onClick={() => selecionarParcela(parcela.codigo)}
                     >
                       <span>
                         <strong>{parcela.nome}</strong>
@@ -332,8 +422,8 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
                           </dd>
                         </div>
                         <div>
-                          <dt>Posição na lista</dt>
-                          <dd>{indice + 1}ª maior do município</dd>
+                          <dt>{buscando ? 'Resultado da busca' : 'Posição na lista'}</dt>
+                          <dd>{buscando ? `${indice + 1}º resultado` : `${indice + 1}ª maior do município`}</dd>
                         </div>
                       </dl>
                       <small>Parcela SIGEF {parcela.codigo.slice(0, 8)}…</small>
@@ -452,7 +542,7 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
         <section className="detail-map live-map-shell">
           {lugar.status === 'pronto' ? (
             <Suspense fallback={<div className="map-status">Carregando mapa interativo…</div>}>
-              <ModuloQueimadas lugar={lugar.dados} parcelas={parcelas} destacada={destacada} foco={selecionada} />
+              <ModuloQueimadas lugar={lugar.dados} parcelas={parcelasMapa} destacada={destacada} foco={selecionada} visivel={modoMobile === 'mapa'} />
             </Suspense>
           ) : (
             <div className="map-status" role="status">
@@ -471,6 +561,12 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
           </div>
         </section>
       </div>
+      <ResumoDossie
+        person={person}
+        parcela={parcelaDestacada}
+        totalMunicipio={sigef.status === 'pronto' ? sigef.dados.totalMunicipio : null}
+        lugar={lugar.status === 'pronto' ? lugar.dados : null}
+      />
     </div>
   )
 }

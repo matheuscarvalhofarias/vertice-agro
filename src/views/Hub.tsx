@@ -222,15 +222,15 @@ export function Hub({ aba, propostas, irPara, abrirProdutor, novaConsulta, novaP
                           </div>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Documento">
                         <span className="doc-code">{p.doc}</span>
                       </td>
-                      <td>
+                      <td data-label="Localização">
                         <span className="location-badge">
                           📍 {p.city} / {p.state}
                         </span>
                       </td>
-                      <td>
+                      <td data-label="Área">
                         <div className="area-cell">
                           <strong>{num(p.area)} ha</strong>
                           <small>
@@ -238,13 +238,13 @@ export function Hub({ aba, propostas, irPara, abrirProdutor, novaConsulta, novaP
                           </small>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Limite">
                         <div className="finance-cell">
                           <span>{money(p.limit)}</span>
                           <span className="limit-sub">Fat: {money(p.revenue)}</span>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Risco">
                         {p.score >= 75 ? (
                           <span className="score-pill low-risk">
                             <span className="score-circle" />
@@ -257,7 +257,7 @@ export function Hub({ aba, propostas, irPara, abrirProdutor, novaConsulta, novaP
                           </span>
                         )}
                       </td>
-                      <td style={{ textAlign: 'right', paddingRight: 20 }}>
+                      <td data-label="Ações">
                         <button className="btn-open-dossier" onClick={() => abrirProdutor(p.id)} title="Abrir dossiê completo deste produtor">
                           <span>Abrir dossiê</span>
                           <span>→</span>
@@ -301,7 +301,7 @@ export function Hub({ aba, propostas, irPara, abrirProdutor, novaConsulta, novaP
                           <small style={{ fontSize: 11, color: '#94a3b8' }}>{p.date}</small>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Produtor">
                         <div className="producer-cell">
                           <div className="producer-avatar" style={{ width: 28, height: 28, fontSize: 10 }}>
                             {iniciais(produtor?.name ?? 'Produtor')}
@@ -312,10 +312,10 @@ export function Hub({ aba, propostas, irPara, abrirProdutor, novaConsulta, novaP
                           </div>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Finalidade">
                         <span className="purpose-pill">{p.purpose}</span>
                       </td>
-                      <td>
+                      <td data-label="Valor">
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                           <strong className="proposal-value">{money(p.value)}</strong>
                           <small style={{ fontSize: 11, color: '#0284c7', fontWeight: 600 }}>
@@ -323,16 +323,16 @@ export function Hub({ aba, propostas, irPara, abrirProdutor, novaConsulta, novaP
                           </small>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Prazo">
                         <span className="term-badge">{p.term} meses</span>
                       </td>
-                      <td>
+                      <td data-label="Status">
                         <span className={`status-pill ${statusClass}`}>
                           <span className="status-dot" />
                           <span>{p.status}</span>
                         </span>
                       </td>
-                      <td style={{ textAlign: 'right', paddingRight: 20 }}>
+                      <td data-label="Decisão">
                         <button className="btn-analyze-proposal" onClick={() => analisarProposta(p)} title="Analisar proposta e emitir parecer">
                           <span>Analisar proposta</span>
                           <span>→</span>

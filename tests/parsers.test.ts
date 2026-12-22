@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { climaDeForecast, lugaresDeGeocoding } from '../src/services/openMeteo'
-import { historicoDePower } from '../src/services/nasaPower'
+import { historicoDePower, variacaoChuva } from '../src/services/nasaPower'
 import { municipioCorrespondente, normalizar, producaoDeAgregados } from '../src/services/ibge'
 import { distanciaKm, focosDeCsv } from '../src/services/inpe'
 import { dolarDePtax } from '../src/services/ptax'
-import { misturarParcelas, propriedadesDeGeoJson, urlParcelasSigef } from '../src/services/sigef'
+import { escaparTermoCql, misturarParcelas, propriedadesDeGeoJson, urlBuscaSigef, urlParcelasSigef } from '../src/services/sigef'
 import { camadasGeoServer, urlTileWms } from '../src/services/camadas'
+import { alertasDoClima } from '../src/services/alertas'
+import type { Clima } from '../src/types'
 
 const lugar = {
   nome: 'Brazlândia',
@@ -50,11 +52,14 @@ describe('clima', () => {
         precipitation_sum: [2.5, null],
         precipitation_probability_max: [80, null],
         et0_fao_evapotranspiration: [4.1, 4.3],
+        temperature_2m_min: [18.2, 2.4],
+        temperature_2m_max: [31.5, 24.9],
       },
     })
     expect(clima.atual.temperatura).toBe(24.4)
     expect(clima.solo.raiz).toBe(0.36)
     expect(clima.previsao[1].chuvaMm).toBe(0)
+    expect(clima.previsao[1].temperaturaMinima).toBe(2.4)
     expect(clima.solo.evapotranspiracaoHoje).toBe(4.1)
   })
 })
@@ -68,6 +73,12 @@ describe('nasa power', () => {
     })
     expect(historico.dias.map((d) => d.data)).toEqual(['2026-12-01', '2026-12-02'])
     expect(historico.totalMm).toBe(7.5)
+  })
+
+  it('calcula a variação contra o ano anterior sem inventar base zero', () => {
+    expect(variacaoChuva(150, 100)).toBe(50)
+    expect(variacaoChuva(80, 100)).toBe(-20)
+    expect(variacaoChuva(80, 0)).toBeNull()
   })
 })
 
@@ -204,6 +215,16 @@ describe('sigef', () => {
     expect(url).toContain('count=30')
   })
 
+  it('url de busca filtra pelo nome com ILIKE e escapa o termo', () => {
+    const filtro = new URL(urlBuscaSigef(2928901, "indiana%' OR '1'='1", 30)).searchParams.get(
+      'CQL_FILTER',
+    )
+    expect(filtro).toBe(
+      "municipio_id=2928901 AND nome_area ILIKE '%indiana\\%'' OR ''1''=''1%'",
+    )
+    expect(escaparTermoCql('a_b')).toBe('a\\_b')
+  })
+
   it('mistura parcelas de municípios em rodízio respeitando o limite', () => {
     const grupo = (municipio: string, uf: string, nomes: string[]) => ({
       municipio,
@@ -242,5 +263,39 @@ describe('camadas geoserver', () => {
       expect(url.endsWith('&bbox={bbox-epsg-3857}')).toBe(true)
       expect(decodeURIComponent(url)).toContain(`layers=${camada.camadas}`)
     }
+  })
+})
+
+describe('alertas de clima', () => {
+  const base: Clima = {
+    atual: { temperatura: 28, umidadeAr: 50, vento: 8, chuvaAgora: 0, atualizadoEm: '2026-12-21T12:00' },
+    solo: { superficie: 0.2, raiz: 0.25, evapotranspiracaoHoje: 4 },
+    previsao: [
+      { data: '2026-12-22', chuvaMm: 5, chanceChuva: 40, evapotranspiracao: 4, temperaturaMinima: 18, temperaturaMaxima: 30 },
+    ],
+  }
+
+  it('sem seca, geada ou chuva forte não gera alerta', () => {
+    expect(alertasDoClima(base)).toEqual([])
+  })
+
+  it('solo seco na raiz gera alerta de seca com o valor real', () => {
+    const alertas = alertasDoClima({ ...base, solo: { superficie: 0.04, raiz: 0.07, evapotranspiracaoHoje: 5 } })
+    expect(alertas).toHaveLength(1)
+    expect(alertas[0].tipo).toBe('seca')
+    expect(alertas[0].nivel).toBe('critico')
+    expect(alertas[0].detalhe).toContain('7,0%')
+  })
+
+  it('mínima perto de zero gera geada e chuva alta gera chuva forte', () => {
+    const alertas = alertasDoClima({
+      ...base,
+      previsao: [
+        { data: '2026-12-23', chuvaMm: 55, chanceChuva: 90, evapotranspiracao: 2, temperaturaMinima: 1.5, temperaturaMaxima: 15 },
+      ],
+    })
+    expect(alertas.map((alerta) => alerta.tipo)).toEqual(['geada', 'chuva-forte'])
+    expect(alertas[1].nivel).toBe('critico')
+    expect(alertas[1].detalhe).toContain('55,0 mm')
   })
 })

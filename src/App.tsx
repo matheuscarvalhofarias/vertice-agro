@@ -54,6 +54,10 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    document.querySelector('#app-content')?.scrollTo({ top: 0 })
+  }, [view])
+
+  useEffect(() => {
     const dialogo = dialogoRef.current
     if (!dialogo) return
     if (modal && !dialogo.open) dialogo.showModal()
@@ -313,7 +317,7 @@ export default function App() {
                     <dd>{propostaModal.opinion}</dd>
                   </div>
                 </dl>
-                <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
+                <div className="decision-actions">
                   <button className="primary" style={{ flex: 1 }} onClick={() => decidir(propostaModal, 'Aprovada')}>
                     Aprovar
                   </button>

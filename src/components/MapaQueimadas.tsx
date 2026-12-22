@@ -8,7 +8,13 @@ import { buscarQueimadas } from '../services/inpe'
 import { camadasGeoServer, urlTileWms } from '../services/camadas'
 
 const TOKEN_MAPBOX = import.meta.env.VITE_MAPBOX_TOKEN as string | undefined
-const RAIO_KM = 100
+const RAIOS_KM = [25, 50, 100, 200] as const
+const ESTILOS_MAPA = [
+  { id: 'escuro', nome: 'Escuro', url: 'mapbox://styles/mapbox/dark-v11' },
+  { id: 'ruas', nome: 'Ruas', url: 'mapbox://styles/mapbox/streets-v12' },
+  { id: 'satelite', nome: 'Satélite', url: 'mapbox://styles/mapbox/satellite-streets-v12' },
+] as const
+type EstiloMapa = (typeof ESTILOS_MAPA)[number]['id']
 
 function escaparHtml(texto: string): string {
   const entidades: Record<string, string> = {
@@ -89,16 +95,16 @@ function centroGeoJson(lugar: Lugar): Feature<Point> {
   }
 }
 
-function enquadrar(mapa: mapboxgl.Map, lugar: Lugar, animar: boolean) {
+function enquadrar(mapa: mapboxgl.Map, lugar: Lugar, animar: boolean, raioKm: number) {
   const limites = new mapboxgl.LngLatBounds()
-  for (const ponto of circulo(lugar, RAIO_KM).geometry.coordinates[0]) {
+  for (const ponto of circulo(lugar, raioKm).geometry.coordinates[0]) {
     limites.extend(ponto as [number, number])
   }
   mapa.fitBounds(limites, { padding: 28, duration: animar ? 800 : 0 })
 }
 
-function montarCamadas(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, parcelas: ParcelaSigef[]) {
-  mapa.addSource('raio', { type: 'geojson', data: circulo(lugar, RAIO_KM) })
+function montarCamadas(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, parcelas: ParcelaSigef[], enquadrarMapa = true) {
+  mapa.addSource('raio', { type: 'geojson', data: circulo(lugar, queimadas.raioKm) })
   mapa.addSource('focos', { type: 'geojson', data: focosGeoJson(queimadas) })
   mapa.addSource('centro', { type: 'geojson', data: centroGeoJson(lugar) })
   mapa.addSource('parcelas', { type: 'geojson', data: parcelasGeoJson(parcelas) })
@@ -165,7 +171,7 @@ function montarCamadas(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, p
       'circle-stroke-width': 2,
     },
   })
-  enquadrar(mapa, lugar, false)
+  if (enquadrarMapa) enquadrar(mapa, lugar, false, queimadas.raioKm)
 }
 
 function atualizar(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, parcelas: ParcelaSigef[]) {
@@ -174,7 +180,7 @@ function atualizar(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, parce
   const fonteCentro = mapa.getSource('centro') as mapboxgl.GeoJSONSource | undefined
   const fonteParcelas = mapa.getSource('parcelas') as mapboxgl.GeoJSONSource | undefined
   if (!fonteRaio || !fonteFocos || !fonteCentro) return
-  fonteRaio.setData(circulo(lugar, RAIO_KM))
+  fonteRaio.setData(circulo(lugar, queimadas.raioKm))
   fonteFocos.setData(focosGeoJson(queimadas))
   fonteCentro.setData(centroGeoJson(lugar))
   fonteParcelas?.setData(parcelasGeoJson(parcelas))
@@ -240,39 +246,71 @@ interface PropsMapa {
   parcelas: ParcelaSigef[]
   destacada: string | null
   foco: string | null
+  visivel?: boolean
 }
 
-export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa) {
+export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = true }: PropsMapa) {
+  const [desktop, setDesktop] = useState(() => window.matchMedia('(min-width: 821px)').matches)
+  useEffect(() => {
+    const consulta = window.matchMedia('(min-width: 821px)')
+    const aoMudar = () => setDesktop(consulta.matches)
+    consulta.addEventListener('change', aoMudar)
+    return () => consulta.removeEventListener('change', aoMudar)
+  }, [])
+  const visivelEfetivo = visivel || desktop
+  const [raioKm, setRaioKm] = useState<number>(100)
+  const [estilo, setEstilo] = useState<EstiloMapa>('escuro')
   const estado = useAsync(
-    () => buscarQueimadas(lugar, RAIO_KM),
-    [lugar.latitude, lugar.longitude],
+    () => buscarQueimadas(lugar, raioKm),
+    [lugar.latitude, lugar.longitude, raioKm],
   )
   const mapaRef = useRef<HTMLDivElement>(null)
   const instanciaRef = useRef<mapboxgl.Map | null>(null)
+  const observadorRef = useRef<ResizeObserver | null>(null)
   const [camadasAtivas, setCamadasAtivas] = useState<Set<string>>(new Set())
+  const [camadasAbertas, setCamadasAbertas] = useState(false)
+  const [erroMapa, setErroMapa] = useState('')
   const camadasRef = useRef<Set<string>>(new Set())
+  const raioAplicadoRef = useRef<number>(100)
   const dadosRef = useRef<{ lugar: Lugar; queimadas: Queimadas; parcelas: ParcelaSigef[]; destacada: string | null; foco: string | null } | null>(null)
 
   useEffect(() => {
-    if (estado.status !== 'pronto' || !mapaRef.current || !TOKEN_MAPBOX) return
+    if (!visivelEfetivo || estado.status !== 'pronto' || !mapaRef.current || !TOKEN_MAPBOX) return
     dadosRef.current = { lugar, queimadas: estado.dados, parcelas, destacada, foco }
     if (instanciaRef.current) {
       if (instanciaRef.current.isStyleLoaded()) {
         atualizar(instanciaRef.current, lugar, estado.dados, parcelas)
         destacar(instanciaRef.current, destacada)
+        if (!foco && raioAplicadoRef.current !== estado.dados.raioKm) {
+          enquadrar(instanciaRef.current, lugar, true, estado.dados.raioKm)
+        }
+        raioAplicadoRef.current = estado.dados.raioKm
       }
       return
     }
     mapboxgl.accessToken = TOKEN_MAPBOX
-    const mapa = new mapboxgl.Map({
-      container: mapaRef.current,
-      style: 'mapbox://styles/mapbox/dark-v11',
-      center: [lugar.longitude, lugar.latitude],
-      zoom: 7,
-      scrollZoom: false,
-    })
+    let mapa: mapboxgl.Map
+    try {
+      mapa = new mapboxgl.Map({
+        container: mapaRef.current,
+        style: ESTILOS_MAPA.find((item) => item.id === estilo)?.url ?? ESTILOS_MAPA[0].url,
+        center: [lugar.longitude, lugar.latitude],
+        zoom: 7,
+        scrollZoom: false,
+        cooperativeGestures: false,
+      })
+    } catch {
+      setErroMapa('Este navegador não conseguiu iniciar o mapa. Os dados do dossiê seguem disponíveis.')
+      return
+    }
     mapa.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right')
     instanciaRef.current = mapa
+    observadorRef.current?.disconnect()
+    observadorRef.current = new ResizeObserver(() => {
+      mapa.resize()
+      mapa.triggerRepaint()
+    })
+    observadorRef.current.observe(mapaRef.current)
     mapa.on('load', () => {
       if (dadosRef.current) {
         montarCamadas(mapa, dadosRef.current.lugar, dadosRef.current.queimadas, dadosRef.current.parcelas)
@@ -285,7 +323,7 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa)
       const foco = evento.features?.[0]
       if (!foco || foco.geometry.type !== 'Point') return
       const propriedades = foco.properties ?? {}
-      new mapboxgl.Popup({ offset: 12, closeButton: false })
+      new mapboxgl.Popup({ offset: 12, closeButton: true, maxWidth: '280px' })
         .setLngLat(foco.geometry.coordinates as [number, number])
         .setHTML(
           `<strong>${escaparHtml(String(propriedades.municipio ?? ''))} · ${escaparHtml(String(propriedades.estado ?? ''))}</strong><br>${escaparHtml(String(propriedades.satelite ?? ''))} · ${escaparHtml(String(propriedades.horarioGmt ?? ''))} GMT<br>${Number(propriedades.distanciaKm ?? 0).toFixed(0)} km daqui`,
@@ -295,7 +333,7 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa)
     mapa.on('click', 'centro', (evento) => {
       const centro = evento.features?.[0]
       if (!centro || centro.geometry.type !== 'Point') return
-      new mapboxgl.Popup({ offset: 12, closeButton: false })
+      new mapboxgl.Popup({ offset: 12, closeButton: true, maxWidth: '280px' })
         .setLngLat(centro.geometry.coordinates as [number, number])
         .setHTML(
           `<strong>${escaparHtml(String(centro.properties?.nome ?? ''))}</strong>`,
@@ -307,7 +345,7 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa)
       if (!parcela) return
       const propriedades = parcela.properties ?? {}
       const area = Number(propriedades.areaHa)
-      new mapboxgl.Popup({ offset: 12, closeButton: false })
+      new mapboxgl.Popup({ offset: 12, closeButton: true, maxWidth: '280px' })
         .setLngLat(evento.lngLat)
         .setHTML(
           `<strong>${escaparHtml(String(propriedades.nome ?? ''))}</strong><br>${Number.isFinite(area) && area > 0 ? `${Math.round(area).toLocaleString('pt-BR')} ha · ` : ''}${escaparHtml(String(propriedades.status ?? ''))} · ${escaparHtml(String(propriedades.natureza ?? ''))}<br>Parcela SIGEF/INCRA`,
@@ -322,7 +360,7 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa)
         mapa.getCanvas().style.cursor = ''
       })
     }
-  }, [estado, lugar, parcelas, destacada, foco])
+  }, [visivelEfetivo, estado, lugar, parcelas, destacada, foco])
 
   useEffect(() => {
     const mapa = instanciaRef.current
@@ -330,8 +368,47 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa)
     voarParaParcela(mapa, parcelas, foco)
   }, [foco, parcelas])
 
+  useEffect(() => {
+    if (!visivelEfetivo) return
+    const redesenhar = () => {
+      const mapa = instanciaRef.current
+      if (!mapa) return
+      mapa.resize()
+      mapa.triggerRepaint()
+      if (foco) {
+        voarParaParcela(mapa, parcelas, foco)
+      } else if (mapa.isStyleLoaded()) {
+        enquadrar(mapa, lugar, false, raioKm)
+      }
+    }
+    const quadro = requestAnimationFrame(redesenhar)
+    const reforco = window.setTimeout(redesenhar, 350)
+    return () => {
+      cancelAnimationFrame(quadro)
+      window.clearTimeout(reforco)
+    }
+  }, [visivelEfetivo, foco, parcelas, lugar, raioKm])
+
+  const estiloAplicadoRef = useRef<EstiloMapa>('escuro')
+  useEffect(() => {
+    const mapa = instanciaRef.current
+    if (!mapa || estiloAplicadoRef.current === estilo) return
+    estiloAplicadoRef.current = estilo
+    const url = ESTILOS_MAPA.find((item) => item.id === estilo)?.url ?? ESTILOS_MAPA[0].url
+    mapa.setStyle(url)
+    mapa.once('style.load', () => {
+      if (!dadosRef.current) return
+      montarCamadas(mapa, dadosRef.current.lugar, dadosRef.current.queimadas, dadosRef.current.parcelas, false)
+      montarCamadasGeoServer(mapa, camadasRef.current)
+      aplicarCamadasGeoServer(mapa, camadasRef.current)
+      destacar(mapa, dadosRef.current.destacada)
+    })
+  }, [estilo])
+
   useEffect(
     () => () => {
+      observadorRef.current?.disconnect()
+      observadorRef.current = null
       instanciaRef.current?.remove()
       instanciaRef.current = null
     },
@@ -352,15 +429,45 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa)
   }
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', padding: '16px 16px 52px', background: 'var(--card-bg)', boxSizing: 'border-box' }}>
-      <h2 className="section-title left">Focos de queimada hoje · raio de 100 km</h2>
+    <div className="mapa-modulo">
+      <h2 className="section-title left">Focos de queimada hoje · raio de {raioKm} km</h2>
+      <div className="mapa-controles">
+        <label>
+          Raio
+          <select
+            aria-label="Raio dos focos de queimada"
+            value={raioKm}
+            onChange={(evento) => setRaioKm(Number(evento.target.value))}
+          >
+            {RAIOS_KM.map((raio) => (
+              <option key={raio} value={raio}>
+                {raio} km
+              </option>
+            ))}
+          </select>
+        </label>
+        <div className="mapa-estilos" role="group" aria-label="Estilo do mapa">
+          {ESTILOS_MAPA.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={estilo === item.id ? 'active' : ''}
+              aria-pressed={estilo === item.id}
+              onClick={() => setEstilo(item.id)}
+            >
+              {item.nome}
+            </button>
+          ))}
+        </div>
+      </div>
       {estado.status === 'carregando' && <p>Carregando focos do INPE…</p>}
       {estado.status === 'erro' && <p>Fonte indisponível agora: {estado.mensagem}</p>}
       {estado.status === 'pronto' && !TOKEN_MAPBOX && (
         <p>Mapa indisponível: defina VITE_MAPBOX_TOKEN no arquivo .env (veja .env.example).</p>
       )}
+      {erroMapa && <p role="alert">{erroMapa}</p>}
       {estado.status === 'pronto' && TOKEN_MAPBOX && (
-        <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+        <div className="mapa-resumo">
           <p>
             <strong>{estado.dados.focos.length} focos</strong> em{' '}
             {estado.dados.data.split('-').reverse().join('/')}
@@ -368,13 +475,20 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa)
               ? ` · o mais próximo a ${estado.dados.maisProximoKm.toFixed(0)} km`
               : ' · nenhum no raio, boa notícia'}
           </p>
-          <div style={{ position: 'relative', flex: 1, minHeight: 280, marginTop: 8 }}>
-            <div
-              ref={mapaRef}
-              style={{ position: 'absolute', inset: 0, borderRadius: 12, overflow: 'hidden' }}
-              aria-label="Mapa de focos de queimada"
-            />
-            <fieldset className="camadas-mapa">
+          <div className="mapa-canvas-wrap">
+            <div ref={mapaRef} className="mapa-canvas" aria-label="Mapa de focos de queimada" />
+            <button
+              type="button"
+              className="camadas-mapa-toggle"
+              onClick={() => setCamadasAbertas((abertas) => !abertas)}
+              aria-expanded={camadasAbertas}
+              aria-controls="camadas-geoserver"
+            >
+              Camadas{camadasAtivas.size > 0 ? ` · ${camadasAtivas.size} ativa${camadasAtivas.size > 1 ? 's' : ''}` : ''}
+              <span aria-hidden="true">{camadasAbertas ? '⌃' : '⌄'}</span>
+            </button>
+            <span className="mapa-toque-dica">Arraste para explorar · pinça para zoom</span>
+            <fieldset id="camadas-geoserver" className={`camadas-mapa ${camadasAbertas ? 'aberta' : ''}`}>
               <legend>Camadas GeoServer</legend>
               {camadasGeoServer.map((camada) => (
                 <label key={camada.id} className="camadas-mapa-item">
@@ -396,9 +510,9 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco }: PropsMapa)
               ))}
             </fieldset>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8 }}>
+          <p className="mapa-fonte">
             Fonte: INPE Queimadas (focos) · SIGEF/INCRA (polígonos verdes das parcelas) ·
-            camadas WMS públicas (INPE/TerraBrasilis e ICMBio/INDE) · mapa Mapbox dark
+            camadas WMS públicas (INPE/TerraBrasilis e ICMBio/INDE) · mapa Mapbox
           </p>
         </div>
       )}

@@ -14,7 +14,7 @@ interface RespostaSigef {
   features?: FeatureSigef[]
 }
 
-export function urlParcelasSigef(municipioId: number, limite: number): string {
+function urlSigef(filtro: string, limite: number): string {
   const parametros = new URLSearchParams({
     service: 'WFS',
     version: '2.0.0',
@@ -23,11 +23,26 @@ export function urlParcelasSigef(municipioId: number, limite: number): string {
     outputFormat: 'application/json',
     count: String(limite),
     sortBy: 'area_hectares D',
-    CQL_FILTER: `municipio_id=${municipioId}`,
+    CQL_FILTER: filtro,
     propertyName:
       'nome_area,area_hectares,status,natureza,municipio_id,uf_id,parcela_codigo,geometry',
   })
   return `https://geoportal.incra.gov.br/geoserver/wfs?${parametros.toString()}`
+}
+
+export function urlParcelasSigef(municipioId: number, limite: number): string {
+  return urlSigef(`municipio_id=${municipioId}`, limite)
+}
+
+export function escaparTermoCql(termo: string): string {
+  return termo.replaceAll('\\', '\\\\').replaceAll('%', '\\%').replaceAll('_', '\\_').replaceAll("'", "''")
+}
+
+export function urlBuscaSigef(municipioId: number, termo: string, limite: number): string {
+  return urlSigef(
+    `municipio_id=${municipioId} AND nome_area ILIKE '%${escaparTermoCql(termo.trim())}%'`,
+    limite,
+  )
 }
 
 function texto(valor: unknown): string {
@@ -111,6 +126,19 @@ export async function buscarPropriedadesSigef(
   const municipio = await buscarMunicipioIbge(lugar)
   const resposta = await buscarJson<RespostaSigef>(
     urlParcelasSigef(municipio.id, limite),
+    60 * 60_000,
+  )
+  return propriedadesDeGeoJson(resposta, municipio.nome, lugar.uf)
+}
+
+export async function buscarPropriedadesSigefPorNome(
+  lugar: Pick<Lugar, 'nome' | 'uf'>,
+  termo: string,
+  limite = 30,
+): Promise<PropriedadesSigef> {
+  const municipio = await buscarMunicipioIbge(lugar)
+  const resposta = await buscarJson<RespostaSigef>(
+    urlBuscaSigef(municipio.id, termo, limite),
     60 * 60_000,
   )
   return propriedadesDeGeoJson(resposta, municipio.nome, lugar.uf)

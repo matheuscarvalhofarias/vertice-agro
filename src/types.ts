@@ -21,6 +21,15 @@ export interface DiaPrevisao {
   chuvaMm: number
   chanceChuva: number | null
   evapotranspiracao: number | null
+  temperaturaMinima: number | null
+  temperaturaMaxima: number | null
+}
+
+export interface AlertaClima {
+  tipo: 'seca' | 'geada' | 'chuva-forte'
+  nivel: 'atencao' | 'critico'
+  titulo: string
+  detalhe: string
 }
 
 export interface Solo {
@@ -45,6 +54,12 @@ export interface HistoricoChuva {
   totalMm: number
   inicio: string
   fim: string
+}
+
+export interface ComparacaoChuva {
+  atual: HistoricoChuva
+  anterior: HistoricoChuva | null
+  variacaoPct: number | null
 }
 
 export interface AnoProducao {

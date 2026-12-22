@@ -52,6 +52,8 @@ interface RespostaForecast {
     precipitation_sum: Array<number | null>
     precipitation_probability_max: Array<number | null>
     et0_fao_evapotranspiration: Array<number | null>
+    temperature_2m_min?: Array<number | null>
+    temperature_2m_max?: Array<number | null>
   }
 }
 
@@ -71,6 +73,8 @@ export function climaDeForecast(resposta: RespostaForecast): Clima {
       chuvaMm: resposta.daily.precipitation_sum[i] ?? 0,
       chanceChuva: resposta.daily.precipitation_probability_max[i] ?? null,
       evapotranspiracao: resposta.daily.et0_fao_evapotranspiration[i] ?? null,
+      temperaturaMinima: resposta.daily.temperature_2m_min?.[i] ?? null,
+      temperaturaMaxima: resposta.daily.temperature_2m_max?.[i] ?? null,
     })),
     solo: {
       superficie: resposta.hourly.soil_moisture_0_to_1cm[indice] ?? 0,
@@ -86,7 +90,8 @@ export async function buscarClima(lugar: Lugar): Promise<Clima> {
     longitude: String(lugar.longitude),
     current: 'temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m',
     hourly: 'soil_moisture_0_to_1cm,soil_moisture_9_to_27cm',
-    daily: 'precipitation_sum,precipitation_probability_max,et0_fao_evapotranspiration',
+    daily:
+      'precipitation_sum,precipitation_probability_max,et0_fao_evapotranspiration,temperature_2m_min,temperature_2m_max',
     forecast_days: '7',
     timezone: 'America/Sao_Paulo',
   })
