@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { DadosReais } from '../components/DadosReais'
 import { IconeBusca } from '../components/Icones'
+import { BarraAnimada, NumeroAnimado } from '../components/NumeroAnimado'
 import { ResumoDossie } from '../components/ResumoDossie'
 import { money, num, type Produtor, type Proposta } from '../data/poc'
 import { useAsync } from '../hooks/useAsync'
@@ -224,15 +225,13 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
                     <div className="score-label">
                       <span>{titulo}</span>
                       <strong style={{ color: valor < 50 ? 'var(--red)' : valor > 85 ? 'var(--wine)' : 'var(--green)' }}>
-                        {valor}% ({valor > 85 ? 'Excelente' : valor < 50 ? 'Atenção' : 'Bom'})
+                        <NumeroAnimado valor={valor} />% ({valor > 85 ? 'Excelente' : valor < 50 ? 'Atenção' : 'Bom'})
                       </strong>
                     </div>
                     <div className="track">
-                      <i
-                        style={{
-                          width: `${valor}%`,
-                          background: valor < 50 ? 'var(--red)' : valor > 85 ? 'var(--wine)' : 'var(--green)',
-                        }}
+                      <BarraAnimada
+                        valor={valor}
+                        cor={valor < 50 ? 'var(--red)' : valor > 85 ? 'var(--wine)' : 'var(--green)'}
                       />
                     </div>
                   </div>
@@ -285,7 +284,10 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
                     />
                   </svg>
                   <strong>
-                    {ano === '2026' ? '0' : '0,003'}
+                    <NumeroAnimado
+                      valor={ano === '2026' ? 0 : 0.003}
+                      formatar={(v) => v.toFixed(3).replace('.', ',').replace(/,?0+$/, '') || '0'}
+                    />
                     <small> ha/dia</small>
                   </strong>
                 </div>
@@ -378,7 +380,7 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
             <div>
               <h2 className="section-title left">
                 Propriedades reais do município{' '}
-                {sigef.status === 'pronto' && <span>{num(sigef.dados.totalMunicipio)}</span>}
+                {sigef.status === 'pronto' && <span><NumeroAnimado valor={sigef.dados.totalMunicipio} formatar={(v) => num(Math.round(v))} /></span>}
               </h2>
               <div className="busca-sigef">
                 <input
@@ -447,9 +449,17 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
                         <div>
                           <dt>Área certificada</dt>
                           <dd>
-                            {parcela.areaHa != null
-                              ? `${num(Math.round(parcela.areaHa))} ha`
-                              : 'Não informada'}
+                            {parcela.areaHa != null ? (
+                              <>
+                                <NumeroAnimado
+                                  valor={Math.round(parcela.areaHa)}
+                                  formatar={(v) => num(Math.round(v))}
+                                />{' '}
+                                ha
+                              </>
+                            ) : (
+                              'Não informada'
+                            )}
                           </dd>
                         </div>
                         <div>
@@ -501,11 +511,11 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
               <div className="financial-cards">
                 <div>
                   <span>Receita projetada</span>
-                  <strong>{money(person.revenue)}</strong>
+                  <strong><NumeroAnimado valor={person.revenue} formatar={(v) => money(Math.round(v))} /></strong>
                 </div>
                 <div>
                   <span>Limite de referência</span>
-                  <strong>{money(person.limit)}</strong>
+                  <strong><NumeroAnimado valor={person.limit} formatar={(v) => money(Math.round(v))} /></strong>
                 </div>
               </div>
               <dl className="details">

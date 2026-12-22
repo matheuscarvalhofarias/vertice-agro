@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { IconeBusca } from '../components/Icones'
+import { NumeroAnimado } from '../components/NumeroAnimado'
 import { barter, iniciais, money, num, people, type Proposta } from '../data/poc'
 
 interface Props {
@@ -96,7 +97,7 @@ export function Hub({ aba, propostas, irPara, abrirProdutor, novaConsulta, novaP
           </div>
           <div className="kpi-data">
             <span className="kpi-label">Produtores Cadastrados</span>
-            <strong className="kpi-value">{people.length} produtores</strong>
+            <strong className="kpi-value"><NumeroAnimado valor={people.length} /> produtores</strong>
             <span className="kpi-sub">100% dossiês atualizados</span>
           </div>
         </div>
@@ -110,7 +111,7 @@ export function Hub({ aba, propostas, irPara, abrirProdutor, novaConsulta, novaP
           </div>
           <div className="kpi-data">
             <span className="kpi-label">Área Monitorada</span>
-            <strong className="kpi-value">{num(totalArea)} ha</strong>
+            <strong className="kpi-value"><NumeroAnimado valor={totalArea} formatar={(v) => num(Math.round(v))} /> ha</strong>
             <span className="kpi-sub">MT, BA, GO, MS, MG, SP</span>
           </div>
         </div>
@@ -123,7 +124,7 @@ export function Hub({ aba, propostas, irPara, abrirProdutor, novaConsulta, novaP
           </div>
           <div className="kpi-data">
             <span className="kpi-label">Limite Global Aprovado</span>
-            <strong className="kpi-value">{money(totalLimite)}</strong>
+            <strong className="kpi-value"><NumeroAnimado valor={totalLimite} formatar={(v) => money(Math.round(v))} /></strong>
             <span className="kpi-sub">Média {money(mediaLimite)} / produtor</span>
           </div>
         </div>
@@ -137,7 +138,7 @@ export function Hub({ aba, propostas, irPara, abrirProdutor, novaConsulta, novaP
           </div>
           <div className="kpi-data">
             <span className="kpi-label">Volume em Contratos</span>
-            <strong className="kpi-value">{money(totalVolume)}</strong>
+            <strong className="kpi-value"><NumeroAnimado valor={totalVolume} formatar={(v) => money(Math.round(v))} /></strong>
             <span className="kpi-sub">
               {aprovadas} aprovadas · {emAnalise} em análise
             </span>

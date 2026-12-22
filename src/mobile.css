@@ -1790,3 +1790,90 @@
     min-height: 44px;
   }
 }
+
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kpi-card,
+.environment-stats > div,
+.gauge,
+.scores > div,
+.farm-card,
+.panel-callout {
+  animation: surgir 0.55s ease both;
+}
+
+.kpi-card:nth-child(2),
+.environment-stats > div:nth-child(2),
+.scores > div:nth-child(2) {
+  animation-delay: 0.07s;
+}
+
+.kpi-card:nth-child(3),
+.environment-stats > div:nth-child(3),
+.scores > div:nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+.kpi-card:nth-child(4),
+.environment-stats > div:nth-child(4),
+.scores > div:nth-child(4) {
+  animation-delay: 0.21s;
+}
+
+.scores > div:nth-child(5) {
+  animation-delay: 0.28s;
+}
+
+.gauge {
+  animation-delay: 0.28s;
+}
+
+.farm-card:nth-of-type(2) {
+  animation-delay: 0.05s;
+}
+
+.farm-card:nth-of-type(3) {
+  animation-delay: 0.1s;
+}
+
+.farm-card:nth-of-type(4) {
+  animation-delay: 0.15s;
+}
+
+.farm-card:nth-of-type(5) {
+  animation-delay: 0.2s;
+}
+
+.track i {
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gauge-arc path:last-child {
+  transition: stroke-dasharray 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kpi-card,
+  .environment-stats > div,
+  .gauge,
+  .scores > div,
+  .farm-card,
+  .panel-callout {
+    animation: none;
+  }
+
+  .track i,
+  .gauge-arc path:last-child {
+    transition: none;
+  }
+}
