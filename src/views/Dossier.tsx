@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { DadosReais } from '../components/DadosReais'
 import { IconeBusca } from '../components/Icones'
 import { ResumoDossie } from '../components/ResumoDossie'
@@ -6,6 +6,7 @@ import { money, num, type Produtor, type Proposta } from '../data/poc'
 import { useAsync } from '../hooks/useAsync'
 import { buscarLugares } from '../services/openMeteo'
 import { buscarPropriedadesSigef, buscarPropriedadesSigefPorNome } from '../services/sigef'
+import type { MapaRelatorio } from '../components/MapaQueimadas'
 
 const ModuloQueimadas = lazy(() =>
   import('../components/MapaQueimadas').then((modulo) => ({ default: modulo.ModuloQueimadas })),
@@ -70,6 +71,18 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
   ]
   const destacada = selecionada ?? parcelas[farmInicial]?.codigo ?? null
   const parcelaDestacada = parcelasMapa.find((parcela) => parcela.codigo === destacada) ?? null
+  const capturarMapaRef = useRef<(() => MapaRelatorio | null) | null>(null)
+  const [mapaRelatorio, setMapaRelatorio] = useState<MapaRelatorio | null>(null)
+  const registrarCapturaMapa = useCallback(
+    (capturar: (() => MapaRelatorio | null) | null) => {
+      capturarMapaRef.current = capturar
+    },
+    [],
+  )
+  function exportarPdf() {
+    setMapaRelatorio(capturarMapaRef.current?.() ?? null)
+    window.setTimeout(() => window.print(), 250)
+  }
   const [ano, setAno] = useState('2026')
   const [monitorando, setMonitorando] = useState(false)
   const isGoodScore = person.score >= 75
@@ -135,7 +148,7 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
           <button className="btn-action-secondary" onClick={novaProposta} title="Criar nova proposta de crédito">
             <span>+ Nova Proposta</span>
           </button>
-          <button className="btn-action-secondary btn-imprimir" onClick={() => window.print()} title="Exportar o dossiê em PDF pela janela de impressão">
+          <button className="btn-action-secondary btn-imprimir" onClick={exportarPdf} title="Exportar o dossiê em PDF pela janela de impressão">
             <span>Exportar PDF</span>
           </button>
         </div>
@@ -542,7 +555,7 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
         <section className="detail-map live-map-shell">
           {lugar.status === 'pronto' ? (
             <Suspense fallback={<div className="map-status">Carregando mapa interativo…</div>}>
-              <ModuloQueimadas lugar={lugar.dados} parcelas={parcelasMapa} destacada={destacada} foco={selecionada} visivel={modoMobile === 'mapa'} />
+              <ModuloQueimadas lugar={lugar.dados} parcelas={parcelasMapa} destacada={destacada} foco={selecionada} visivel={modoMobile === 'mapa'} aoRegistrarCaptura={registrarCapturaMapa} />
             </Suspense>
           ) : (
             <div className="map-status" role="status">
@@ -566,6 +579,7 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
         parcela={parcelaDestacada}
         totalMunicipio={sigef.status === 'pronto' ? sigef.dados.totalMunicipio : null}
         lugar={lugar.status === 'pronto' ? lugar.dados : null}
+        mapa={mapaRelatorio}
       />
     </div>
   )

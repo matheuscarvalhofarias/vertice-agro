@@ -4,12 +4,14 @@ import { alertasDoClima } from '../services/alertas'
 import { buscarComparacaoChuva } from '../services/nasaPower'
 import { buscarClima } from '../services/openMeteo'
 import type { Lugar, ParcelaSigef } from '../types'
+import type { MapaRelatorio } from './MapaQueimadas'
 
 interface Props {
   person: Produtor
   parcela: ParcelaSigef | null
   totalMunicipio: number | null
   lugar: Lugar | null
+  mapa: MapaRelatorio | null
 }
 
 function decimal(valor: number, casas = 1): string {
@@ -82,7 +84,7 @@ function ClimaResumo({ lugar }: { lugar: Lugar }) {
   )
 }
 
-export function ResumoDossie({ person, parcela, totalMunicipio, lugar }: Props) {
+export function ResumoDossie({ person, parcela, totalMunicipio, lugar, mapa }: Props) {
   const hoje = new Date().toLocaleDateString('pt-BR')
   return (
     <section className="resumo-impressao" aria-hidden="true">
@@ -175,6 +177,28 @@ export function ResumoDossie({ person, parcela, totalMunicipio, lugar }: Props) 
         O INCRA não publica o dono da parcela (LGPD), então a parcela acima não comprova vínculo
         com o produtor da POC.
       </p>
+      <h2>Mapa da consulta · área visível no momento da geração</h2>
+      {mapa ? (
+        <figure className="resumo-mapa">
+          <img src={mapa.imagem} alt="Mapa da área visível na consulta, sem os controles da tela" />
+          <figcaption>
+            Estilo {mapa.estilo} · zoom {decimal(mapa.zoom)} · bbox oeste {mapa.bbox[0].toFixed(5)},
+            sul {mapa.bbox[1].toFixed(5)}, leste {mapa.bbox[2].toFixed(5)}, norte{' '}
+            {mapa.bbox[3].toFixed(5)}
+          </figcaption>
+          <ul className="resumo-legenda" aria-label="Legenda das camadas ativas">
+            {mapa.legenda.map((item) => (
+              <li key={item.nome}>
+                <span className="resumo-legenda-cor" style={{ background: item.cor }} />
+                {item.nome}
+                {item.detalhe ? ` · ${item.detalhe}` : ''}
+              </li>
+            ))}
+          </ul>
+        </figure>
+      ) : (
+        <p>Mapa não capturado: ele ainda não tinha carregado no momento da geração.</p>
+      )}
       {lugar ? (
         <ClimaResumo lugar={lugar} />
       ) : (

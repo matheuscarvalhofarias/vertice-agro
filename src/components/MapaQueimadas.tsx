@@ -262,15 +262,30 @@ function voarParaParcela(mapa: mapboxgl.Map, parcelas: ParcelaSigef[], codigo: s
   mapa.flyTo({ center: parcela.centro, zoom: 10, duration: 900 })
 }
 
+export interface LegendaMapa {
+  nome: string
+  detalhe?: string
+  cor: string
+}
+
+export interface MapaRelatorio {
+  imagem: string
+  bbox: [number, number, number, number]
+  zoom: number
+  estilo: string
+  legenda: LegendaMapa[]
+}
+
 interface PropsMapa {
   lugar: Lugar
   parcelas: ParcelaSigef[]
   destacada: string | null
   foco: string | null
   visivel?: boolean
+  aoRegistrarCaptura?: (capturar: (() => MapaRelatorio | null) | null) => void
 }
 
-export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = true }: PropsMapa) {
+export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = true, aoRegistrarCaptura }: PropsMapa) {
   const [desktop, setDesktop] = useState(() => window.matchMedia('(min-width: 821px)').matches)
   useEffect(() => {
     const consulta = window.matchMedia('(min-width: 821px)')
@@ -319,6 +334,7 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
         zoom: 7,
         scrollZoom: true,
         cooperativeGestures: false,
+        preserveDrawingBuffer: true,
       })
     } catch {
       setErroMapa('Este navegador não conseguiu iniciar o mapa. Os dados do dossiê seguem disponíveis.')
@@ -439,6 +455,37 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
     },
     [],
   )
+
+  useEffect(() => {
+    if (!aoRegistrarCaptura) return
+    aoRegistrarCaptura(() => {
+      const mapa = instanciaRef.current
+      const limites = mapa?.getBounds()
+      if (!mapa || !limites) return null
+      const legenda: LegendaMapa[] = [
+        { nome: 'Parcelas certificadas', detalhe: 'SIGEF/INCRA', cor: '#4caf50' },
+        { nome: 'Focos de queimada', detalhe: 'INPE', cor: '#f54900' },
+        { nome: `Raio de ${raioKm} km`, detalhe: 'área de busca dos focos', cor: '#2f7bff' },
+        { nome: 'Centro do município', cor: '#00c8f8' },
+      ]
+      if (estilo === 'satelite') {
+        legenda.push({ nome: 'Imagem de satélite', detalhe: 'Esri World Imagery', cor: '#6b7f59' })
+      }
+      for (const camada of camadasGeoServer) {
+        if (camadasRef.current.has(camada.id)) {
+          legenda.push({ nome: camada.nome, detalhe: camada.fonte, cor: camada.cor })
+        }
+      }
+      return {
+        imagem: mapa.getCanvas().toDataURL('image/png'),
+        bbox: [limites.getWest(), limites.getSouth(), limites.getEast(), limites.getNorth()],
+        zoom: mapa.getZoom(),
+        estilo: ESTILOS_MAPA.find((item) => item.id === estilo)?.nome ?? estilo,
+        legenda,
+      }
+    })
+    return () => aoRegistrarCaptura(null)
+  }, [aoRegistrarCaptura, estilo, raioKm])
 
   function alternarCamada(id: string) {
     const novas = new Set(camadasRef.current)
