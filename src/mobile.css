@@ -2174,3 +2174,52 @@
     height: 42px;
   }
 }
+
+
+.camadas-mapa,
+.camadas-mapa-toggle {
+  background: #fcfdfe;
+  border: 1px solid #d5dee9;
+  color: #1c2430;
+  box-shadow: 0 4px 16px rgba(15, 23, 32, 0.12);
+}
+
+.camadas-mapa-minimizar {
+  background: #ffffff;
+  border: 1px solid #d5dee9;
+  box-shadow: none;
+}
+
+.camadas-mapa-busca {
+  background: #ffffff;
+  border: 1px solid #d5dee9;
+  box-shadow: none;
+}
+
+.camadas-mapa-item:hover {
+  background: #eef2f7;
+}
+
+.dark .camadas-mapa,
+.dark .camadas-mapa-toggle {
+  background: #1f2228;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f1f3f5;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.dark .camadas-mapa-minimizar {
+  background: #262a31;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+.dark .camadas-mapa-busca {
+  background: #262a31;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+.dark .camadas-mapa-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
