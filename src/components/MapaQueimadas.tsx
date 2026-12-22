@@ -113,7 +113,6 @@ function montarCamadas(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, p
     type: 'geojson',
     data: focosGeoJson(queimadas),
   })
-  mapa.addSource('focos-calor', { type: 'geojson', data: focosGeoJson(queimadas) })
   mapa.addSource('centro', { type: 'geojson', data: centroGeoJson(lugar) })
   mapa.addSource('parcelas', { type: 'geojson', data: parcelasGeoJson(parcelas) })
   mapa.addLayer({
@@ -144,35 +143,6 @@ function montarCamadas(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, p
     type: 'line',
     source: 'parcelas',
     paint: { 'line-color': '#8ee08a', 'line-width': 1.2, 'line-opacity': 0.9 },
-  })
-  mapa.addLayer({
-    id: 'focos-heatmap',
-    type: 'heatmap',
-    source: 'focos-calor',
-    maxzoom: 13,
-    paint: {
-      'heatmap-weight': 1,
-      'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 5, 1.6, 11, 3],
-      'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 5, 34, 11, 64],
-      'heatmap-opacity': ['interpolate', ['linear'], ['zoom'], 10, 0.9, 13, 0],
-      'heatmap-color': [
-        'interpolate',
-        ['linear'],
-        ['heatmap-density'],
-        0,
-        'rgba(33,102,172,0)',
-        0.2,
-        'rgba(103,169,207,0.55)',
-        0.4,
-        'rgba(253,219,199,0.75)',
-        0.6,
-        'rgba(239,138,98,0.85)',
-        0.8,
-        'rgba(178,24,43,0.92)',
-        1,
-        'rgba(103,0,13,0.96)',
-      ],
-    },
   })
   mapa.addLayer({
     id: 'focos-brilho',
@@ -219,9 +189,6 @@ function atualizar(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, parce
   if (!fonteRaio || !fonteFocos || !fonteCentro) return
   fonteRaio.setData(circulo(lugar, queimadas.raioKm))
   fonteFocos.setData(focosGeoJson(queimadas))
-  ;(mapa.getSource('focos-calor') as mapboxgl.GeoJSONSource | undefined)?.setData(
-    focosGeoJson(queimadas),
-  )
   fonteCentro.setData(centroGeoJson(lugar))
   fonteParcelas?.setData(parcelasGeoJson(parcelas))
 }
