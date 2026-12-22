@@ -1569,6 +1569,8 @@
 
   .resumo-impressao {
     display: block !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
     color: #0c1a30;
     font-size: 11pt;
     line-height: 1.5;
@@ -1647,6 +1649,8 @@
 
   .resumo-legenda-cor {
     display: inline-block;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
     width: 10px;
     height: 10px;
     border-radius: 3px;
