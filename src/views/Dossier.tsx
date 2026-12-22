@@ -3,6 +3,7 @@ import { DadosReais } from '../components/DadosReais'
 import { IconeBusca } from '../components/Icones'
 import { BarraAnimada, NumeroAnimado } from '../components/NumeroAnimado'
 import { ResumoDossie } from '../components/ResumoDossie'
+import { Tooltip } from '../components/Tooltip'
 import { money, num, type Produtor, type Proposta } from '../data/poc'
 import { useAsync } from '../hooks/useAsync'
 import { buscarLugares } from '../services/openMeteo'
@@ -137,14 +138,17 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
           <span className="dossier-header-sep" />
           <div className="dossier-producer-info">
             <h1 className="dossier-producer-name">{person.name}</h1>
-            <span className={`badge ${isGoodScore ? 'green' : 'red'}`}>
-              {isGoodScore ? 'Baixo risco' : 'Atenção'} ({person.score}/100)
-            </span>
+            <Tooltip
+              classe={`badge ${isGoodScore ? 'green' : 'red'}`}
+              texto={`Score de risco de crédito do produtor: ${person.score} de 100. Abaixo de 75 entra em atenção e pede análise mais cuidadosa antes de aprovar. Compõe propriedade, produtividade, bancário, legal e patrimonial. Valor demonstrativo da POC.`}
+            >
+              {isGoodScore ? 'Baixo risco' : 'Risco em atenção'} · score {person.score}/100
+            </Tooltip>
             <span className="dossier-meta-tag">{person.doc}</span>
             <span className="dossier-meta-tag">
               📍 {person.city} / {person.state}
             </span>
-            <span className="dossier-meta-tag">POC</span>
+            <Tooltip classe="dossier-meta-tag" texto="Prova de conceito: produtor, score e valores financeiros são demonstrativos. Parcelas SIGEF, clima, queimadas e camadas do mapa são dados reais.">POC</Tooltip>
           </div>
         </div>
         <div className="dossier-header-right">
@@ -254,27 +258,27 @@ export function Dossier({ person, propostas, farmInicial, abaInicial, parcelaIni
                 <div>
                   <img src="assets/dossier-5dba2.svg" alt="" />
                   <strong>{ano === '2026' ? '0,00 ha' : '1,20 ha'}</strong>
-                  <span>Área desmatada</span>
+                  <Tooltip texto="Área com supressão de vegetação identificada no período selecionado. Valor demonstrativo da POC."><span>Área desmatada</span></Tooltip>
                 </div>
                 <div>
                   <img src="assets/dossier-afab8.png" alt="" />
                   <strong>{ano === '2026' ? 'Nenhum' : '2025'}</strong>
-                  <span>Ano do desmatamento</span>
+                  <Tooltip texto="Ano em que o desmatamento foi identificado. Nenhum significa sem registro no período."><span>Ano do desmatamento</span></Tooltip>
                 </div>
                 <div>
                   <img src="assets/dossier-5a32d.png" alt="" />
                   <strong>0</strong>
-                  <span>Propriedades vizinhas</span>
+                  <Tooltip texto="Quantidade de propriedades vizinhas com ocorrência ambiental no entorno. Valor demonstrativo da POC."><span>Propriedades vizinhas</span></Tooltip>
                 </div>
                 <div>
                   <img src="assets/dossier-e8839.png" alt="" />
                   <strong>Não</strong>
-                  <span>Desmatamento contínuo</span>
+                  <Tooltip texto="Indica se a supressão de vegetação segue acontecendo ano após ano, em vez de um evento isolado."><span>Desmatamento contínuo</span></Tooltip>
                 </div>
               </div>
               <div className="gauge">
                 <div className="gauge-head">
-                  <span>Taxa de desmatamento</span>
+                  <Tooltip texto="Velocidade média da supressão de vegetação no ano selecionado, em hectares por dia. Valor demonstrativo da POC."><span>Taxa de desmatamento</span></Tooltip>
                   <span className="gauge-ano">{ano}</span>
                 </div>
                 <div className="gauge-arc" role="img" aria-label={`Taxa de desmatamento em ${ano}: ${ano === '2026' ? '0' : '0,003'} hectares por dia`}>
