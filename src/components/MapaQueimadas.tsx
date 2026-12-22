@@ -12,7 +12,7 @@ const RAIOS_KM = [25, 50, 100, 200] as const
 const ESTILOS_MAPA = [
   { id: 'escuro', nome: 'Escuro', url: 'mapbox://styles/mapbox/dark-v11' },
   { id: 'ruas', nome: 'Ruas', url: 'mapbox://styles/mapbox/streets-v12' },
-  { id: 'satelite', nome: 'Satélite', url: 'mapbox://styles/mapbox/satellite-streets-v12' },
+  { id: 'satelite', nome: 'Satélite', url: 'mapbox://styles/mapbox/dark-v11' },
 ] as const
 type EstiloMapa = (typeof ESTILOS_MAPA)[number]['id']
 
@@ -206,6 +206,23 @@ function destacar(mapa: mapboxgl.Map, codigo: string | null) {
   ])
 }
 
+function montarSatelite(mapa: mapboxgl.Map) {
+  if (mapa.getSource('satelite-esri')) return
+  mapa.addSource('satelite-esri', {
+    type: 'raster',
+    tiles: [
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    ],
+    tileSize: 256,
+    attribution: 'Esri, Maxar, Earthstar Geographics',
+  })
+  const rotulo = mapa.getStyle().layers.find((camada) => camada.type === 'symbol')
+  mapa.addLayer(
+    { id: 'satelite-esri', type: 'raster', source: 'satelite-esri' },
+    rotulo?.id,
+  )
+}
+
 function montarCamadasGeoServer(mapa: mapboxgl.Map, ativas: Set<string>) {
   for (const camada of camadasGeoServer) {
     if (mapa.getSource(`wms-${camada.id}`)) continue
@@ -317,6 +334,7 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
     observadorRef.current.observe(mapaRef.current)
     mapa.on('load', () => {
       if (dadosRef.current) {
+        if (estilo === 'satelite') montarSatelite(mapa)
         montarCamadas(mapa, dadosRef.current.lugar, dadosRef.current.queimadas, dadosRef.current.parcelas)
         montarCamadasGeoServer(mapa, camadasRef.current)
         destacar(mapa, dadosRef.current.destacada)
@@ -402,6 +420,7 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
     mapa.setStyle(url, { diff: false, localFontFamily: undefined, localIdeographFontFamily: undefined })
     mapa.once('style.load', () => {
       if (!dadosRef.current) return
+      if (estilo === 'satelite') montarSatelite(mapa)
       montarCamadas(mapa, dadosRef.current.lugar, dadosRef.current.queimadas, dadosRef.current.parcelas, false)
       montarCamadasGeoServer(mapa, camadasRef.current)
       aplicarCamadasGeoServer(mapa, camadasRef.current)
