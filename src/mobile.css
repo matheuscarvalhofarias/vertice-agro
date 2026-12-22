@@ -2346,7 +2346,7 @@
 
 
 .login-right-panel {
-  background-image: linear-gradient(160deg, #17351f 0%, #2e5d33 55%, #7a9a3d 100%);
+  background-image: url('/vertice-agro/assets/login-hero.jpg');
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
