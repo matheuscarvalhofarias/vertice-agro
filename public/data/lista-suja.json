@@ -1,0 +1,4031 @@
+{
+ "fonte": "MTE, Cadastro de Empregadores (lista suja do trabalho escravo)",
+ "atualizadoEm": "2026-12-22",
+ "total": 503,
+ "registros": [
+  {
+   "documento": "41297068000161",
+   "empregador": "41.297.068 GILBERTO ELENO BATISTA DOS SANTOS",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "48937720000104",
+   "empregador": "48.937.720 ROBERTO DOS SANTOS",
+   "uf": "MT",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "50079244000180",
+   "empregador": "50.079.244 ANDRE LUIZ DA SILVEIRA CARVALHO",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "50964355000179",
+   "empregador": "50.964.355 FLAVIO DONIZETI DOS SANTOS",
+   "uf": "SP",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "2",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "53162923000106",
+   "empregador": "53.162.923 EVAMBIVALDO FERREIRA GONCALVES",
+   "uf": "PE",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "54890003000177",
+   "empregador": "54.890.003 ALEXANDRE JUCELINO ZUKOVSKI",
+   "uf": "PR",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "57299132000183",
+   "empregador": "57.299.132 AIRTON DE ARAUJO GOMES",
+   "uf": "MS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "9",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "54951803000150",
+   "empregador": "A2 ENGENHARIA LTDA",
+   "uf": "PE",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "20",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "07680247730",
+   "empregador": "ABEL PIONA BERNABÉ",
+   "uf": "ES",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "12",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "45960792000184",
+   "empregador": "A. B. PIRES EMPREITEIRA LTDA",
+   "uf": "MS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "9",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "59820683000176",
+   "empregador": "AC CONSTRUTORA LTDA",
+   "uf": "PE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "4",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "49502109000116",
+   "empregador": "A. C. DE S. MENDONCA LTDA",
+   "uf": "DF",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "14970422672",
+   "empregador": "ADELICIO BARBOSA DE ARAUJO",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "82192421672",
+   "empregador": "ADELMO GOMES DA SILVA",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "46859640120",
+   "empregador": "ADELSON NERES ALVES (*1)",
+   "uf": "",
+   "anoFiscalizacao": "",
+   "trabalhadores": "5",
+   "inclusao": "04/11/2025"
+  },
+  {
+   "documento": "01082981672",
+   "empregador": "ADENIR ALVES DOS SANTOS",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "22988881839",
+   "empregador": "ADILSON FERRAZ GOMES DA SILVA",
+   "uf": "DF",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "55",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "81217099972",
+   "empregador": "ADILSON ROGERIO LEHMKUHL",
+   "uf": "SC",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "12",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "39202836515",
+   "empregador": "AELSON CERQUEIRA DE SOUZA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "18490881871",
+   "empregador": "AGNALDO MOREIRA DA SILVA MARQUES",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "5",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "29016801863",
+   "empregador": "AGNES MEGUMI HORIGUCHI",
+   "uf": "GO",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "36",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "76647889353",
+   "empregador": "AGOSTINHO JOSE RODRIGUES",
+   "uf": "MA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "4",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "10525337000176",
+   "empregador": "AGROFLORESTAL SERRA DAS ABELHAS LTDA",
+   "uf": "PE",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "8",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "17326694000154",
+   "empregador": "AGROPECUARIA FORMOSA LTDA",
+   "uf": "MS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "7",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "04746187000209",
+   "empregador": "AGROPECUARIA OURO FINO LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "89240863168",
+   "empregador": "ALBERTO JUNIOR PELLIN",
+   "uf": "MS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "5",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "51268604100",
+   "empregador": "ALEXANDRE DUNGUEL PEREIRA",
+   "uf": "DF",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "02374844986",
+   "empregador": "ALEXSANDRO MARCOTI",
+   "uf": "PR",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "19",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "63060060959",
+   "empregador": "ALTEMAR ESTEVAM",
+   "uf": "MS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "12",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "13165805000137",
+   "empregador": "ALTENHOFEN COMÉRCIO DE HORTIFRUTIGRANJEIROS LTDA",
+   "uf": "SC",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "7",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "41732445000224",
+   "empregador": "ALTO FORTE FLORESTAS LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "36014559191",
+   "empregador": "AMADEU LUIZ DA SILVA",
+   "uf": "PA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "13675206149",
+   "empregador": "AMADO RODRIGUES BATISTA",
+   "uf": "GO",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "4",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "13675206149",
+   "empregador": "AMADO RODRIGUES BATISTA",
+   "uf": "GO",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "10",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "75784140000440",
+   "empregador": "AMAFIL INDUSTRIA E COMERCIO DE ALIMENTOS LTDA",
+   "uf": "PR",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "24",
+   "inclusao": "05/04/2024 a 10/05/2024, 09/04/2025"
+  },
+  {
+   "documento": "57072919000108",
+   "empregador": "AMBIENTAL HABITACIONAL SOUZA LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "34217959915",
+   "empregador": "ANA CRISTINA GAYOTTO DE BORBA",
+   "uf": "SC",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025 a 12/08/2026, 04/09/2026"
+  },
+  {
+   "documento": "91599253615",
+   "empregador": "ANA DE FATIMA AFONSO FERNANDES DA SILVA",
+   "uf": "MG",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "97686808653",
+   "empregador": "ANA FLAVIA DE OLIVEIRA LEITE",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "09376282001091",
+   "empregador": "ANA PAULA FERNANDES DE MENEZES LTDA",
+   "uf": "MT",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "12",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "14270017406",
+   "empregador": "ANDRE ALMEIDA DA SILVA",
+   "uf": "AL",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "6",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "38158108172",
+   "empregador": "ANDREA VALERIA CARVALHO DA SILVA",
+   "uf": "DF",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "54909716653",
+   "empregador": "ANDRE FERNANDO ROCHA",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "8",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "24773880880",
+   "empregador": "ANDRE OKANO",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "41",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "06711521650",
+   "empregador": "ANDRE PEREIRA ALVES",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "19",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "01795046732",
+   "empregador": "ANGELA MARIA AMARAL DA SILVEIRA",
+   "uf": "RJ",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "09978372768",
+   "empregador": "ANGELA MARIA PAOLINO REBORDOES",
+   "uf": "RJ",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "08220332000193",
+   "empregador": "ANTIX CONFECCOES LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "12",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "38464080697",
+   "empregador": "ANTONIO ALONSO DE PAIVA BORGES",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "5",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "41402596120",
+   "empregador": "ANTONIO BORGES BELFORT",
+   "uf": "PA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "41146301634",
+   "empregador": "ANTONIO CARLOS MACHADO DA FONSECA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "6",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "08315118854",
+   "empregador": "ANTONIO DA SILVA LISBOA",
+   "uf": "PA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "00230198406",
+   "empregador": "ANTONIO GUILHERME GUSMAO ROCHA",
+   "uf": "RJ",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "21557390797",
+   "empregador": "ANTONIO JOSE BROZEGUINI",
+   "uf": "ES",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "27",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "93182210882",
+   "empregador": "ANTONIO JOSE QUESSADA NETO",
+   "uf": "SP",
+   "anoFiscalizacao": "2022",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "29598664520",
+   "empregador": "ANTONIO MARCELINO SOUSA ROCHA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "19",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "51547961104",
+   "empregador": "ANTONIO MARCONE QUEIROZ COUTINHO",
+   "uf": "MA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "4",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "98494899449",
+   "empregador": "ANTONIO MARCOS CHAVES DA SILVA",
+   "uf": "PE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "55574017920",
+   "empregador": "APARECIDO CHRISTOFOLLI",
+   "uf": "MS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "19",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "98809687604",
+   "empregador": "APARECIDO GONCALVES DE FARIA",
+   "uf": "MG",
+   "anoFiscalizacao": "2022",
+   "trabalhadores": "11",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "87884968487",
+   "empregador": "ARIELE PACIFICO GOMES",
+   "uf": "PB",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "6",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "07440153910",
+   "empregador": "ARIEL FERNANDO SCHOENHALS RITTER",
+   "uf": "SC",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "14",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "02406276015",
+   "empregador": "ARIEL MARTIN DE SOUZA MORAIS",
+   "uf": "RS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "22",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "11289929220",
+   "empregador": "ARISTIDES FORMIGHIERI JUNIOR",
+   "uf": "AC",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "11",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "11289929220",
+   "empregador": "ARISTIDES FORMIGHIERI JUNIOR",
+   "uf": "AC",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "8",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "37194000000180",
+   "empregador": "ARMANDO CALICHO MONTANO 23476562875",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "8",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "01793721572",
+   "empregador": "ARMANDO PIO DE AZEVEDO FILHO",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "23317370025",
+   "empregador": "ARNO DILSON POSPICHIL",
+   "uf": "RS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "95881794672",
+   "empregador": "ARTUR GUIMARAES DUARTE",
+   "uf": "MG",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "04434364600",
+   "empregador": "ATALIBA FERREIRA NETO",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "7",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "50867032987",
+   "empregador": "AUGUSTO CESAR NASCIMENTO LOUREIRO",
+   "uf": "SC",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "29067936120",
+   "empregador": "AURELIANO JOSE INACIO",
+   "uf": "GO",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "27095036000152",
+   "empregador": "BANGLA JEANS COMERCIO DE ROUPAS EIRELI",
+   "uf": "SP",
+   "anoFiscalizacao": "2022",
+   "trabalhadores": "5",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "38376970534",
+   "empregador": "BENEDITA SEBASTIANA SANTOS OLIVEIRA",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "26826771691",
+   "empregador": "BERNARDINO AMERICO SOARES GUIMARAES",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "54684689000140",
+   "empregador": "BIG BOI COMERCIO DE MADEIRAS E TRANSPORTES LTDA",
+   "uf": "GO",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "7",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "22971106000175",
+   "empregador": "BOIZAO EVENTOS LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "7",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "22971106000175",
+   "empregador": "BOIZAO EVENTOS LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "8",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "12487414049",
+   "empregador": "BRENO ARMINDO MULLER",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "65260163672",
+   "empregador": "BRENO MAGLIONI DO VALE",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "2",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "33432463000181",
+   "empregador": "BRUNO ROGERIO PORTELA FIGUEIREDO LTDA",
+   "uf": "MA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "6",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "12349284000105",
+   "empregador": "BRUVAL TRANSPORTES E SERVICOS AGRICOLAS LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "14",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "12349284000105",
+   "empregador": "BRUVAL TRANSPORTES E SERVICOS AGRICOLAS LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "6",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "59379513000106",
+   "empregador": "CAMILO HF PRESTACAO DE SERVICOS LTDA",
+   "uf": "GO",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "36",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "20140932887",
+   "empregador": "CARLOS ALBERTO DE BARROS ANTUNES",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "29085257808",
+   "empregador": "CARLOS EDUARDO FERREIRA DE ALMEIDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "82",
+   "inclusao": "06/10/2025 a 30/01/2026, 13/11/2026"
+  },
+  {
+   "documento": "02896264000109",
+   "empregador": "CENTROALCOOL S/A (EM RECUPERACAO JUDICIAL)",
+   "uf": "GO",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "58",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "02896264000109",
+   "empregador": "CENTROALCOOL S/A (EM RECUPERACAO JUDICIAL)",
+   "uf": "GO",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "5",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "02896264000109",
+   "empregador": "CENTROALCOOL S/A (EM RECUPERACAO JUDICIAL)",
+   "uf": "GO",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "53",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "01935712000165",
+   "empregador": "CENTRO DE EQUOTERAPIA MANAUS",
+   "uf": "AM",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "24985857000176",
+   "empregador": "CERAMICA REI MINAS LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "08160996500",
+   "empregador": "CESAR JONES LEMOS",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "21876474000171",
+   "empregador": "C F T CONSTRUCOES E INCORPORACOES LTDA",
+   "uf": "PB",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "15",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "16192532168",
+   "empregador": "CHRISTIAN JAUNE",
+   "uf": "MT",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "01912390000139",
+   "empregador": "CHURRASCARIA MARGINAL DO TIETE LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "17850720482",
+   "empregador": "CICERO ANTONIO LOBO CRUZ",
+   "uf": "PE",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "00747689000112",
+   "empregador": "CIDADE DAS AGUAS TRANSPORTES LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "22",
+   "inclusao": "06/04/2026 a 15/06/2026, 30/11/2026"
+  },
+  {
+   "documento": "08765283880",
+   "empregador": "CLAUDINEI LEITE DE QUEIROZ",
+   "uf": "MS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "67335942004",
+   "empregador": "CLAUDIO LUIZ LOPES DE MORAES",
+   "uf": "RS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "4",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "33931178000105",
+   "empregador": "CLAUDIO MARTINHO ROJAS",
+   "uf": "MS",
+   "anoFiscalizacao": "2022",
+   "trabalhadores": "7",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "96603666804",
+   "empregador": "CLEIDE NUNES VENEZIANO",
+   "uf": "SP",
+   "anoFiscalizacao": "2021",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "43039324187",
+   "empregador": "CLEMENS MARCELO AGUIAR FONSECA",
+   "uf": "GO",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "52518963000185",
+   "empregador": "CLINICA EM CENTRO TERAPEUTICO MAANAIM LTDA",
+   "uf": "PE",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "18",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "12373680491",
+   "empregador": "CLISTHENES JOSE PEREIRA DE ANDRADE LIMA",
+   "uf": "PE",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "45460998000145",
+   "empregador": "COLONIAL CONSTRUTORA E INCORPORADORA LTDA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "96727656000180",
+   "empregador": "COMERCIAL DE ESTIVAS SEIS IRMAOS LTDA",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "58083934000114",
+   "empregador": "COMUNIDADE TERAPEUTICA EL SHADAY",
+   "uf": "MA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "8",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "21513094000172",
+   "empregador": "CONDOMINIO RESIDENCIAL PIRACICABA II",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "43473963000115",
+   "empregador": "CONFECCOES ANDERSON LTDA",
+   "uf": "PE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "17",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "17620703000115",
+   "empregador": "CONSTRUTORA APODI LTDA",
+   "uf": "PB",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "11",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "27708298000145",
+   "empregador": "CONSTRUTORA JG LTDA",
+   "uf": "PR",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "04209753653",
+   "empregador": "COSMO DAMIAO DA SILVA",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "3",
+   "inclusao": "24/03/2026"
+  },
+  {
+   "documento": "60275987515",
+   "empregador": "CREMILDA SOUZA LOPES",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "03010301979",
+   "empregador": "CRISTIANO DA SILVA",
+   "uf": "SC",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "11495771000113",
+   "empregador": "D2 CONSTRUTORA E TRANSPORTE LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "8",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "01680137034",
+   "empregador": "DALTRO DOS REIS",
+   "uf": "RS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "65636449291",
+   "empregador": "DALVA DA ROCHA VIANA",
+   "uf": "RR",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "07747806140",
+   "empregador": "DANIEL MATEUS MARQUES SANTOS",
+   "uf": "GO",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "13",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "60789348306",
+   "empregador": "DANIEL RUFINO DOS SANTOS",
+   "uf": "MA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "5",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "01764338057",
+   "empregador": "DAVISON JUNIOR TEDESCO",
+   "uf": "PR",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "65685148291",
+   "empregador": "DENILSON GOMES VIEIRA",
+   "uf": "PA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "5",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "79601391134",
+   "empregador": "DENIS RODRIGO PALHARES",
+   "uf": "PA",
+   "anoFiscalizacao": "2021",
+   "trabalhadores": "6",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "72638307000123",
+   "empregador": "DEPOSITO DE CARVAO BRASEIRO LTDA",
+   "uf": "DF",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "6",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "05168312675",
+   "empregador": "DEROSSE DRUMOND",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "34100075000166",
+   "empregador": "DIEGO ARMANDO MOLINARI 06071785901",
+   "uf": "PR",
+   "anoFiscalizacao": "2021",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "73139653620",
+   "empregador": "DILMA GOMIDE CORREA",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "48943550510",
+   "empregador": "DILTON DIAS DE OLIVEIRA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "5",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "05894441000106",
+   "empregador": "DIOGENES MESSIAS SILVA ALVES E SOUZA-SALINAS CHICO ROMAO E CHICO BRITO",
+   "uf": "RN",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "5",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "02367260214",
+   "empregador": "DIONE CHAVES SOUSA (*2)",
+   "uf": "",
+   "anoFiscalizacao": "",
+   "trabalhadores": "",
+   "inclusao": "10/04/2026"
+  },
+  {
+   "documento": "06960641624",
+   "empregador": "DIRCELIO EXPEDITO BARBOSA",
+   "uf": "MG",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "26",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "57091579968",
+   "empregador": "DIRCEU SILVEIRA DIAS",
+   "uf": "PR",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "7",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "02148916076",
+   "empregador": "DIRLEU DE ARAUJO",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "04604549000146",
+   "empregador": "DISTRIBUIDORA SO VERDURAS LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "20433078000107",
+   "empregador": "DIVINA GRILL MEIRELES LTDA",
+   "uf": "CE",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "07952018000132",
+   "empregador": "DIVINO IGARAPAVA TRANSPORTES E COMERCIO DE AUTOPECAS LT",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "42065577304",
+   "empregador": "DOMINGOS LAURENTINO NETO",
+   "uf": "PI",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "13",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "23645610600",
+   "empregador": "DOMINGOS SAVIO DE ANDRADE",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "10842734000171",
+   "empregador": "DUVALE PROJETOS E CONSTRUCOES LTDA - CNO 90.019.82963/70",
+   "uf": "CE",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "9",
+   "inclusao": "09/04/2025 a 16/01/2026, 22/05/2026"
+  },
+  {
+   "documento": "63222134000177",
+   "empregador": "DYNAMIC MOTORS LTDA",
+   "uf": "ES",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "38088842000110",
+   "empregador": "ECM ENGENHARIA LTDA",
+   "uf": "AL",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "9",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "19257358000122",
+   "empregador": "EDEMAR PORTO ALIMENTOS E BEBIDAS LTDA",
+   "uf": "PE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "5",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "66765560491",
+   "empregador": "EDILEUZA DIAS PORTELA",
+   "uf": "PE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "68993226504",
+   "empregador": "EDILTON COSTA DA SILVA",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "11",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "55849776320",
+   "empregador": "EDIMAR DO MONTE ARRAIS",
+   "uf": "MA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "7",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "36998734000159",
+   "empregador": "EDINALDO PINTO DE BRITO",
+   "uf": "MG",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "45186847372",
+   "empregador": "EDMILSON DUARTE DA SILVA",
+   "uf": "MA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "46515062168",
+   "empregador": "EDMUR MIGLIOLI JUNIOR",
+   "uf": "MS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "84818182672",
+   "empregador": "EDSON LUIZ RODRIGUES SANTANA",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "56613725668",
+   "empregador": "EDSON SOUTO FERREIRA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "49158546634",
+   "empregador": "EDUARDO AMANCIO ALVES",
+   "uf": "MA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "12",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "07896789850",
+   "empregador": "EDUARDO ANTONIO BARROS DA SILVA",
+   "uf": "MT",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "00014781174",
+   "empregador": "EDUARDO LOPES PEREIRA",
+   "uf": "TO",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "7",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "69909784149",
+   "empregador": "EDUARDO MARTINS ROSAL",
+   "uf": "PI",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "28832133806",
+   "empregador": "EDUARDO NATANAEL DE JESUS",
+   "uf": "PE",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "48966967000159",
+   "empregador": "EDUARDO ROCHA DE CARVALHO LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "8",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "68211988020",
+   "empregador": "ELEOTERIO BACHI",
+   "uf": "PI",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "7",
+   "inclusao": "07/10/2024 a 14/04/2025, 13/11/2026"
+  },
+  {
+   "documento": "06896421991",
+   "empregador": "ELIAS BECKER",
+   "uf": "SC",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "13136771672",
+   "empregador": "ELI ROSA DE OLIVEIRA",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "30",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "59267631500",
+   "empregador": "ELSON SANTOS DE OLIVEIRA",
+   "uf": "BA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "6",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "03745676629",
+   "empregador": "ELZA MARIA MAGALHAES DE FREITAS",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "17258243534",
+   "empregador": "EMANOEL CARLOS FERRAZ MEIRA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "26061900000132",
+   "empregador": "E M B DA SILVA TRANSPORTES E SERVICOS LTDA",
+   "uf": "PA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "17",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "08186537287",
+   "empregador": "ERONIDES DOS SANTOS DUTRA",
+   "uf": "PA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "5",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "02321549459",
+   "empregador": "ESMERALDA LUCIA VIEIRA FIALHO",
+   "uf": "PE",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "50605127115",
+   "empregador": "ESPÓLIO DE PAULO SERGIO ANGELO",
+   "uf": "MS",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "02622470118",
+   "empregador": "EULALIO ORLANDO DUARTE",
+   "uf": "GO",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "33",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "05629110144",
+   "empregador": "EURIPEDES GONZAGA DOS SANTOS",
+   "uf": "GO",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "59796987520",
+   "empregador": "EVANDRO DO VALE SANTOS",
+   "uf": "BA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "2",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "79926924620",
+   "empregador": "EVANIO CAETANO DA SILVA",
+   "uf": "MG",
+   "anoFiscalizacao": "2022",
+   "trabalhadores": "2",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "17460633000185",
+   "empregador": "EXPECTATIVA CONSTRUCOES E INCORPORACOES LTDA",
+   "uf": "PB",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "85880043991",
+   "empregador": "FABIANO MANABU OGAWA",
+   "uf": "MG",
+   "anoFiscalizacao": "2022",
+   "trabalhadores": "35",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "29104255000186",
+   "empregador": "FABIANO STUANI",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "9",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "00983601089",
+   "empregador": "FABRICIO PIVA SALTINI",
+   "uf": "SC",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "10501574000105",
+   "empregador": "FAM CONSTRUTORA LTDA",
+   "uf": "PB",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "14",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "18202675715",
+   "empregador": "FATIMA LUCIA AMARO DE LACERDA",
+   "uf": "RJ",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "17713469000170",
+   "empregador": "FAZENDA SERRADINHO LTDA",
+   "uf": "MS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "8",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "21610272000264",
+   "empregador": "FAZENDAS KLEM IMPORTACAO E EXPORTACAO DE CAFE LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2022",
+   "trabalhadores": "7",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "35960502000149",
+   "empregador": "FAZENDAS REUNIDAS SAO BENTO - BOVINOS E CARVAO LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "48759988000101",
+   "empregador": "FBC BACKSTAGE EVENTOS LTDA",
+   "uf": "RJ",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "14",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "07495499630",
+   "empregador": "FELIPE FARIA REIS",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "5",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "26414910520",
+   "empregador": "FERNANDO SANTANA LIMA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "23001742000137",
+   "empregador": "FLAVIO ANTONIO GIASSON 07786794115",
+   "uf": "PR",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "45177412000130",
+   "empregador": "FLORESTAL SAO BENTO LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "8",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "21106444353",
+   "empregador": "FRANCISCO CIDFABER PAULINO PORTO",
+   "uf": "RR",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "8",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "34121846320",
+   "empregador": "FRANCISCO DAS CHAGAS DIAS ROSAL JUNIOR",
+   "uf": "PI",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "5",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "60233306307",
+   "empregador": "FRANCISCO DE ASSIS DOS SANTOS",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "12",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "04386515453",
+   "empregador": "FRANCISCO EDVALDO DE SOUSA",
+   "uf": "RR",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "04853934413",
+   "empregador": "FRANCISCO FIRMINO DE OLIVEIRA JUNIOR",
+   "uf": "PI",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "5",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "04836141141",
+   "empregador": "FRANCISCO JACKSON DOS SANTOS NETO",
+   "uf": "MA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "06012061340",
+   "empregador": "FRANCISCO RAIMUNDO CARNEIRO",
+   "uf": "CE",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "6",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "11221231839",
+   "empregador": "FRANCISCO RIBEIRO LIMA FILHO",
+   "uf": "CE",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "5",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "43704069272",
+   "empregador": "FRANCISCO ROBERTO ALENCAR BANDEIRA",
+   "uf": "AM",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "40010155104",
+   "empregador": "FREDERICO AMERICO DE OLIVEIRA",
+   "uf": "MA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "47211261749",
+   "empregador": "FREDERICO AZEVEDO GAMA",
+   "uf": "RJ",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "08956252610",
+   "empregador": "FRIEDRICH KARL VON RANDOW",
+   "uf": "MG",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "8",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "23027583000140",
+   "empregador": "F. S. THOME LTDA",
+   "uf": "RR",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "4",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "13873547872",
+   "empregador": "FUAD FELIPE",
+   "uf": "MG",
+   "anoFiscalizacao": "2020",
+   "trabalhadores": "39",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "13458334000155",
+   "empregador": "G10 OLIVEIRA CONSTRUCOES LTDA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "4",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "49155495000117",
+   "empregador": "GABRIEL CAMPOS VILAR",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "02289715352",
+   "empregador": "GABRIELLYAGUIAR ARRUDA",
+   "uf": "DF",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "01862618534",
+   "empregador": "GERALDO DE ARAGAO BULCAO",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "08881197987",
+   "empregador": "GERALDO DONI JUNIOR",
+   "uf": "PR",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "29102952734",
+   "empregador": "GERALDO PINHO",
+   "uf": "RJ",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "27518021000150",
+   "empregador": "GEREZIM MINERACAO LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "34",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "88944972834",
+   "empregador": "GERONIMO JOAQUIM PEREIRA",
+   "uf": "PB",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "40315827220",
+   "empregador": "GERSON VIEIRA DA SILVA",
+   "uf": "AM",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "4",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "40315827220",
+   "empregador": "GERSON VIEIRA DA SILVA",
+   "uf": "AM",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "50",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "63512572049",
+   "empregador": "GERUZA DOS SANTOS REIS",
+   "uf": "RS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "14",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "26455684753",
+   "empregador": "GILBERTO RESTUM SIQUEIRA",
+   "uf": "RJ",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "38529914000117",
+   "empregador": "GILBERTO SILVA CERQUEIRA 00035563443",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "4",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "46810544534",
+   "empregador": "GILDO MOTA DE ALMEIDA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "7",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "70614407591",
+   "empregador": "GILSON LUIZ ALVES DE JESUS",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "4",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "64611159515",
+   "empregador": "GILVAN LEAL DOS SANTOS",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "62287830000107",
+   "empregador": "G L DISTRIBUIDORA E TRANSPORTES LTDA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "46510975000160",
+   "empregador": "GUZZI ENGENHARIA E ARQUITETURA LTDA",
+   "uf": "GO",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "15",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "76392678468",
+   "empregador": "HAROLDO DOS SANTOS ALVES",
+   "uf": "PB",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "4",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "99109735704",
+   "empregador": "HELENIO JOSE DE CARVALHO",
+   "uf": "RJ",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "23828510310",
+   "empregador": "HELIO BATISTA DOS SANTOS",
+   "uf": "MA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "46022643015",
+   "empregador": "HILARIO HENRIQUE DA SILVA",
+   "uf": "SC",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "22382810882",
+   "empregador": "HILKIAS KEMPVICZ LINS",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "57794014387",
+   "empregador": "HILO ROCHA GUIMARAES JUNIOR",
+   "uf": "MA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "33711795000103",
+   "empregador": "HORTIFRUTIGRANJEIROS VACARIA LTDA",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "67473348000177",
+   "empregador": "HOTEL LEPETIT LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "22224062000110",
+   "empregador": "H S DE MENEZES",
+   "uf": "PE",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "5",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "10716883910",
+   "empregador": "IAN GERALDO PEDRINI",
+   "uf": "DF",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "55",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "40368429000150",
+   "empregador": "ILSON JOSÉ DA SILVA",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "9",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "04539645000158",
+   "empregador": "INDÚSTRIA DE ERVA MATE MACEDO LTDA.",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "28453164000193",
+   "empregador": "INOVA TRANSPORTES GLC LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "6",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "27357384268",
+   "empregador": "IVAN BELIZARIO DA SILVA",
+   "uf": "AM",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "66459314000165",
+   "empregador": "IVAN TELES OLIVEIRA",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "44987897504",
+   "empregador": "IZA MARIA MONTEIRO NASCIMENTO BARRETO",
+   "uf": "SE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "28763237000143",
+   "empregador": "J A C BRANDAO LTDA",
+   "uf": "MA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "02288610042",
+   "empregador": "JACIARA PINTO DE LIMA DE FREITAS",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "4",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "44264844720",
+   "empregador": "JACY PEREIRA DE SIQUEIRA",
+   "uf": "GO",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "86290940368",
+   "empregador": "JAILON OLIVEIRA SAMPAIO",
+   "uf": "MA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "05195020515",
+   "empregador": "JAIME OLINDA DA COSTA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "03908070104",
+   "empregador": "JAIME RODRIGUES DA CUNHA",
+   "uf": "GO",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "45710094000120",
+   "empregador": "JAQUELINE ALEXANDRINA DA CONCEICAO CAMP LTDA",
+   "uf": "PE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "8",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "04345274000688",
+   "empregador": "J C CONSTRUCOES E IMOBILIARIA EIRELI",
+   "uf": "MA",
+   "anoFiscalizacao": "2022",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "24145268822",
+   "empregador": "JENRY ADAN RAMOS",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "23345975890",
+   "empregador": "JESSICA APARECIDA DOS SANTOS",
+   "uf": "MS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "11",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "50170856000183",
+   "empregador": "JL PRODUCOES AGROFLORESTAIS LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "29345710841",
+   "empregador": "JOABE EDSON MIGOTTO",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "37",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "04971319433",
+   "empregador": "JOAO ANTONIO DA SILVA",
+   "uf": "PE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "6",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "25500779893",
+   "empregador": "JOAO ERALDO MOREIRA DA SILVA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "11",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "55572952672",
+   "empregador": "JOAO FELICIANO DA SILVA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "9",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "39653958000117",
+   "empregador": "JOAO LUIZ RIGHETTI LTDA",
+   "uf": "MS",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "01403733570",
+   "empregador": "JOAO MIGUEL GOMES ANDRADE",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "36553189000197",
+   "empregador": "JOAO MILTON DE OLIVEIRA BALDEZ 04880725579",
+   "uf": "MT",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "6",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "05937822838",
+   "empregador": "JOAO SILVA DE SOUZA",
+   "uf": "MS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "5",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "02910540000219",
+   "empregador": "JOCA PARTICIPAÇÕES S/A",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "25",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "42182603387",
+   "empregador": "JOCELIO BARBOSA GONDIM",
+   "uf": "CE",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "10137644000180",
+   "empregador": "JOCKEY CLUB RORAIMENSE",
+   "uf": "RR",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "00859480631",
+   "empregador": "JOEL CARLOS DE MORAES",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "5",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "70777231271",
+   "empregador": "JOEL DOS REIS CRUZ",
+   "uf": "PA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "01067328629",
+   "empregador": "JORGE FELIX GAVIOLI DO COUTO",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "21861213875",
+   "empregador": "JOSE ADEILSON RODRIGUES",
+   "uf": "SP",
+   "anoFiscalizacao": "2022",
+   "trabalhadores": "25",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "70686165500",
+   "empregador": "JOSE ALECIO ROCHA MONTENEGRO",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "7",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "95392351468",
+   "empregador": "JOSE BELO DA SILVA NETO",
+   "uf": "PB",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "15",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "00478938691",
+   "empregador": "JOSE CAETANO BORGES NETO",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "00085381586",
+   "empregador": "JOSE CARDOSO DE OLIVEIRA",
+   "uf": "BA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "2",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "39504298400",
+   "empregador": "JOSE CARLOS FERNANDES DE AZEVEDO",
+   "uf": "RN",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "45498431449",
+   "empregador": "JOSE CARLOS PEIXOTO DE OLIVEIRA",
+   "uf": "AL",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "67136117291",
+   "empregador": "JOSE CARLOS RIBEIRO DOS SANTOS",
+   "uf": "RO",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "34259830910",
+   "empregador": "JOSÉ DAVID MOROTSKOSKI",
+   "uf": "SC",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "09633235553",
+   "empregador": "JOSE DE JESUS",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "83548041353",
+   "empregador": "JOSE DE JESUS PEREIRA DA ROCHA",
+   "uf": "PI",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "02524864391",
+   "empregador": "JOSE DO PATROCINIO GUTERRES FILHO",
+   "uf": "MA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "90879937653",
+   "empregador": "JOSE EDSON RIBEIRO",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "4",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "65861450668",
+   "empregador": "JOSE GERALDO DE ALMEIDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "5",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "12454435187",
+   "empregador": "JOSE HUMBERTO DE DEUS",
+   "uf": "PA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "93958986668",
+   "empregador": "JOSE MARCIO COELHO",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "48882500730",
+   "empregador": "JOSE MARIA PIMENTEL BARCELLOS",
+   "uf": "ES",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "11886994668",
+   "empregador": "JOSE PAULO TEIXEIRA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "39617992000136",
+   "empregador": "JOSE RODRIGO PANAMA MOROCHO 23862099890",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "06438660515",
+   "empregador": "JOSE SIMOES AMARAL",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "5",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "32248563604",
+   "empregador": "JOSE TARCISIO DE SOUZA",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "6",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "11432120700",
+   "empregador": "JOSE VAGNER GUIMARAES BARBOSA JUNIOR",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "17",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "56063342753",
+   "empregador": "JOSE VALENTIN FRACAROLI",
+   "uf": "ES",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "11",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "56628820106",
+   "empregador": "JOSE VIRGINIO DOS SANTOS FILHO",
+   "uf": "PA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "4",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "21322503591",
+   "empregador": "JOSE WILSON NUNES MOURA",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "11",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "55535614000160",
+   "empregador": "J O SILVA EMPREITEIRA DE MAO DE OBRA LTDA",
+   "uf": "GO",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "15",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "18872662672",
+   "empregador": "JOSUE BEGALI DA LUZ",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "18",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "32928215840",
+   "empregador": "JULIANO APARECIDO DA FONSECA BARALDI",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "20555375803",
+   "empregador": "JULIANO DO CARMO FELTRAN",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "43",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "26399179000195",
+   "empregador": "JULIAN ZEGARRA MAMANI",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "6",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "00344164047",
+   "empregador": "JULINEI CAMARGO TAVARES",
+   "uf": "RS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "30238304876",
+   "empregador": "JULIO CESAR CANELA",
+   "uf": "MG",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "49",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "86317105634",
+   "empregador": "JURACI DE BESSA PEREIRA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "36406660382",
+   "empregador": "JUSCELINO DE SOUSA RESENDE",
+   "uf": "MA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "10",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "88393100968",
+   "empregador": "JUSINEI ORTIZ DE CARVALHO",
+   "uf": "PA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "08672027000132",
+   "empregador": "J W SOUSA LIMA LTDA",
+   "uf": "MA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "5",
+   "inclusao": "07/10/2024 a 20/01/2025, 04/09/2026"
+  },
+  {
+   "documento": "10559967969",
+   "empregador": "KAIO CESAR RODRIGUES RUBIO",
+   "uf": "PR",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "13",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "11306141000153",
+   "empregador": "KANOVA ENGENHARIA E CONSTRUCOES LTDA",
+   "uf": "PB",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "5",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "31085644000153",
+   "empregador": "KANT ENGENHARIA LTDA",
+   "uf": "PB",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "5",
+   "inclusao": "06/10/2025 a 26/05/2026, 08/12/2026"
+  },
+  {
+   "documento": "23534929837",
+   "empregador": "KATIA NINETH PORCEL ROSALES",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "01671057287",
+   "empregador": "KUNIO KOBAYASHI",
+   "uf": "PA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "51082126000193",
+   "empregador": "KYUDO SUSHI RESTAURANTE LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "9",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "99686074520",
+   "empregador": "LAELSON FERREIRA DE OLIVEIRA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "08282290000115",
+   "empregador": "LAMENHA CONSTRUCOES, INCORPORACOES E EMPREENDIMENTOS LTDA",
+   "uf": "PB",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "6",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "32897989000174",
+   "empregador": "LANDSEA SERVICOS TERRESTRES E MARITIMOS LTDA",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "16",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "05089196000156",
+   "empregador": "LAURENCIO RIOS DOS SANTOS",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "5",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "07758044603",
+   "empregador": "LEANDRO APARECIDO MACHADO",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "5",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "85316903587",
+   "empregador": "LEANDRO DA SILVA OLIVEIRA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "14",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "09722621645",
+   "empregador": "LENE FRANCISCO VILELA SILVA",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "14",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "56300034100",
+   "empregador": "LEONICE VILHARGA DE BRITO",
+   "uf": "MS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "04538255831",
+   "empregador": "LEONILDO MARLINS BARBOSA DE CASTRO",
+   "uf": "MT",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "32954670000133",
+   "empregador": "LIDER PISOS CONSTRUCOES LTDA",
+   "uf": "MT",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "10",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "20199244000152",
+   "empregador": "LILIANE CARVALHO DE BRITO",
+   "uf": "PB",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "13",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "43242925000151",
+   "empregador": "LITORAL SUL CHURRASCARIA LTDA",
+   "uf": "PE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "6",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "44988138000116",
+   "empregador": "LLB PRESTADORA DE SERVICOS LTDA",
+   "uf": "MS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "8",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "09223081602",
+   "empregador": "LUCAS RODRIGO GARCIA PIRES",
+   "uf": "MG",
+   "anoFiscalizacao": "2022",
+   "trabalhadores": "25",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "84160195687",
+   "empregador": "LUCEA RODRIGUES RUFINO",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "09100113034",
+   "empregador": "LUCIA REGINA DIAS DELL AGLIO",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "95284435320",
+   "empregador": "LUDJALMA DE SOUSA ARAUJO",
+   "uf": "PI",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "4",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "39657264120",
+   "empregador": "LUIS ALBERTO DE SOUZA",
+   "uf": "MS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "17560578349",
+   "empregador": "LUIS MARTINS DE SOUSA",
+   "uf": "MA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "11774894734",
+   "empregador": "LUIZ APOLONIO",
+   "uf": "ES",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "00712498699",
+   "empregador": "LUIZ CARLOS DE AVELAR",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "78382041949",
+   "empregador": "LUIZ CARLOS DE OLIVEIRA",
+   "uf": "PR",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "47160349687",
+   "empregador": "LUIZ CARLOS MOREIRA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "7",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "60394749634",
+   "empregador": "LUIZ HENRIQUE BERNARDES",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "11",
+   "inclusao": "05/04/2024 a 10/06/2024, 09/07/2026"
+  },
+  {
+   "documento": "46313739000154",
+   "empregador": "M & A DISTRIBUIDORA & CONVENIENCIA LTDA",
+   "uf": "DF",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "71904719600",
+   "empregador": "MAISA DE PAULA PIRES CAPUZZO FERREIRA",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "34244876000103",
+   "empregador": "MAKAY INDUSTRIA DE COSMETICOS LTDA",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "05324512796",
+   "empregador": "MANOEL DOS SANTOS",
+   "uf": "ES",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "4",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "11248629604",
+   "empregador": "MANOEL MIGUEL DE OLIVEIRA VALENTE",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "19456998000161",
+   "empregador": "MANUANE DE LIMA VOGAS",
+   "uf": "RJ",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "8",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "54208800000121",
+   "empregador": "MANUTEC MANUTENCAO E CONSERVACAO LTDA",
+   "uf": "PR",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "57",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "13089056534",
+   "empregador": "MARA RUBIA DE ANDRADE SANTANA JARA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "15268537000104",
+   "empregador": "MARCELO BOTASSINI AMBIENTAL LTDA",
+   "uf": "MS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "10",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "81326297368",
+   "empregador": "MARCELO PEREIRA FEITOSA",
+   "uf": "CE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "01199840084",
+   "empregador": "MARCELO QUOOS",
+   "uf": "RS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "01483285120",
+   "empregador": "MARCILIO FELIX MORAES",
+   "uf": "GO",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "03410898859",
+   "empregador": "MARCIO ANTONIO DE CARVALHO",
+   "uf": "MS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "7",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "12052561000113",
+   "empregador": "MARCIO ANTONIO NANTES",
+   "uf": "MS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "5",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "59840714287",
+   "empregador": "MARCIO FERNANDES BARBOSA",
+   "uf": "AM",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "33175900097",
+   "empregador": "MARCO AURELIO PARZIANELLO",
+   "uf": "PA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025 a 04/08/2025, 07/04/2026 a 18/06/2026, 28/09/2026"
+  },
+  {
+   "documento": "01204261105",
+   "empregador": "MARCO AURELIO PARZIANELLO II",
+   "uf": "PA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "4",
+   "inclusao": "09/04/2025 a 04/08/2025, 07/04/2026 a 18/06/2026, 28/09/2026"
+  },
+  {
+   "documento": "33444215000150",
+   "empregador": "MARCONDES ENGENHARIA E CONSTRUCAO LTDA",
+   "uf": "ES",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "18",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "65881214668",
+   "empregador": "MARCONI DE QUEIROZ",
+   "uf": "MG",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "8",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "42142659000122",
+   "empregador": "MARCOS ANTONIO DE LIMA JUNIOR",
+   "uf": "PE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "11",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "04972727683",
+   "empregador": "MARCOS FLORIO DE SOUZA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "6",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "08077657400",
+   "empregador": "MARCOS JOSE DE FRANCA LEITE",
+   "uf": "PE",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "12412243662",
+   "empregador": "MARCOS PARREIRA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "83604626749",
+   "empregador": "MARCOS RICARDO COELHO GOMES",
+   "uf": "RJ",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "15683152879",
+   "empregador": "MARCOS ROBERTO TORRES",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "65418638068",
+   "empregador": "MARCUS ROGERIO SILVA DE SOUZA",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "11",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "08627851549",
+   "empregador": "MARIA CONCEICAO OLIVEIRA",
+   "uf": "BA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "44640099215",
+   "empregador": "MARIA DE JESUS SILVA LIMA",
+   "uf": "RR",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "45166382668",
+   "empregador": "MARIA DE LOURDES SILVA COLARES",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "06817358485",
+   "empregador": "MARIA ELIDA SANTANA DE ATAIDE",
+   "uf": "PE",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "4",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "77170482215",
+   "empregador": "MARIA IRISMAR LAGO DE LIMA (*3)",
+   "uf": "",
+   "anoFiscalizacao": "",
+   "trabalhadores": "",
+   "inclusao": "10/04/2026"
+  },
+  {
+   "documento": "43745644387",
+   "empregador": "MARIA JURACY ALVES DE ARAUJO",
+   "uf": "MA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "8",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "09428291587",
+   "empregador": "MARIA LIDIA SAPUCAIA CALABRICH",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "06397751520",
+   "empregador": "MARIA SONIA DIAS CARDOSO",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "15547043672",
+   "empregador": "MARINHO PEREIRA BRAGA",
+   "uf": "GO",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "7",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "33722080053",
+   "empregador": "MARISTELA ZAMBAN DE PIERI",
+   "uf": "RS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "18",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "00281170851",
+   "empregador": "MASAHIKO SOMA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "13",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "32102290000170",
+   "empregador": "MATA FRIA INDÚSTRIA E COMÉRCIO LTDA",
+   "uf": "MA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "6",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "57036040000100",
+   "empregador": "MATEUS DA SILVA AMARAL LTDA",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "18",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "09074930000164",
+   "empregador": "M B CINTRA E CIA LTDA",
+   "uf": "PA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "46427146000119",
+   "empregador": "MFL CONSTRUCOES E INCORPORACAO SPE LTDA",
+   "uf": "PB",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "20",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "39456137368",
+   "empregador": "MIGUEL PEREIRA DE FREITAS",
+   "uf": "MA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "6",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "53426525887",
+   "empregador": "MILITAO ALBUQUERQUE E SOUSA FILHO",
+   "uf": "CE",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "22531017968",
+   "empregador": "MILTON HARTMANN",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "4",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "15052296000161",
+   "empregador": "M. J. DOS SANTOS CUNHA CALCARIO LTDA",
+   "uf": "PE",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "5",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "50047221534",
+   "empregador": "MOACIR BASTOS DE ARAUJO",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "4",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "04305417758",
+   "empregador": "MOHAMMAD SEGALECHFAR",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "8",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "62231740397",
+   "empregador": "MOISES ALVES DA SILVA",
+   "uf": "PA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "8",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "51294402000187",
+   "empregador": "MRJ PRESTADORA DE SERVICOS LTDA",
+   "uf": "RS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "10",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "32861699604",
+   "empregador": "NELSON LUIZ FEITAL",
+   "uf": "PA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "7",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "85088196415",
+   "empregador": "NICKOLAS KERENSKY SANTIAGO REGIS",
+   "uf": "RN",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "4",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "07340088644",
+   "empregador": "NILCEU PATROCINIO MUNIZ JUNIOR",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "47",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "33597324134",
+   "empregador": "NILSON PEREIRA BENTO",
+   "uf": "MS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "42092927000149",
+   "empregador": "NILTON DE ARAUJO GOMES 49699725168",
+   "uf": "MS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "7",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "32187211720",
+   "empregador": "ODACIR ANTONIO VALENTE",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "22192638868",
+   "empregador": "ONERIO CASTANHA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "4",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "00769432590",
+   "empregador": "ORLANDO EMMANUEL DE CASTRO CAVALCANTE BARBOSA",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "21818096587",
+   "empregador": "ORLANDO PESSOA PRIMO",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "72222956820",
+   "empregador": "ORNELAS RODRIGUES BORBA",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "76455017900",
+   "empregador": "OSMAIR MARCELINO",
+   "uf": "PR",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "40256553149",
+   "empregador": "OSMAN ELIAS DE SOUZA SOBRINHO",
+   "uf": "GO",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "20086180649",
+   "empregador": "OSVALDO FROTA MACHADO SOUTO",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "05360521000173",
+   "empregador": "O VELHO CASARAO B RESTAURANTE LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "7",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "08618093785",
+   "empregador": "PABLO DO NASCIMENTO TESSAROLO",
+   "uf": "PA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "31759842000406",
+   "empregador": "PANTANAL RC FLORESTAS LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "11",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "46418384000168",
+   "empregador": "PANTANAL SUL FLORESTAS LTDA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "9",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "18785644000106",
+   "empregador": "PASTELARIA RECANTO DA PRAIA DO LEME LTDA",
+   "uf": "RJ",
+   "anoFiscalizacao": "2020",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "02686656301",
+   "empregador": "PATRICIA DE FREITAS FRANCA PINHEIRO",
+   "uf": "CE",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "03138775055",
+   "empregador": "PATRICK BERNARDO VEIGA GARCIA REISS",
+   "uf": "RS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "53963776072",
+   "empregador": "PAULINO PERUCHIN",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "6",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "27639616816",
+   "empregador": "PAULO CESAR DE OLIVEIRA",
+   "uf": "SP",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "00172331781",
+   "empregador": "PAULO RAMOS DOS SANTOS",
+   "uf": "ES",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "65108736568",
+   "empregador": "PAULO ROBERTO VICENTE LIMA",
+   "uf": "BA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "02470110882",
+   "empregador": "PEDRO ARIGONI NETO",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "12901110738",
+   "empregador": "PEDRO MARCEU MATOS LOPES MEDEIROS",
+   "uf": "DF",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "28",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "03256275680",
+   "empregador": "PETRONIO MACEDO CESAR",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "26614132000105",
+   "empregador": "P FELIX DE ANDRADE LTDA",
+   "uf": "PI",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "53816205000106",
+   "empregador": "PLS GESTAO E ADMINISTRACAO LTDA",
+   "uf": "PE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "6",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "16973969000189",
+   "empregador": "POLO CONSTRUCOES LTDA",
+   "uf": "CE",
+   "anoFiscalizacao": "2021",
+   "trabalhadores": "17",
+   "inclusao": "05/10/2023 a 19/12/2023, 20/05/2025"
+  },
+  {
+   "documento": "10230467000181",
+   "empregador": "POSTO DOM PEDRO SALES OLIVEIRA LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "9",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "39671825000173",
+   "empregador": "PP PODAS DE ARVORES E REMOCAO DE ENTULHO LTDA",
+   "uf": "DF",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "15",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "51546825000147",
+   "empregador": "PREMIUM LADY LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "13",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "50217810000172",
+   "empregador": "PSN - SERVICOS AGRICOLA LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "87",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "10808070711",
+   "empregador": "RAFAEL ARAUJO DE OLIVEIRA CELESTINO",
+   "uf": "DF",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "55",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "04532294681",
+   "empregador": "RAFAEL SALDANHA JUNIOR",
+   "uf": "PA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "05219396315",
+   "empregador": "RAIMUNDA AIRTES DE BRITO CABRAL",
+   "uf": "CE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "01649928122",
+   "empregador": "RAIMUNDO LINO DOS SANTOS",
+   "uf": "TO",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "58160035500",
+   "empregador": "RAIMUNDO SOUZA DE JESUS",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "11",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "58160035500",
+   "empregador": "RAIMUNDO SOUZA DE JESUS",
+   "uf": "BA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "01395361673",
+   "empregador": "RAPHAEL MACIEL MAGINA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "31746888687",
+   "empregador": "RAYMUNDO MAURICIO RAMOS",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "12215555882",
+   "empregador": "RENATO FERRARI DOS REIS",
+   "uf": "MG",
+   "anoFiscalizacao": "2022",
+   "trabalhadores": "15",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "12215555882",
+   "empregador": "RENATO FERRARI DOS REIS - CEI Nº 512185972687",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "27",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "75177857000180",
+   "empregador": "RENUKA VALE DO IVAI S.A. - EM RECUPERACAO JUDICIAL",
+   "uf": "PR",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "57",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "36211318000169",
+   "empregador": "RESTAURANTE GAUCHAO PRIME LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "6",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "56127165000183",
+   "empregador": "RESTAURANTES ARGENTINOS LTDA",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "10",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "54480890000105",
+   "empregador": "RESTAURANTE SUSHI MARAJOARA LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "12",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "39566760000104",
+   "empregador": "RIBEIRO EMPRESARIAL LTDA",
+   "uf": "GO",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "6",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "26193019634",
+   "empregador": "RICARDO DAIBERT PINTO",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "04581608651",
+   "empregador": "ROBERSON FLORINDO DA SILVA",
+   "uf": "MG",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "17",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "61104663600",
+   "empregador": "ROBERTO GONCALVES FERNANDES",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "52898784672",
+   "empregador": "ROBERTO MURILO LEITE CARDOSO",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "23",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "52898784672",
+   "empregador": "ROBERTO MURILO LEITE CARDOSO",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "26",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "21797537000102",
+   "empregador": "ROBIEN ACHI CHOQUE QUISPE CONFECCOES",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "13",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "04065725690",
+   "empregador": "ROBSON SOARES RODRIGUES",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "21",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "24659102807",
+   "empregador": "RODINEY EMILIANO",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "27",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "06122026662",
+   "empregador": "RODRIGO ADRIANO DE SOUZA",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "68788851087",
+   "empregador": "ROGERIO ROGALSKI",
+   "uf": "RS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "11",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "25180126568",
+   "empregador": "ROGERIO SILVA DANTAS",
+   "uf": "BA",
+   "anoFiscalizacao": "2022",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "51831090600",
+   "empregador": "RONALDO EUSTAQUIO CARDOSO",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "10",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "78395607768",
+   "empregador": "RONALDO GUIMARAES DO NASCIMENTO",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "4",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "52688976400",
+   "empregador": "ROSA CASSIMIRO DOS SANTOS",
+   "uf": "PB",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "67281672004",
+   "empregador": "ROSENA DA SILVA DUTRA",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "19189206134",
+   "empregador": "ROSILENE ALVES",
+   "uf": "PA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "43162258472",
+   "empregador": "RUBEM GOMES SOARES",
+   "uf": "PE",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "7",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "14260670115",
+   "empregador": "RUBENS ANTONIO CLARO",
+   "uf": "MS",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "8",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "12819589723",
+   "empregador": "SANDRO SERRA ARAUJO",
+   "uf": "DF",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "55",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "06675932330",
+   "empregador": "SAVIO BRITO DE PINHO",
+   "uf": "PI",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "25",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "44667363000150",
+   "empregador": "SD CONSTRUCOES E REFORMAS LTDA",
+   "uf": "GO",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "14",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "13331086487",
+   "empregador": "SEBASTIAO FARIAS GURJAO",
+   "uf": "PB",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "8",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "01988664888",
+   "empregador": "SERGIO DONIZETI PERON",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "24",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "41713582000130",
+   "empregador": "SERRA BRANCA LOTEAMENTO DE IMOVEIS LTDA",
+   "uf": "PB",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "6",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "01705044760",
+   "empregador": "SILVAL CAMARA",
+   "uf": "ES",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "6",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "71829288091",
+   "empregador": "SILVANO BOPSIN",
+   "uf": "RS",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "6",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "16933508153",
+   "empregador": "SILVIO DONIZETH VAZ DOS SANTOS",
+   "uf": "MA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "04963083515",
+   "empregador": "SILVIO RAIMUNDO CARDOSO DE NORA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "21921039809",
+   "empregador": "SIMONE FEITOSA BOLFARINI",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "73504246715",
+   "empregador": "SIMONE REZENDE RODRIGUES CABRAL",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "04363966000144",
+   "empregador": "SIPASA SERINGA INDUSTRIAL DO PARA SA",
+   "uf": "PA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "16",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "07329645000111",
+   "empregador": "SISTEMA ELETRONICO DE SEGURANCA CERTA LTDA",
+   "uf": "PE",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "15530189000100",
+   "empregador": "SR CONSTRUCOES LTDA",
+   "uf": "PB",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "20",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "12782279000191",
+   "empregador": "STF EMPREENDIMENTOS IMOBILIÁRIOS LTDA.",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "29083926000170",
+   "empregador": "SUÍNOS DO VALE LTDA.",
+   "uf": "PR",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "42618620000139",
+   "empregador": "SUMAIA CARVAO VEGETAL LTDA",
+   "uf": "MS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "9",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "19636253153",
+   "empregador": "TADEU CAETANO ANTUNES",
+   "uf": "MT",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "57840953000185",
+   "empregador": "TECIO CARLOS DOS SANTOS LTDA",
+   "uf": "PB",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "4",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "01999130000142",
+   "empregador": "TERRA FORTE LTDA",
+   "uf": "RO",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "47765467000196",
+   "empregador": "T. F. ZIMPEL LTDA",
+   "uf": "MT",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "19",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "97361038387",
+   "empregador": "THAIS LOPES DO VALE",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "30",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "01719675260",
+   "empregador": "THALINY NASCIMENTO ANDRADE",
+   "uf": "RR",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "09958978750",
+   "empregador": "THIAGO TRINDADE DE ASSIS",
+   "uf": "AM",
+   "anoFiscalizacao": "2026",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "17869920000143",
+   "empregador": "THOR MECANIZACAO AGRICOLA LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "11",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "98223259591",
+   "empregador": "UILSON MOREIRA DA SILVA",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "22",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "45483146000173",
+   "empregador": "USINA SANTA ROSA LTDA EM RECUPERACAO JUDICIAL",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "37",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "04838634676",
+   "empregador": "VAGNER FREIRE DA SILVA",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "11",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "10786375000182",
+   "empregador": "VALDECI ANTONIO DE OLIVEIRA TRANSPORTE LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "5",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "58534254000170",
+   "empregador": "VALDENIR ALVES DE REZENDE",
+   "uf": "SP",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "3",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "27741894897",
+   "empregador": "VALDINEI APARECIDO ROQUE",
+   "uf": "MS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "20",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "53913256920",
+   "empregador": "VALDIR FERNANDES PESSOA",
+   "uf": "MS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "7",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "54474094034",
+   "empregador": "VALDIR SCHROPFER",
+   "uf": "RS",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "21973601249",
+   "empregador": "VALFREDO LUIZ PINTO",
+   "uf": "RO",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "59669004004",
+   "empregador": "VANDERLEI LUIZ DA SILVA",
+   "uf": "RS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "65045220225",
+   "empregador": "VANDERSON AYRES DA SILVA",
+   "uf": "PA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "7",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "06697577800",
+   "empregador": "VANIO JOSE REIS E OUTRO",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "6",
+   "inclusao": "09/04/2025 a 07/07/2025, 10/08/2026"
+  },
+  {
+   "documento": "60100516572",
+   "empregador": "VERA EUNICE DA SILVA FRANCA",
+   "uf": "BA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "73384437349",
+   "empregador": "VERINALDO OLIVEIRA MILHOMEM",
+   "uf": "MA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "2",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "00638595000105",
+   "empregador": "VIABRAS ENGENHARIA EIRELI",
+   "uf": "MG",
+   "anoFiscalizacao": "2022",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "00030912792",
+   "empregador": "VICTOR PAULO MEIRELLES DA SILVA",
+   "uf": "RJ",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "12331172000127",
+   "empregador": "VIESTRE ENGENHARIA LTDA",
+   "uf": "PB",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "7",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "20554389991",
+   "empregador": "VILMAR FRANCISCO OGLIARI",
+   "uf": "PR",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "74367870634",
+   "empregador": "VILSON AGUIAR RIBEIRO",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "42057213900",
+   "empregador": "VILSON BALOTIN",
+   "uf": "MT",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "10861617000155",
+   "empregador": "VIVA BEM PENSIONATO PARA TERCEIRA IDADE LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "08829344000110",
+   "empregador": "VIVER BEM - RESIDENCIAL PARA IDOSOS S/S LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "52638944572",
+   "empregador": "VIVIANE DE OLIVEIRA ANDRADE",
+   "uf": "BA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "07954125000108",
+   "empregador": "VULCANO EXPORT MINERACAO EXPORTACAO E IMPORTACAO LTDA",
+   "uf": "CE",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "56753853634",
+   "empregador": "WAGNER LUIZ DE LIMA",
+   "uf": "MG",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "11",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "37813390253",
+   "empregador": "WANDERLEIA PEREIRA DE LIMA RAPOSO",
+   "uf": "RR",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "2",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "20382865000177",
+   "empregador": "WANDERLEI LOPES",
+   "uf": "MS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "11",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "37572148115",
+   "empregador": "WANDERLEY DIAS VIEIRA",
+   "uf": "PA",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "2",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "62191924352",
+   "empregador": "WANGRE BRITO DE JESUS",
+   "uf": "MA",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "96542993649",
+   "empregador": "WELITON JOSE ANTUNES",
+   "uf": "MG",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "3",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "57630011172",
+   "empregador": "WELLINGTON GUIMARAES",
+   "uf": "PA",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "9",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "27987265000181",
+   "empregador": "WESDEY DE SOUSA WS CONSTRUTORA",
+   "uf": "SP",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "5",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "26989573600",
+   "empregador": "WILSON JOSE DE ANDRADE GUEDES",
+   "uf": "MT",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "48397709053",
+   "empregador": "WLADIMIR AZEVEDO REQUIAO",
+   "uf": "RS",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "1",
+   "inclusao": "06/04/2026"
+  },
+  {
+   "documento": "03594916000105",
+   "empregador": "WL INDUSTRIA COMERCIO SERVICOS DE MAQUINAS E EQUIPAMENT",
+   "uf": "SP",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "5",
+   "inclusao": "06/10/2025"
+  },
+  {
+   "documento": "50353874000109",
+   "empregador": "WP PRESTADORA DE SERVICOS GERAIS LTDA",
+   "uf": "PI",
+   "anoFiscalizacao": "2025",
+   "trabalhadores": "23",
+   "inclusao": "06/10/2026"
+  },
+  {
+   "documento": "41541324668",
+   "empregador": "XISTO ANDRADE DE OLIVEIRA JUNIOR",
+   "uf": "MG",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  },
+  {
+   "documento": "32264221000163",
+   "empregador": "YS COMÉRCIO DE ALIMENTOS, BEBIDAS E PRODUÇÃO DE EVENTOS LTDA",
+   "uf": "SP",
+   "anoFiscalizacao": "2023",
+   "trabalhadores": "5",
+   "inclusao": "06/10/2025 a 05/02/2026, 19/08/2026"
+  },
+  {
+   "documento": "88764576000176",
+   "empregador": "ZORAIDE CLEBE LUMERTZ SANTOS",
+   "uf": "RS",
+   "anoFiscalizacao": "2024",
+   "trabalhadores": "1",
+   "inclusao": "09/04/2025"
+  }
+ ]
+}

@@ -2346,7 +2346,7 @@
 
 
 .login-right-panel {
-  background-image: url('/vertice-agro/assets/login-hero-2x.jpg');
+  background-image: url('/vertice-agro/assets/login-hero.jpg');
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -2667,4 +2667,76 @@
   .carteira-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.queimadas-historico {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #eef2f7;
+  border: 1px solid #d5dee9;
+}
+
+.queimadas-barras {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  margin-top: 14px;
+}
+
+.queimadas-ano {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.queimadas-ano strong {
+  font-size: 14px;
+  color: #1c2430;
+}
+
+.queimadas-ano span {
+  font-size: 12px;
+  color: #5b6572;
+}
+
+.queimadas-trilho {
+  width: 100%;
+  max-width: 54px;
+  height: 110px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 8px;
+  background: rgba(15, 23, 32, 0.06);
+  overflow: hidden;
+}
+
+.queimadas-barra {
+  width: 100%;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #e07b2a, #b33a1e);
+  transition: height 0.7s ease;
+}
+
+.queimadas-fonte {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: #5b6572;
+}
+
+.dark .queimadas-historico {
+  background: #262a31;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark .queimadas-ano strong {
+  color: #f1f3f5;
+}
+
+.dark .queimadas-ano span,
+.dark .queimadas-fonte {
+  color: #aab2bd;
 }
