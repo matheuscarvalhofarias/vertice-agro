@@ -304,7 +304,10 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
   const instanciaRef = useRef<mapboxgl.Map | null>(null)
   const observadorRef = useRef<ResizeObserver | null>(null)
   const [camadasAtivas, setCamadasAtivas] = useState<Set<string>>(new Set())
-  const [camadasAbertas, setCamadasAbertas] = useState(false)
+  const [camadasAbertas, setCamadasAbertas] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 821px)').matches,
+  )
+  const [buscaCamada, setBuscaCamada] = useState('')
   const [erroMapa, setErroMapa] = useState('')
   const camadasRef = useRef<Set<string>>(new Set())
   const raioAplicadoRef = useRef<number>(100)
@@ -549,38 +552,91 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
           </p>
           <div className="mapa-canvas-wrap">
             <div ref={mapaRef} className="mapa-canvas" aria-label="Mapa de focos de queimada" />
-            <button
-              type="button"
-              className="camadas-mapa-toggle"
-              onClick={() => setCamadasAbertas((abertas) => !abertas)}
-              aria-expanded={camadasAbertas}
-              aria-controls="camadas-geoserver"
-            >
-              Camadas{camadasAtivas.size > 0 ? ` · ${camadasAtivas.size} ativa${camadasAtivas.size > 1 ? 's' : ''}` : ''}
-              <span aria-hidden="true">{camadasAbertas ? '⌃' : '⌄'}</span>
-            </button>
+            {!camadasAbertas && (
+              <button
+                type="button"
+                className="camadas-mapa-toggle"
+                onClick={() => setCamadasAbertas(true)}
+                aria-expanded={false}
+                aria-controls="camadas-geoserver"
+              >
+                Camadas{camadasAtivas.size > 0 ? ` · ${camadasAtivas.size} ativa${camadasAtivas.size > 1 ? 's' : ''}` : ''}
+                <span aria-hidden="true">⌄</span>
+              </button>
+            )}
             <span className="mapa-toque-dica">Arraste para explorar · pinça para zoom</span>
-            <fieldset id="camadas-geoserver" className={`camadas-mapa ${camadasAbertas ? 'aberta' : ''}`}>
-              <legend>Camadas GeoServer</legend>
-              {camadasGeoServer.map((camada) => (
-                <label key={camada.id} className="camadas-mapa-item">
-                  <input
-                    type="checkbox"
-                    checked={camadasAtivas.has(camada.id)}
-                    onChange={() => alternarCamada(camada.id)}
-                  />
-                  <span
-                    className="camadas-mapa-cor"
-                    style={{ background: camada.cor }}
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {camada.nome}
-                    <small>{camada.fonte}</small>
-                  </span>
-                </label>
-              ))}
-            </fieldset>
+            {camadasAbertas && (
+              <section id="camadas-geoserver" className="camadas-mapa aberta" aria-label="Camadas GeoServer">
+                <div className="camadas-mapa-head">
+                  <strong>Camadas</strong>
+                  <button
+                    type="button"
+                    className="camadas-mapa-minimizar"
+                    onClick={() => setCamadasAbertas(false)}
+                    aria-label="Minimizar menu de camadas"
+                    title="Minimizar"
+                  >
+                    –
+                  </button>
+                </div>
+                <input
+                  type="search"
+                  className="camadas-mapa-busca"
+                  value={buscaCamada}
+                  onChange={(evento) => setBuscaCamada(evento.target.value)}
+                  placeholder="Pesquisar camada"
+                  aria-label="Pesquisar camada"
+                />
+                <div className="camadas-mapa-lista">
+                  {camadasGeoServer
+                    .filter((camada) =>
+                      `${camada.nome} ${camada.fonte}`
+                        .normalize('NFD')
+                        .replace(/[\u0300-\u036f]/g, '')
+                        .toLowerCase()
+                        .includes(
+                          buscaCamada
+                            .normalize('NFD')
+                            .replace(/[\u0300-\u036f]/g, '')
+                            .toLowerCase()
+                            .trim(),
+                        ),
+                    )
+                    .map((camada) => (
+                      <label key={camada.id} className="camadas-mapa-item">
+                        <input
+                          type="checkbox"
+                          checked={camadasAtivas.has(camada.id)}
+                          onChange={() => alternarCamada(camada.id)}
+                        />
+                        <span
+                          className="camadas-mapa-cor"
+                          style={{ background: camada.cor }}
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {camada.nome}
+                          <small>{camada.fonte}</small>
+                        </span>
+                      </label>
+                    ))}
+                  {camadasGeoServer.every(
+                    (camada) =>
+                      !`${camada.nome} ${camada.fonte}`
+                        .normalize('NFD')
+                        .replace(/[\u0300-\u036f]/g, '')
+                        .toLowerCase()
+                        .includes(
+                          buscaCamada
+                            .normalize('NFD')
+                            .replace(/[\u0300-\u036f]/g, '')
+                            .toLowerCase()
+                            .trim(),
+                        ),
+                  ) && <p className="camadas-mapa-vazia">Nenhuma camada com esse nome</p>}
+                </div>
+              </section>
+            )}
           </div>
           <p className="mapa-fonte">
             Fonte: INPE Queimadas (focos) · SIGEF/INCRA (polígonos verdes das parcelas) ·
