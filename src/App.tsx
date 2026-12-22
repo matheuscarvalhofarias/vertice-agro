@@ -288,8 +288,8 @@ export default function App() {
                 </p>
                 <div className="decision-summary">
                   <div>
-                    <strong style={{ fontSize: 22, color: '#0e2a5c' }}>{money(propostaModal.value)}</strong>
-                    <span style={{ display: 'block', fontSize: 12, color: '#0284c7', fontWeight: 600, marginTop: 2 }}>
+                    <strong style={{ fontSize: 22, color: '#18181b' }}>{money(propostaModal.value)}</strong>
+                    <span style={{ display: 'block', fontSize: 12, color: '#18181b', fontWeight: 600, marginTop: 2 }}>
                       🌾 Barter: {barter(propostaModal.value, produtorModal.crop).text}
                     </span>
                   </div>

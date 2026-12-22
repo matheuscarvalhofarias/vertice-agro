@@ -116,14 +116,14 @@ function montarCamadas(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, p
     id: 'raio-preenchimento',
     type: 'fill',
     source: 'raio',
-    paint: { 'fill-color': '#2f7bff', 'fill-opacity': 0.08 },
+    paint: { 'fill-color': '#fafafa', 'fill-opacity': 0.08 },
   })
   mapa.addLayer({
     id: 'raio-borda',
     type: 'line',
     source: 'raio',
     paint: {
-      'line-color': '#2f7bff',
+      'line-color': '#fafafa',
       'line-width': 1.5,
       'line-opacity': 0.85,
       'line-dasharray': [2, 2],
@@ -170,7 +170,7 @@ function montarCamadas(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, p
     source: 'centro',
     paint: {
       'circle-radius': 6,
-      'circle-color': '#00c8f8',
+      'circle-color': '#e4e4e7',
       'circle-stroke-color': '#171717',
       'circle-stroke-width': 2,
     },

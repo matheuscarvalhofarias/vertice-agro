@@ -6,7 +6,7 @@ interface Ponto {
 
 export function GraficoBarras({
   pontos,
-  cor = '#2f7bff',
+  cor = '#fafafa',
   altura = 72,
 }: {
   pontos: Ponto[]

@@ -299,7 +299,7 @@ export function Hub({ aba, propostas, irPara, abrirProdutor, novaConsulta, novaP
                       <td>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                           <span className="proposal-code">{p.id}</span>
-                          <small style={{ fontSize: 11, color: '#94a3b8' }}>{p.date}</small>
+                          <small style={{ fontSize: 11, color: '#a1a1aa' }}>{p.date}</small>
                         </div>
                       </td>
                       <td data-label="Produtor">
@@ -309,7 +309,7 @@ export function Hub({ aba, propostas, irPara, abrirProdutor, novaConsulta, novaP
                           </div>
                           <div className="producer-info">
                             <span className="producer-name" style={{ fontSize: 12.5 }}>{produtor?.name ?? 'Produtor'}</span>
-                            <small style={{ fontSize: 11, color: '#64748b' }}>{produtor?.doc ?? '---'}</small>
+                            <small style={{ fontSize: 11, color: '#71717a' }}>{produtor?.doc ?? '---'}</small>
                           </div>
                         </div>
                       </td>
@@ -319,7 +319,7 @@ export function Hub({ aba, propostas, irPara, abrirProdutor, novaConsulta, novaP
                       <td data-label="Valor">
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                           <strong className="proposal-value">{money(p.value)}</strong>
-                          <small style={{ fontSize: 11, color: '#0284c7', fontWeight: 600 }}>
+                          <small style={{ fontSize: 11, color: '#18181b', fontWeight: 600 }}>
                             🌾 {estimativa.formattedBags} {estimativa.crop.toLowerCase()}
                           </small>
                         </div>

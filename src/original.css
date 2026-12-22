@@ -15,36 +15,36 @@
   }
 
   
-  --tx-navy: #0e2a5c;
-  --tx-navy-dark: #061428;
-  --tx-navy-light: #123c7a;
-  --tx-cyan: #00e0ff;
-  --tx-blue: #2f7bff;
-  --tx-gradient: linear-gradient(135deg, #00c8f8 0%, #2f7bff 100%);
-  --tx-gradient-hover: linear-gradient(135deg, #00b4e0 0%, #1a6cf0 100%);
-  --tx-glow: 0 4px 18px rgba(0, 200, 248, 0.42);
-  --tx-tint: #e8f7ff;
-  --tx-tint-border: rgba(0, 200, 248, 0.25);
+  --tx-navy: #18181b;
+  --tx-navy-dark: #09090b;
+  --tx-navy-light: #27272a;
+  --tx-cyan: #fafafa;
+  --tx-blue: #fafafa;
+  --tx-gradient: linear-gradient(135deg, #27272a 0%, #18181b 100%);
+  --tx-gradient-hover: linear-gradient(135deg, #3f3f46 0%, #27272a 100%);
+  --tx-glow: 0 4px 18px rgba(24, 24, 27, 0.42);
+  --tx-tint: #f4f4f5;
+  --tx-tint-border: rgba(24, 24, 27, 0.25);
 
   
-  --navy: #0e2a5c;
-  --navy-dark: #061428;
-  --wine: #2f7bff;
-  --wine-hover: #1e6bf2;
-  --wine-light: #e8f7ff;
-  --wine-badge: #0e2a5c;
-  --text: #0c1a30;
-  --text-muted: #3f4f68;
-  --muted: #5b6b82;
-  --line: #d5dee9;
-  --border: #bcc9da;
+  --navy: #18181b;
+  --navy-dark: #09090b;
+  --wine: #fafafa;
+  --wine-hover: #fafafa;
+  --wine-light: #f4f4f5;
+  --wine-badge: #18181b;
+  --text: #18181b;
+  --text-muted: #3f3f46;
+  --muted: #52525b;
+  --line: #e4e4e7;
+  --border: #d4d4d8;
   --green: #00bc7d;
   --red: #fb2c36;
-  --live: #00e0ff;
+  --live: #fafafa;
   --bg: #e6ebf2;
   --card-bg: #fcfdfe;
-  --surface-muted: #eef2f7;
-  --sidebar-bg: #f7f9fc;
+  --surface-muted: #f4f4f5;
+  --sidebar-bg: #fafafa;
   --radius: 16px;
 }
 
@@ -85,7 +85,7 @@ button:disabled {
 }
 
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
-  outline: 2px solid #0284c7;
+  outline: 2px solid #18181b;
   outline-offset: 2px;
 }
 
@@ -164,7 +164,7 @@ a {
 
 .sidebar-logo-btn:hover {
   transform: scale(1.06);
-  filter: drop-shadow(0 4px 12px rgba(0, 200, 248, 0.45));
+  filter: drop-shadow(0 4px 12px rgba(24, 24, 27, 0.45));
 }
 
 .sidebar-logo-btn img,
@@ -190,13 +190,13 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #4a5565;
+  color: #52525b;
   transition: all 0.2s ease;
   position: relative;
 }
 
 .sidebar-nav-btn:hover {
-  background: #f8fafc;
+  background: #fafafa;
   color: var(--navy);
 }
 
@@ -206,7 +206,7 @@ a {
   left: calc(100% + 10px);
   top: 50%;
   transform: translateY(-50%) scale(0.95);
-  background: #0e2a5c;
+  background: #18181b;
   color: #ffffff;
   font-size: 11.5px;
   font-weight: 500;
@@ -227,7 +227,7 @@ a {
   top: 50%;
   transform: translateY(-50%);
   border: 4px solid transparent;
-  border-right-color: #0e2a5c;
+  border-right-color: #18181b;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s ease;
@@ -246,7 +246,7 @@ a {
 .sidebar-nav-btn.active {
   background: var(--tx-gradient);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(47, 123, 255, 0.38);
+  box-shadow: 0 4px 14px rgba(250, 250, 250, 0.38);
 }
 
 .sidebar-bottom {
@@ -260,22 +260,22 @@ a {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #123c7a 0%, #0e2a5c 100%);
-  color: #00e0ff;
-  border: 2px solid #00e0ff;
+  background: linear-gradient(135deg, #27272a 0%, #18181b 100%);
+  color: #fafafa;
+  border: 2px solid #fafafa;
   font-weight: 700;
   font-size: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(0, 224, 255, 0.35);
+  box-shadow: 0 2px 10px rgba(250, 250, 250, 0.35);
   transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 .sidebar-avatar-btn:hover {
   transform: scale(1.08);
-  box-shadow: 0 4px 16px rgba(0, 224, 255, 0.6);
+  box-shadow: 0 4px 16px rgba(250, 250, 250, 0.6);
 }
 
 
@@ -327,7 +327,7 @@ a {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #6a7282;
+  color: #71717a;
   font-size: 12px;
   font-weight: 600;
   padding-right: 14px;
@@ -403,7 +403,7 @@ a {
 
 .ticker-quote .quote-name {
   font-weight: 600;
-  color: #6a7282;
+  color: #71717a;
   letter-spacing: 0.3px;
   font-size: 12px;
 }
@@ -482,7 +482,7 @@ a {
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 16px 24px 18px;
-  box-shadow: 0 1px 2px rgba(14, 42, 92, 0.07), 0 10px 28px rgba(14, 42, 92, 0.06);
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.07), 0 10px 28px rgba(9, 9, 11, 0.06);
   box-sizing: border-box;
 }
 
@@ -518,7 +518,7 @@ a {
 
 .disponivel-item:hover {
   background: linear-gradient(90deg, rgba(232, 247, 255, 0.7) 0%, rgba(244, 246, 250, 0.5) 100%);
-  border-color: rgba(0, 200, 248, 0.35);
+  border-color: rgba(24, 24, 27, 0.35);
 }
 
 .disponivel-item-topo {
@@ -543,7 +543,7 @@ a {
 .disponivel-item-acao {
   font-size: 12px;
   font-weight: 600;
-  color: #0284c7;
+  color: #18181b;
 }
 
 .disponiveis-estado {
@@ -562,7 +562,7 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 12px;
   background: rgba(13, 21, 34, 0.88);
-  color: #f8fafc;
+  color: #fafafa;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   max-width: 240px;
 }
@@ -574,7 +574,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: #a1a1aa;
   margin-bottom: 6px;
 }
 
@@ -596,7 +596,7 @@ a {
 .camadas-mapa-item input {
   width: 15px;
   height: 15px;
-  accent-color: #00c8f8;
+  accent-color: #e4e4e7;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -612,16 +612,16 @@ a {
 .camadas-mapa-item small {
   display: block;
   font-size: 10.5px;
-  color: #94a3b8;
+  color: #a1a1aa;
 }
 
 .dark .recent-tab.active {
-  color: #38bdf8;
+  color: #e4e4e7;
 }
 
 .dark .disponiveis-card {
-  background: #0c1830;
-  border: 1px solid rgba(0, 224, 255, 0.18);
+  background: #18181b;
+  border: 1px solid rgba(250, 250, 250, 0.18);
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
@@ -631,8 +631,8 @@ a {
 }
 
 .dark .disponivel-item:hover {
-  background: rgba(0, 200, 248, 0.08);
-  border-color: rgba(0, 200, 248, 0.3);
+  background: rgba(24, 24, 27, 0.08);
+  border-color: rgba(24, 24, 27, 0.3);
 }
 
 @media (max-width: 1100px) {
@@ -658,8 +658,8 @@ a {
   min-height: 0;
   border-radius: 16px;
   overflow: hidden;
-  background: #0d1522 url('assets/tractor-clean-card-2x.png') center bottom / cover no-repeat;
-  box-shadow: 0 1px 2px rgba(14, 42, 92, 0.07), 0 10px 28px rgba(14, 42, 92, 0.06);
+  background: #18181b url('assets/tractor-clean-card-2x.png') center bottom / cover no-repeat;
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.07), 0 10px 28px rgba(9, 9, 11, 0.06);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -697,7 +697,7 @@ a {
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--tx-cyan);
-  text-shadow: 0 0 12px rgba(0, 224, 255, 0.45);
+  text-shadow: 0 0 12px rgba(250, 250, 250, 0.45);
   margin-bottom: 10px;
   display: inline-block;
   font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -717,7 +717,7 @@ a {
 .tractor-desc {
   font-size: clamp(12.5px, 1.05vw, 14px);
   line-height: 1.5;
-  color: #cbd5e1;
+  color: #d4d4d8;
   margin: 0 0 22px 0;
   max-width: 480px;
   font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -737,14 +737,14 @@ a {
   font-weight: 600;
   font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   cursor: pointer;
-  box-shadow: 0 4px 18px rgba(0, 200, 248, 0.45);
+  box-shadow: 0 4px 18px rgba(24, 24, 27, 0.45);
   transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .tractor-cta-btn:hover {
   background: var(--tx-gradient-hover);
   transform: scale(1.02);
-  box-shadow: 0 6px 24px rgba(0, 200, 248, 0.65);
+  box-shadow: 0 6px 24px rgba(24, 24, 27, 0.65);
 }
 
 .tractor-cta-btn:active {
@@ -762,7 +762,7 @@ a {
   padding: 22px 24px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 1px 2px rgba(14, 42, 92, 0.07), 0 10px 28px rgba(14, 42, 92, 0.06);
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.07), 0 10px 28px rgba(9, 9, 11, 0.06);
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -815,7 +815,7 @@ a {
 }
 
 input::placeholder, textarea::placeholder {
-  color: #71829a;
+  color: #71717a;
 }
 
 .recent-search-input:focus {
@@ -853,7 +853,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .recent-tab:hover {
-  color: #6a7282;
+  color: #71717a;
 }
 
 .recent-tab.active {
@@ -878,7 +878,7 @@ input::placeholder, textarea::placeholder {
 
 .recent-tab.active .tab-badge {
   background: var(--tx-tint);
-  color: #0284c7;
+  color: #18181b;
   border: 1px solid var(--tx-tint-border);
 }
 
@@ -937,7 +937,7 @@ input::placeholder, textarea::placeholder {
 
 .recent-item-btn:hover .recent-item-icon-box {
   transform: scale(1.06);
-  background: #dbeefd;
+  background: #f4f4f5;
 }
 
 .recent-item-icon-box img {
@@ -962,7 +962,7 @@ input::placeholder, textarea::placeholder {
 
 .recent-item-meta {
   font-size: 11px;
-  color: #6a7282;
+  color: #71717a;
   margin-top: 1px;
 }
 
@@ -1103,7 +1103,7 @@ input::placeholder, textarea::placeholder {
 .login-field label {
   font-size: 13px;
   font-weight: 500;
-  color: #374151;
+  color: #3f3f46;
   margin: 0;
 }
 
@@ -1126,7 +1126,7 @@ input::placeholder, textarea::placeholder {
 .login-input:focus {
   background: var(--card-bg);
   border-color: var(--tx-blue);
-  box-shadow: 0 0 0 3px rgba(0, 200, 248, 0.15);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.15);
   outline: none;
 }
 
@@ -1185,14 +1185,14 @@ input::placeholder, textarea::placeholder {
   font-weight: 600;
   border-radius: 8px;
   transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
-  box-shadow: 0 4px 18px rgba(0, 200, 248, 0.38);
+  box-shadow: 0 4px 18px rgba(24, 24, 27, 0.38);
   margin-top: 4px;
   cursor: pointer;
 }
 
 .btn-login-submit:hover {
   background: var(--tx-gradient-hover);
-  box-shadow: 0 6px 22px rgba(0, 200, 248, 0.55);
+  box-shadow: 0 6px 22px rgba(24, 24, 27, 0.55);
 }
 
 .login-right-panel {
@@ -1215,13 +1215,13 @@ button.primary {
   padding: 9px 18px;
   border: none;
   cursor: pointer;
-  box-shadow: 0 3px 12px rgba(0, 200, 248, 0.35);
+  box-shadow: 0 3px 12px rgba(24, 24, 27, 0.35);
   transition: all 0.15s ease;
 }
 
 button.primary:hover {
   background: var(--tx-gradient-hover);
-  box-shadow: 0 5px 16px rgba(0, 200, 248, 0.5);
+  box-shadow: 0 5px 16px rgba(24, 24, 27, 0.5);
   transform: translateY(-1px);
 }
 
@@ -1236,10 +1236,10 @@ button.outline {
   justify-content: center;
   gap: 8px;
   background: var(--card-bg);
-  color: #334155;
+  color: #3f3f46;
   font-size: 12.5px;
   font-weight: 600;
-  border: 1px solid #d0d5dd;
+  border: 1px solid #d4d4d8;
   border-radius: 10px;
   padding: 8px 15px;
   cursor: pointer;
@@ -1247,9 +1247,9 @@ button.outline {
 }
 
 button.outline:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
-  color: #0f172a;
+  background: #fafafa;
+  border-color: #a1a1aa;
+  color: #18181b;
 }
 
 button.text-link {
@@ -1296,7 +1296,7 @@ button.text-link:hover {
 dialog {
   border: 1px solid var(--border);
   border-radius: 20px;
-  box-shadow: 0 25px 70px rgba(14, 42, 92, 0.25), 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 25px 70px rgba(9, 9, 11, 0.25), 0 10px 30px rgba(0, 0, 0, 0.08);
   padding: 26px 28px;
   width: min(540px, calc(100vw - 32px));
   color: var(--text);
@@ -1317,7 +1317,7 @@ dialog::backdrop {
 
 dialog h2 {
   font-size: 20px;
-  color: #0e2a5c;
+  color: #18181b;
   font-weight: 700;
   margin: 0 28px 6px 0;
   letter-spacing: -0.01em;
@@ -1326,7 +1326,7 @@ dialog h2 {
 .modal-desc {
   font-size: 13px;
   line-height: 1.5;
-  color: #64748b;
+  color: #71717a;
   margin-bottom: 20px;
 }
 
@@ -1341,7 +1341,7 @@ dialog h2 {
   align-items: center;
   justify-content: center;
   font-size: 22px;
-  color: #94a3b8;
+  color: #a1a1aa;
   cursor: pointer;
   background: transparent;
   border: none;
@@ -1350,8 +1350,8 @@ dialog h2 {
 }
 
 .close-modal:hover {
-  background: #f1f5f9;
-  color: #0e2a5c;
+  background: #f4f4f5;
+  color: #18181b;
 }
 
 dialog form {
@@ -1365,7 +1365,7 @@ dialog label {
   flex-direction: column;
   font-size: 12px;
   font-weight: 600;
-  color: #475569;
+  color: #52525b;
   gap: 6px;
 }
 
@@ -1374,8 +1374,8 @@ dialog select,
 dialog textarea {
   width: 100%;
   box-sizing: border-box;
-  background: #f8fafc;
-  border: 1px solid #d0d5dd;
+  background: #fafafa;
+  border: 1px solid #d4d4d8;
   border-radius: 10px;
   padding: 10px 14px;
   font-size: 13.5px;
@@ -1390,7 +1390,7 @@ dialog select:focus,
 dialog textarea:focus {
   background: var(--card-bg);
   border-color: var(--tx-blue);
-  box-shadow: 0 0 0 3px rgba(0, 200, 248, 0.18);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.18);
 }
 
 dialog textarea {
@@ -1415,7 +1415,7 @@ dialog textarea {
 .demo-examples {
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #e4e4e7;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1424,7 +1424,7 @@ dialog textarea {
 .demo-examples > span {
   font-size: 11px;
   font-weight: 700;
-  color: #94a3b8;
+  color: #a1a1aa;
   letter-spacing: 0.6px;
   margin-bottom: 2px;
 }
@@ -1435,8 +1435,8 @@ dialog textarea {
   justify-content: space-between;
   padding: 10px 14px;
   border-radius: 10px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
   cursor: pointer;
   text-align: left;
   transition: all 0.15s ease;
@@ -1445,8 +1445,8 @@ dialog textarea {
 }
 
 .demo-examples button:hover {
-  background: #e8f7ff;
-  border-color: rgba(0, 200, 248, 0.4);
+  background: #f4f4f5;
+  border-color: rgba(24, 24, 27, 0.4);
   transform: translateX(2px);
 }
 
@@ -1459,17 +1459,17 @@ dialog textarea {
 .demo-examples button strong {
   font-size: 13px;
   font-weight: 600;
-  color: #0f172a;
+  color: #18181b;
 }
 
 .demo-examples button small {
   font-size: 11.5px;
-  color: #64748b;
+  color: #71717a;
 }
 
 .demo-examples button span:last-child {
   font-size: 14px;
-  color: #0284c7;
+  color: #18181b;
   font-weight: 700;
 }
 
@@ -1478,15 +1478,15 @@ dialog textarea {
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
-  background: #f8fafc;
+  background: #fafafa;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e4e4e7;
   margin-bottom: 12px;
 }
 
 .decision-summary strong {
   font-size: 19px;
-  color: #0e2a5c;
+  color: #18181b;
   font-weight: 700;
 }
 
@@ -1497,7 +1497,7 @@ dialog textarea {
   gap: 8px;
   margin-top: 18px;
   padding-top: 14px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #e4e4e7;
 }
 
 #toast {
@@ -1555,9 +1555,9 @@ dialog textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #f8fafc;
-  color: #334155;
-  border: 1px solid #e2e8f0;
+  background: #fafafa;
+  color: #3f3f46;
+  border: 1px solid #e4e4e7;
   border-radius: 8px;
   padding: 6px 12px;
   font-size: 12.5px;
@@ -1568,16 +1568,16 @@ dialog textarea {
 }
 
 .btn-dossier-back:hover {
-  background: #e8f7ff;
-  border-color: rgba(0, 200, 248, 0.35);
-  color: #0284c7;
+  background: #f4f4f5;
+  border-color: rgba(24, 24, 27, 0.35);
+  color: #18181b;
   transform: translateX(-1px);
 }
 
 .dossier-header-sep {
   width: 1px;
   height: 22px;
-  background: #e2e8f0;
+  background: #e4e4e7;
   flex-shrink: 0;
 }
 
@@ -1592,7 +1592,7 @@ dialog textarea {
 .dossier-producer-name {
   font-size: 14.5px;
   font-weight: 700;
-  color: #0e2a5c;
+  color: #18181b;
   margin: 0;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -1602,8 +1602,8 @@ dialog textarea {
 
 .dossier-meta-tag {
   font-size: 11px;
-  color: #64748b;
-  background: #f1f5f9;
+  color: #71717a;
+  background: #f4f4f5;
   padding: 2px 8px;
   border-radius: 6px;
   font-weight: 500;
@@ -1623,13 +1623,13 @@ dialog textarea {
   gap: 7px;
   background: var(--tx-gradient);
   color: #ffffff;
-  border: 1px solid rgba(0, 200, 248, 0.4);
+  border: 1px solid rgba(24, 24, 27, 0.4);
   border-radius: 9px;
   padding: 7px 15px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 200, 248, 0.42);
+  box-shadow: 0 4px 14px rgba(24, 24, 27, 0.42);
   transition: all 0.16s ease;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -1637,7 +1637,7 @@ dialog textarea {
 
 .btn-dossier-search-highlight:hover {
   background: var(--tx-gradient-hover);
-  box-shadow: 0 6px 22px rgba(0, 200, 248, 0.65);
+  box-shadow: 0 6px 22px rgba(24, 24, 27, 0.65);
   transform: translateY(-1px);
   color: #ffffff;
 }
@@ -1669,7 +1669,7 @@ dialog textarea {
   height: 3px;
 }
 .dossier-tabs-bar::-webkit-scrollbar-thumb {
-  background: #e2e8f0;
+  background: #e4e4e7;
   border-radius: 2px;
 }
 
@@ -1681,7 +1681,7 @@ dialog textarea {
   border-radius: 8px;
   font-size: 12px;
   font-weight: 500;
-  color: #64748b;
+  color: #71717a;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -1691,15 +1691,15 @@ dialog textarea {
 }
 
 .dossier-tab-btn:hover {
-  background: #f8fafc;
-  color: #0e2a5c;
+  background: #fafafa;
+  color: #18181b;
 }
 
 .dossier-tab-btn.active {
   background: var(--tx-gradient);
   color: #ffffff;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0, 200, 248, 0.35);
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.35);
 }
 
 .dossier-tab-btn.active svg {
@@ -1728,7 +1728,7 @@ dialog textarea {
   padding: 16px 18px;
   box-sizing: border-box;
   overflow-y: auto;
-  box-shadow: 0 1px 2px rgba(14, 42, 92, 0.07), 0 10px 28px rgba(14, 42, 92, 0.06);
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.07), 0 10px 28px rgba(9, 9, 11, 0.06);
   display: flex;
   flex-direction: column;
 }
@@ -1742,17 +1742,17 @@ dialog textarea {
 }
 
 .dossier-panel::-webkit-scrollbar-thumb {
-  background: #e2e8f0;
+  background: #e4e4e7;
   border-radius: 3px;
 }
 
 .dossier-panel::-webkit-scrollbar-thumb:hover {
-  background: #cbd5e1;
+  background: #d4d4d8;
 }
 
 .identity {
-  background: linear-gradient(135deg, #f8fafc 0%, #edf4fc 100%);
-  border: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, #fafafa 0%, #edf4fc 100%);
+  border: 1px solid #e4e4e7;
   border-radius: 14px;
   padding: 14px 16px;
   margin-bottom: 16px;
@@ -1770,7 +1770,7 @@ dialog textarea {
 .identity-heading h1 {
   font-size: 13.5px;
   font-weight: 700;
-  color: #0e2a5c;
+  color: #18181b;
   margin: 0;
   line-height: 1.35;
   letter-spacing: 0.2px;
@@ -1778,13 +1778,13 @@ dialog textarea {
 
 .identity p {
   font-size: 12px;
-  color: #475569;
+  color: #52525b;
   margin: 3px 0;
   line-height: 1.4;
 }
 
 .identity p b {
-  color: #1e293b;
+  color: #27272a;
   font-weight: 600;
 }
 
@@ -1810,7 +1810,7 @@ dialog textarea {
 .section-title {
   font-size: 14px;
   font-weight: 700;
-  color: #0f172a;
+  color: #18181b;
   margin: 14px 0 10px;
   display: flex;
   align-items: center;
@@ -1822,7 +1822,7 @@ dialog textarea {
   font-size: 11.5px;
   font-weight: 700;
   background: var(--tx-tint);
-  color: #0284c7;
+  color: #18181b;
   padding: 2px 7px;
   border-radius: 9999px;
   border: 1px solid var(--tx-tint-border);
@@ -1840,7 +1840,7 @@ dialog textarea {
   align-items: center;
   justify-content: space-between;
   font-size: 12px;
-  color: #475569;
+  color: #52525b;
   margin-bottom: 4px;
 }
 
@@ -1852,7 +1852,7 @@ dialog textarea {
 .track {
   width: 100%;
   height: 6px;
-  background: #e2e8f0;
+  background: #e4e4e7;
   border-radius: 9999px;
   overflow: hidden;
 }
@@ -1875,25 +1875,25 @@ dialog textarea {
 .deforest-head h2 {
   font-size: 13.5px;
   font-weight: 700;
-  color: #0f172a;
+  color: #18181b;
   margin: 0;
 }
 
 .deforest-head select {
   padding: 3px 10px;
   border-radius: 8px;
-  border: 1px solid #d0d5dd;
+  border: 1px solid #d4d4d8;
   background: var(--card-bg);
   font-size: 12px;
   font-weight: 600;
-  color: #1e293b;
+  color: #27272a;
   cursor: pointer;
   outline: none;
 }
 
 .deforest-head select:focus {
   border-color: var(--tx-blue);
-  box-shadow: 0 0 0 2px rgba(0, 200, 248, 0.2);
+  box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.2);
 }
 
 .environment-stats {
@@ -1904,7 +1904,7 @@ dialog textarea {
 }
 
 .environment-stats > div {
-  background: #f8fafc;
+  background: #fafafa;
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px 12px;
@@ -1923,16 +1923,16 @@ dialog textarea {
 .environment-stats strong {
   font-size: 13px;
   font-weight: 700;
-  color: #0f172a;
+  color: #18181b;
 }
 
 .environment-stats span {
   font-size: 11px;
-  color: #64748b;
+  color: #71717a;
 }
 
 .gauge {
-  background: #f8fafc;
+  background: #fafafa;
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 14px 16px 16px;
@@ -1951,14 +1951,14 @@ dialog textarea {
 .gauge-head > span:first-child {
   font-size: 12px;
   font-weight: 700;
-  color: #334155;
+  color: #3f3f46;
   text-align: left;
 }
 
 .gauge-ano {
   font-size: 11px;
   font-weight: 700;
-  color: #0e2a5c;
+  color: #18181b;
   background: #e8f0fa;
   border-radius: 999px;
   padding: 2px 9px;
@@ -1985,13 +1985,13 @@ dialog textarea {
   font-size: 24px;
   font-weight: 800;
   line-height: 1;
-  color: #0e2a5c;
+  color: #18181b;
 }
 
 .gauge-arc strong small {
   font-size: 12px;
   font-weight: 600;
-  color: #64748b;
+  color: #71717a;
 }
 
 .gauge-status {
@@ -2006,8 +2006,8 @@ dialog textarea {
 }
 
 .panel-callout {
-  background: linear-gradient(135deg, #e8f7ff 0%, #eff6ff 100%);
-  border: 1px solid rgba(0, 200, 248, 0.25);
+  background: linear-gradient(135deg, #f4f4f5 0%, #f4f4f5 100%);
+  border: 1px solid rgba(24, 24, 27, 0.25);
   border-radius: 12px;
   padding: 14px 16px;
   margin-top: 14px;
@@ -2017,13 +2017,13 @@ dialog textarea {
 .panel-callout h3 {
   font-size: 13px;
   font-weight: 700;
-  color: #0e2a5c;
+  color: #18181b;
   margin: 0 0 4px 0;
 }
 
 .panel-callout p {
   font-size: 12px;
-  color: #475569;
+  color: #52525b;
   margin: 0 0 10px 0;
   line-height: 1.4;
 }
@@ -2041,20 +2041,20 @@ dialog textarea {
   justify-content: space-between;
   align-items: center;
   padding: 8px 12px;
-  background: #f8fafc;
+  background: #fafafa;
   border: 1px solid var(--line);
   border-radius: 8px;
   font-size: 12px;
 }
 
 .details dt {
-  color: #64748b;
+  color: #71717a;
   font-weight: 500;
   margin: 0;
 }
 
 .details dd {
-  color: #0f172a;
+  color: #18181b;
   font-weight: 600;
   margin: 0;
   text-align: right;
@@ -2072,12 +2072,12 @@ dialog textarea {
 }
 
 .agrocheck span {
-  color: #0e2a5c;
+  color: #18181b;
 }
 
 .agrocheck small {
   font-size: 11px;
-  color: #94a3b8;
+  color: #a1a1aa;
   font-weight: 500;
   margin-left: auto;
 }
@@ -2093,8 +2093,8 @@ dialog textarea {
 }
 
 .check-row[open] {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: #fafafa;
+  border-color: #d4d4d8;
 }
 
 .check-row summary {
@@ -2104,7 +2104,7 @@ dialog textarea {
   cursor: pointer;
   list-style: none;
   font-weight: 500;
-  color: #1e293b;
+  color: #27272a;
   user-select: none;
 }
 
@@ -2121,7 +2121,7 @@ dialog textarea {
 
 .check-row summary b {
   margin-left: auto;
-  color: #94a3b8;
+  color: #a1a1aa;
   font-size: 14px;
   font-weight: 600;
   transition: transform 0.15s ease;
@@ -2134,7 +2134,7 @@ dialog textarea {
 
 .check-row p {
   font-size: 11.5px;
-  color: #64748b;
+  color: #71717a;
   margin: 8px 0 2px 24px;
   line-height: 1.45;
 }
@@ -2154,15 +2154,15 @@ dialog textarea {
 }
 
 .farm-card:hover {
-  border-color: #94a3b8;
-  background: #f8fafc;
+  border-color: #a1a1aa;
+  background: #fafafa;
   transform: translateY(-1px);
 }
 
 .farm-card.chosen {
   border-color: var(--tx-blue);
   background: #f0f7ff;
-  box-shadow: 0 0 0 2px rgba(47, 123, 255, 0.2);
+  box-shadow: 0 0 0 2px rgba(250, 250, 250, 0.2);
 }
 
 .farm-card > span {
@@ -2179,7 +2179,7 @@ dialog textarea {
   overflow-wrap: anywhere;
   font-size: 13px;
   font-weight: 600;
-  color: #0f172a;
+  color: #18181b;
 }
 
 .farm-card .badge {
@@ -2188,13 +2188,13 @@ dialog textarea {
 
 .farm-card p {
   font-size: 12px;
-  color: #64748b;
+  color: #71717a;
   margin: 0;
 }
 
 .farm-card small {
   font-size: 11px;
-  color: #94a3b8;
+  color: #a1a1aa;
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -2203,7 +2203,7 @@ dialog textarea {
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  background: #f8fafc;
+  background: #fafafa;
   border: 1px solid var(--line);
   border-radius: 10px;
   margin-bottom: 8px;
@@ -2225,12 +2225,12 @@ dialog textarea {
 .file-row strong {
   font-size: 12.5px;
   font-weight: 600;
-  color: #0f172a;
+  color: #18181b;
 }
 
 .file-row small {
   font-size: 11px;
-  color: #64748b;
+  color: #71717a;
 }
 
 .file-row .text-link {
@@ -2252,7 +2252,7 @@ dialog textarea {
 }
 
 .financial-cards > div {
-  background: #f8fafc;
+  background: #fafafa;
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px 12px;
@@ -2260,14 +2260,14 @@ dialog textarea {
 
 .financial-cards span {
   font-size: 11px;
-  color: #64748b;
+  color: #71717a;
   display: block;
 }
 
 .financial-cards strong {
   font-size: 13.5px;
   font-weight: 700;
-  color: #0e2a5c;
+  color: #18181b;
   margin-top: 3px;
   display: block;
 }
@@ -2288,13 +2288,13 @@ dialog textarea {
 }
 
 .proposal-mini:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+  background: #fafafa;
+  border-color: #a1a1aa;
 }
 
 .proposal-mini > span:first-child {
   font-size: 12px;
-  color: #64748b;
+  color: #71717a;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -2302,14 +2302,14 @@ dialog textarea {
 
 .proposal-mini > span:first-child strong {
   font-size: 13px;
-  color: #0f172a;
+  color: #18181b;
 }
 
 .timeline {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  border-left: 2px solid #e2e8f0;
+  border-left: 2px solid #e4e4e7;
   margin-left: 10px;
   padding-left: 16px;
   margin-top: 14px;
@@ -2335,20 +2335,20 @@ dialog textarea {
 
 .timeline article small {
   font-size: 10.5px;
-  color: #94a3b8;
+  color: #a1a1aa;
   display: block;
   margin-bottom: 2px;
 }
 
 .timeline article strong {
   font-size: 12.5px;
-  color: #0f172a;
+  color: #18181b;
   display: block;
   margin-bottom: 2px;
 }
 
 .timeline article p {
-  color: #64748b;
+  color: #71717a;
   margin: 0;
   font-size: 11.5px;
 }
@@ -2357,10 +2357,10 @@ dialog textarea {
   flex: 1;
   min-width: 0;
   height: 100%;
-  background: #e2e8f0;
+  background: #e4e4e7;
   border-radius: 16px;
   border: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgba(14, 42, 92, 0.07), 0 10px 28px rgba(14, 42, 92, 0.06);
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.07), 0 10px 28px rgba(9, 9, 11, 0.06);
   position: relative;
   overflow: hidden;
 }
@@ -2377,8 +2377,8 @@ dialog textarea {
 .detail-map .map-style,
 .detail-map .map-boundaries {
   background: var(--card-bg);
-  color: #1e293b;
-  border: 1px solid #d0d5dd;
+  color: #27272a;
+  border: 1px solid #d4d4d8;
   border-radius: 8px;
   padding: 6px 12px;
   font-size: 12px;
@@ -2390,16 +2390,16 @@ dialog textarea {
 
 .detail-map .map-style:hover,
 .detail-map .map-boundaries:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+  background: #fafafa;
+  border-color: #a1a1aa;
   transform: translateY(-1px);
 }
 
 .detail-map .map-boundaries[aria-pressed="true"] {
   background: var(--tx-tint);
-  color: #0284c7;
-  border-color: rgba(0, 200, 248, 0.35);
-  box-shadow: 0 2px 8px rgba(0, 200, 248, 0.2);
+  color: #18181b;
+  border-color: rgba(24, 24, 27, 0.35);
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.2);
 }
 
 .detail-map .map-footer {
@@ -2414,7 +2414,7 @@ dialog textarea {
   padding: 6px 12px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #1e293b;
+  color: #27272a;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -2447,7 +2447,7 @@ dialog textarea {
   gap: 6px;
   background: var(--tx-tint);
   border: 1px solid var(--tx-tint-border);
-  color: #0284c7;
+  color: #18181b;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.8px;
@@ -2461,7 +2461,7 @@ dialog textarea {
   height: 6px;
   border-radius: 50%;
   background: var(--tx-cyan);
-  box-shadow: 0 0 0 2px rgba(0, 224, 255, 0.35);
+  box-shadow: 0 0 0 2px rgba(250, 250, 250, 0.35);
 }
 
 .contacts-header-title {
@@ -2474,7 +2474,7 @@ dialog textarea {
 
 .contacts-header-subtitle {
   font-size: 12.5px;
-  color: #6a7282;
+  color: #71717a;
   margin: 0;
   max-width: 650px;
 }
@@ -2498,13 +2498,13 @@ dialog textarea {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 200, 248, 0.38);
+  box-shadow: 0 4px 14px rgba(24, 24, 27, 0.38);
   transition: all 0.15s ease;
 }
 
 .btn-action-primary:hover {
   background: var(--tx-gradient-hover);
-  box-shadow: 0 6px 18px rgba(0, 200, 248, 0.5);
+  box-shadow: 0 6px 18px rgba(24, 24, 27, 0.5);
   transform: translateY(-1px);
 }
 
@@ -2513,8 +2513,8 @@ dialog textarea {
   align-items: center;
   gap: 8px;
   background: var(--card-bg);
-  color: #344054;
-  border: 1px solid #d0d5dd;
+  color: #3f3f46;
+  border: 1px solid #d4d4d8;
   border-radius: 10px;
   padding: 8px 15px;
   font-size: 13px;
@@ -2525,8 +2525,8 @@ dialog textarea {
 }
 
 .btn-action-secondary:hover {
-  background: #f8fafc;
-  border-color: #98a2b3;
+  background: #fafafa;
+  border-color: #a1a1aa;
   color: var(--text);
 }
 
@@ -2567,21 +2567,21 @@ dialog textarea {
 }
 
 .kpi-icon-wrap.cyan {
-  background: #e8f7ff;
-  color: #0284c7;
-  border: 1px solid rgba(0, 200, 248, 0.25);
+  background: #f4f4f5;
+  color: #18181b;
+  border: 1px solid rgba(24, 24, 27, 0.25);
 }
 
 .kpi-icon-wrap.blue {
-  background: #eff6ff;
-  color: #2563eb;
+  background: #f4f4f5;
+  color: #18181b;
   border: 1px solid rgba(37, 99, 235, 0.2);
 }
 
 .kpi-icon-wrap.navy {
-  background: #f1f5f9;
-  color: #0e2a5c;
-  border: 1px solid rgba(14, 42, 92, 0.15);
+  background: #f4f4f5;
+  color: #18181b;
+  border: 1px solid rgba(9, 9, 11, 0.15);
 }
 
 .kpi-icon-wrap.green {
@@ -2598,7 +2598,7 @@ dialog textarea {
 
 .kpi-label {
   font-size: 11px;
-  color: #64748b;
+  color: #71717a;
   font-weight: 500;
   margin-bottom: 1px;
 }
@@ -2606,14 +2606,14 @@ dialog textarea {
 .kpi-value {
   font-size: 16px;
   font-weight: 700;
-  color: #0f172a;
+  color: #18181b;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
 .kpi-sub {
   font-size: 10.5px;
-  color: #94a3b8;
+  color: #a1a1aa;
   margin-top: 1px;
   white-space: nowrap;
   overflow: hidden;
@@ -2629,7 +2629,7 @@ dialog textarea {
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  box-shadow: 0 1px 2px rgba(14, 42, 92, 0.07), 0 10px 28px rgba(14, 42, 92, 0.06);
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.07), 0 10px 28px rgba(9, 9, 11, 0.06);
   overflow: hidden;
 }
 
@@ -2648,7 +2648,7 @@ dialog textarea {
   display: flex;
   align-items: center;
   gap: 6px;
-  background: #f1f5f9;
+  background: #f4f4f5;
   padding: 3px;
   border-radius: 10px;
 }
@@ -2661,7 +2661,7 @@ dialog textarea {
   border-radius: 8px;
   font-size: 12.5px;
   font-weight: 500;
-  color: #64748b;
+  color: #71717a;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -2669,12 +2669,12 @@ dialog textarea {
 }
 
 .contacts-tab-btn:hover {
-  color: #0f172a;
+  color: #18181b;
 }
 
 .contacts-tab-btn.active {
   background: var(--card-bg);
-  color: #0e2a5c;
+  color: #18181b;
   font-weight: 600;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
@@ -2684,13 +2684,13 @@ dialog textarea {
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 9999px;
-  background: #e2e8f0;
-  color: #475569;
+  background: #e4e4e7;
+  color: #52525b;
 }
 
 .contacts-tab-btn.active .contacts-count-pill {
   background: var(--tx-tint);
-  color: #0284c7;
+  color: #18181b;
 }
 
 .contacts-toolbar-right {
@@ -2714,12 +2714,12 @@ dialog textarea {
 .contacts-search-input {
   width: 280px;
   height: 34px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
   border-radius: 8px;
   padding: 0 12px 0 32px;
   font-size: 12.5px;
-  color: #0f172a;
+  color: #18181b;
   outline: none;
   transition: all 0.15s ease;
 }
@@ -2727,7 +2727,7 @@ dialog textarea {
 .contacts-search-input:focus {
   background: var(--card-bg);
   border-color: var(--tx-blue);
-  box-shadow: 0 0 0 3px rgba(0, 200, 248, 0.14);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.14);
 }
 
 .btn-export-csv {
@@ -2740,16 +2740,16 @@ dialog textarea {
   font-size: 12px;
   font-weight: 600;
   background: var(--card-bg);
-  border: 1px solid #e2e8f0;
-  color: #475569;
+  border: 1px solid #e4e4e7;
+  color: #52525b;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .btn-export-csv:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-  color: #0f172a;
+  background: #fafafa;
+  border-color: #d4d4d8;
+  color: #18181b;
 }
 
 
@@ -2768,7 +2768,7 @@ dialog textarea {
 
 .tx-data-table th {
   background: #fafbfc;
-  color: #64748b;
+  color: #71717a;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -2784,7 +2784,7 @@ dialog textarea {
   padding: 11px 16px;
   border-bottom: 1px solid var(--line);
   vertical-align: middle;
-  color: #1e293b;
+  color: #27272a;
 }
 
 .tx-table-row {
@@ -2805,9 +2805,9 @@ dialog textarea {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #123c7a 0%, #0e2a5c 100%);
-  color: #00e0ff;
-  border: 1px solid rgba(0, 224, 255, 0.35);
+  background: linear-gradient(135deg, #27272a 0%, #18181b 100%);
+  color: #fafafa;
+  border: 1px solid rgba(250, 250, 250, 0.35);
   font-size: 12px;
   font-weight: 700;
   display: flex;
@@ -2824,33 +2824,33 @@ dialog textarea {
 .producer-name {
   font-size: 13px;
   font-weight: 600;
-  color: #0f172a;
+  color: #18181b;
 }
 
 .crop-tag {
   display: inline-block;
   font-size: 11px;
-  color: #64748b;
+  color: #71717a;
   margin-top: 1px;
 }
 
 .location-sub {
   font-size: 11.5px;
-  color: #64748b;
+  color: #71717a;
 }
 
 .doc-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 12px;
-  color: #334155;
-  background: #f1f5f9;
+  color: #3f3f46;
+  background: #f4f4f5;
   padding: 3px 6px;
   border-radius: 5px;
 }
 
 .location-badge {
   font-size: 12px;
-  color: #475569;
+  color: #52525b;
 }
 
 .area-cell {
@@ -2860,12 +2860,12 @@ dialog textarea {
 
 .area-cell strong {
   font-size: 13px;
-  color: #0f172a;
+  color: #18181b;
 }
 
 .area-cell small {
   font-size: 11px;
-  color: #64748b;
+  color: #71717a;
 }
 
 .finance-cell {
@@ -2876,12 +2876,12 @@ dialog textarea {
 .finance-cell span {
   font-size: 12px;
   font-weight: 500;
-  color: #0f172a;
+  color: #18181b;
 }
 
 .limit-sub {
   font-size: 11px;
-  color: #0284c7;
+  color: #18181b;
   font-weight: 500;
 }
 
@@ -2924,7 +2924,7 @@ dialog textarea {
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
-  color: #0284c7;
+  color: #18181b;
   background: var(--tx-tint);
   border: 1px solid var(--tx-tint-border);
   cursor: pointer;
@@ -2937,7 +2937,7 @@ dialog textarea {
   background: var(--tx-gradient);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 4px 12px rgba(47, 123, 255, 0.35);
+  box-shadow: 0 4px 12px rgba(250, 250, 250, 0.35);
   transform: translateY(-1px);
 }
 
@@ -2946,30 +2946,30 @@ dialog textarea {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 12px;
   font-weight: 600;
-  color: #0e2a5c;
-  background: #e0f2fe;
+  color: #18181b;
+  background: #f4f4f5;
   padding: 3px 8px;
   border-radius: 6px;
-  border: 1px solid rgba(0, 200, 248, 0.2);
+  border: 1px solid rgba(24, 24, 27, 0.2);
 }
 
 .purpose-pill {
   font-size: 12px;
-  color: #334155;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  color: #3f3f46;
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
   padding: 3px 8px;
   border-radius: 6px;
 }
 
 .proposal-value {
   font-size: 13px;
-  color: #0f172a;
+  color: #18181b;
 }
 
 .term-badge {
   font-size: 12px;
-  color: #64748b;
+  color: #71717a;
 }
 
 .status-pill {
@@ -3025,13 +3025,13 @@ dialog textarea {
 .tx-empty-state h3 {
   font-size: 15px;
   font-weight: 600;
-  color: #1e293b;
+  color: #27272a;
   margin: 0 0 6px 0;
 }
 
 .tx-empty-state p {
   font-size: 13px;
-  color: #64748b;
+  color: #71717a;
   max-width: 380px;
   margin: 0;
 }
@@ -3137,10 +3137,10 @@ dialog textarea {
   position: absolute;
   bottom: 44px;
   left: 14px;
-  background: rgba(14, 42, 92, 0.90);
+  background: rgba(9, 9, 11, 0.90);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(0, 224, 255, 0.35);
+  border: 1px solid rgba(250, 250, 250, 0.35);
   border-radius: 10px;
   padding: 8px 12px;
   color: #ffffff;
@@ -3153,7 +3153,7 @@ dialog textarea {
 .gis-legend-title {
   display: block;
   font-weight: 700;
-  color: #00e0ff;
+  color: #fafafa;
   font-size: 10px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -3170,7 +3170,7 @@ dialog textarea {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #e2e8f0;
+  color: #e4e4e7;
   font-size: 10.5px;
 }
 
@@ -3188,8 +3188,8 @@ dialog textarea {
 }
 
 .gis-dot.app {
-  background: #00c8f8;
-  box-shadow: 0 0 6px #00c8f8;
+  background: #e4e4e7;
+  box-shadow: 0 0 6px #e4e4e7;
 }
 
 .gis-dot.talhao {
@@ -3211,9 +3211,9 @@ dialog textarea {
 }
 
 .chip-filter {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  color: #475569;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  color: #52525b;
   font-size: 12px;
   font-weight: 600;
   padding: 6px 12px;
@@ -3224,15 +3224,15 @@ dialog textarea {
 }
 
 .chip-filter:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+  background: #e4e4e7;
+  color: #18181b;
 }
 
 .chip-filter.active {
-  background: #0e2a5c;
+  background: #18181b;
   color: #ffffff;
-  border-color: #0e2a5c;
-  box-shadow: 0 2px 8px rgba(14, 42, 92, 0.25);
+  border-color: #18181b;
+  box-shadow: 0 2px 8px rgba(9, 9, 11, 0.25);
 }
 
 
@@ -3275,20 +3275,20 @@ dialog textarea {
 
   .dossier-top-bar {
     border: none !important;
-    border-bottom: 2px solid #0e2a5c !important;
+    border-bottom: 2px solid #18181b !important;
     padding-bottom: 12px !important;
     margin-bottom: 16px !important;
   }
 
   .dossier-producer-name {
     font-size: 20pt !important;
-    color: #0e2a5c !important;
+    color: #18181b !important;
   }
 
   .detail-map {
     height: 340px !important;
     page-break-inside: avoid !important;
-    border: 1px solid #cbd5e1 !important;
+    border: 1px solid #d4d4d8 !important;
     margin-top: 16px !important;
     border-radius: 8px !important;
   }
@@ -3309,40 +3309,40 @@ dialog textarea {
 :root:has(> head > meta[name="color-scheme"][content="dark"]),
 :root.dark,
 html.dark {
-  --bg: #070e1c;
-  --card-bg: #0c1830;
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --muted: #64748b;
+  --bg: #09090b;
+  --card-bg: #18181b;
+  --text: #fafafa;
+  --text-muted: #a1a1aa;
+  --muted: #71717a;
   --line: rgba(255, 255, 255, 0.08);
-  --border: rgba(0, 224, 255, 0.18);
-  --navy: #00c8f8;
-  --navy-dark: #070e1c;
-  --wine-badge: #00e0ff;
-  --wine-light: rgba(0, 200, 248, 0.12);
-  --tx-tint: rgba(0, 200, 248, 0.12);
-  --tx-tint-border: rgba(0, 200, 248, 0.35);
-  --surface-muted: #0a1526;
-  --sidebar-bg: #050b16;
+  --border: rgba(250, 250, 250, 0.18);
+  --navy: #e4e4e7;
+  --navy-dark: #09090b;
+  --wine-badge: #fafafa;
+  --wine-light: rgba(24, 24, 27, 0.12);
+  --tx-tint: rgba(24, 24, 27, 0.12);
+  --tx-tint-border: rgba(24, 24, 27, 0.35);
+  --surface-muted: #18181b;
+  --sidebar-bg: #09090b;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) {
-    --bg: #070e1c;
-    --card-bg: #0c1830;
-    --text: #f8fafc;
-    --text-muted: #94a3b8;
-    --muted: #64748b;
+    --bg: #09090b;
+    --card-bg: #18181b;
+    --text: #fafafa;
+    --text-muted: #a1a1aa;
+    --muted: #71717a;
     --line: rgba(255, 255, 255, 0.08);
-    --border: rgba(0, 224, 255, 0.18);
-    --navy: #00c8f8;
-    --navy-dark: #070e1c;
-    --wine-badge: #00e0ff;
-    --wine-light: rgba(0, 200, 248, 0.12);
-    --tx-tint: rgba(0, 200, 248, 0.12);
-    --tx-tint-border: rgba(0, 200, 248, 0.35);
-    --surface-muted: #0a1526;
-    --sidebar-bg: #050b16;
+    --border: rgba(250, 250, 250, 0.18);
+    --navy: #e4e4e7;
+    --navy-dark: #09090b;
+    --wine-badge: #fafafa;
+    --wine-light: rgba(24, 24, 27, 0.12);
+    --tx-tint: rgba(24, 24, 27, 0.12);
+    --tx-tint-border: rgba(24, 24, 27, 0.35);
+    --surface-muted: #18181b;
+    --sidebar-bg: #09090b;
   }
 }
 
@@ -3356,16 +3356,16 @@ html.dark {
   justify-content: center;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #94a3b8;
+  color: #a1a1aa;
   cursor: pointer;
   margin-bottom: 8px;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sidebar-theme-btn:hover {
-  background: rgba(0, 200, 248, 0.15);
-  color: #00e0ff;
-  border-color: rgba(0, 200, 248, 0.4);
+  background: rgba(24, 24, 27, 0.15);
+  color: #fafafa;
+  border-color: rgba(24, 24, 27, 0.4);
   transform: scale(1.05);
 }
 
@@ -3404,15 +3404,15 @@ html.dark .sidebar-theme-btn .icon-moon {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #f8fafc;
+  color: #fafafa;
   cursor: pointer;
   z-index: 50;
   transition: all 0.18s ease;
 }
 
 .login-theme-toggle-btn:hover {
-  background: rgba(0, 200, 248, 0.2);
-  border-color: #00e0ff;
+  background: rgba(24, 24, 27, 0.2);
+  border-color: #fafafa;
   transform: scale(1.05);
 }
 
@@ -3442,135 +3442,135 @@ html.dark .login-theme-toggle-btn .icon-moon {
 html.dark {
   
   .ticker-bar {
-    background: #091326;
+    background: #09090b;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
   .ticker-quote .quote-name {
-    color: #cbd5e1;
+    color: #d4d4d8;
   }
   .ticker-quote .quote-price {
     color: #ffffff;
   }
   .ticker-label {
-    background: rgba(0, 200, 248, 0.12);
-    color: #00e0ff;
-    border-color: rgba(0, 200, 248, 0.25);
+    background: rgba(24, 24, 27, 0.12);
+    color: #fafafa;
+    border-color: rgba(24, 24, 27, 0.25);
   }
 
   
   .app-sidebar {
-    background: #050b16;
+    background: #09090b;
     border-right: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   
   .recent-card {
-    background: #0c1830;
-    border: 1px solid rgba(0, 224, 255, 0.18);
+    background: #18181b;
+    border: 1px solid rgba(250, 250, 250, 0.18);
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
   }
   .recent-title {
     color: #ffffff;
   }
   .recent-search-wrap {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.12);
   }
   .recent-search-input {
     background: transparent;
-    color: #f8fafc;
+    color: #fafafa;
   }
   .recent-tab-pill {
     background: rgba(255, 255, 255, 0.05);
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .recent-tab-pill.active {
-    background: rgba(0, 200, 248, 0.15);
-    color: #00e0ff;
-    border: 1px solid rgba(0, 200, 248, 0.4);
+    background: rgba(24, 24, 27, 0.15);
+    color: #fafafa;
+    border: 1px solid rgba(24, 24, 27, 0.4);
   }
   .recent-item {
     background: rgba(255, 255, 255, 0.02);
     border-color: rgba(255, 255, 255, 0.06);
   }
   .recent-item:hover {
-    background: rgba(0, 200, 248, 0.08);
-    border-color: rgba(0, 200, 248, 0.3);
+    background: rgba(24, 24, 27, 0.08);
+    border-color: rgba(24, 24, 27, 0.3);
   }
   .recent-item-title {
-    color: #f8fafc;
+    color: #fafafa;
   }
   .recent-item-meta {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .recent-arrow {
-    background: #081224;
-    color: #00e0ff;
+    background: #09090b;
+    color: #fafafa;
     border-color: rgba(255, 255, 255, 0.1);
   }
 
   
   .dossier-top-bar {
-    background: #0c1830;
-    border: 1px solid rgba(0, 224, 255, 0.18);
+    background: #18181b;
+    border: 1px solid rgba(250, 250, 250, 0.18);
   }
   .btn-dossier-back {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.12);
-    color: #e2e8f0;
+    color: #e4e4e7;
   }
   .btn-dossier-back:hover {
-    background: rgba(0, 200, 248, 0.15);
-    color: #00e0ff;
-    border-color: rgba(0, 200, 248, 0.4);
+    background: rgba(24, 24, 27, 0.15);
+    color: #fafafa;
+    border-color: rgba(24, 24, 27, 0.4);
   }
   .dossier-producer-name {
     color: #ffffff;
   }
   .dossier-meta-tag {
     background: rgba(255, 255, 255, 0.06);
-    color: #cbd5e1;
+    color: #d4d4d8;
   }
   .dossier-tabs-bar {
-    background: #0c1830;
-    border: 1px solid rgba(0, 224, 255, 0.18);
+    background: #18181b;
+    border: 1px solid rgba(250, 250, 250, 0.18);
   }
   .dossier-tab-btn {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .dossier-tab-btn:hover {
-    color: #00e0ff;
-    background: rgba(0, 200, 248, 0.08);
+    color: #fafafa;
+    background: rgba(24, 24, 27, 0.08);
   }
   .dossier-tab-btn.active {
-    color: #00e0ff;
-    background: rgba(0, 200, 248, 0.16);
-    border-color: rgba(0, 200, 248, 0.4);
+    color: #fafafa;
+    background: rgba(24, 24, 27, 0.16);
+    border-color: rgba(24, 24, 27, 0.4);
   }
 
   
   .dossier-panel {
-    background: #0c1830;
-    border: 1px solid rgba(0, 224, 255, 0.18);
+    background: #18181b;
+    border: 1px solid rgba(250, 250, 250, 0.18);
   }
   .identity {
-    background: rgba(0, 200, 248, 0.06);
-    border: 1px solid rgba(0, 200, 248, 0.2);
+    background: rgba(24, 24, 27, 0.06);
+    border: 1px solid rgba(24, 24, 27, 0.2);
   }
   .identity-heading h1 {
-    color: #00e0ff;
+    color: #fafafa;
   }
   .identity p {
-    color: #cbd5e1;
+    color: #d4d4d8;
   }
   .identity p b {
     color: #ffffff;
   }
   .section-title {
-    color: #00e0ff;
+    color: #fafafa;
   }
   .scores {
-    color: #e2e8f0;
+    color: #e4e4e7;
   }
   .scores .track {
     background: rgba(255, 255, 255, 0.08);
@@ -3579,55 +3579,55 @@ html.dark {
     color: #ffffff;
   }
   #year-select {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.15);
-    color: #f8fafc;
+    color: #fafafa;
   }
   .environment-stats > div {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.08);
-    color: #f1f5f9;
+    color: #f4f4f5;
   }
   .environment-stats strong {
     color: #ffffff;
   }
   .environment-stats span {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .gauge {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.08);
   }
   .gauge strong {
     color: #ffffff;
   }
   .panel-callout {
-    background: rgba(0, 200, 248, 0.08);
-    border-color: rgba(0, 200, 248, 0.25);
+    background: rgba(24, 24, 27, 0.08);
+    border-color: rgba(24, 24, 27, 0.25);
   }
   .panel-callout h3 {
-    color: #00e0ff;
+    color: #fafafa;
   }
   .panel-callout p {
-    color: #cbd5e1;
+    color: #d4d4d8;
   }
   .details div {
     border-color: rgba(255, 255, 255, 0.08);
   }
   .details dt {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .details dd {
-    color: #f8fafc;
+    color: #fafafa;
   }
   .farm-card {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.08);
-    color: #f8fafc;
+    color: #fafafa;
   }
   .farm-card:hover, .farm-card.chosen {
-    border-color: #00e0ff;
-    background: rgba(0, 200, 248, 0.1);
+    border-color: #fafafa;
+    background: rgba(24, 24, 27, 0.1);
   }
   .farm-card strong {
     color: #ffffff;
@@ -3637,64 +3637,64 @@ html.dark {
     border-color: rgba(255, 255, 255, 0.08);
   }
   .check-row summary {
-    color: #f1f5f9;
+    color: #f4f4f5;
   }
   .check-row p {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .financial-cards > div {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.08);
   }
   .financial-cards strong {
-    color: #00e0ff;
+    color: #fafafa;
   }
   .financial-cards span {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .proposal-mini {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.08);
-    color: #f8fafc;
+    color: #fafafa;
   }
   .proposal-mini:hover {
-    border-color: #00e0ff;
-    background: rgba(0, 200, 248, 0.08);
+    border-color: #fafafa;
+    background: rgba(24, 24, 27, 0.08);
   }
   .file-row {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.08);
-    color: #f8fafc;
+    color: #fafafa;
   }
   .file-row strong {
     color: #ffffff;
   }
   .timeline article {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.08);
   }
   .timeline article strong {
     color: #ffffff;
   }
   .timeline article p {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .detail-map {
-    border: 1px solid rgba(0, 224, 255, 0.18);
+    border: 1px solid rgba(250, 250, 250, 0.18);
   }
   .map-toolbar button {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.15);
-    color: #f8fafc;
+    color: #fafafa;
   }
   .map-toolbar button:hover {
-    background: rgba(0, 200, 248, 0.15);
-    color: #00e0ff;
+    background: rgba(24, 24, 27, 0.15);
+    color: #fafafa;
   }
   .map-footer {
     background: rgba(7, 14, 28, 0.92);
     border-color: rgba(255, 255, 255, 0.1);
-    color: #cbd5e1;
+    color: #d4d4d8;
   }
 
   
@@ -3702,22 +3702,22 @@ html.dark {
     color: #ffffff;
   }
   .contacts-header-subtitle {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .kpi-card {
-    background: #0c1830;
-    border: 1px solid rgba(0, 224, 255, 0.18);
+    background: #18181b;
+    border: 1px solid rgba(250, 250, 250, 0.18);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   }
   .kpi-label {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .kpi-value {
     color: #ffffff;
   }
   .contacts-table-container {
-    background: #0c1830;
-    border: 1px solid rgba(0, 224, 255, 0.18);
+    background: #18181b;
+    border: 1px solid rgba(250, 250, 250, 0.18);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   }
   .contacts-table-toolbar {
@@ -3725,188 +3725,188 @@ html.dark {
   }
   .contacts-tab-btn {
     background: rgba(255, 255, 255, 0.05);
-    color: #94a3b8;
+    color: #a1a1aa;
     border-color: rgba(255, 255, 255, 0.08);
   }
   .contacts-tab-btn.active {
-    background: #0e2a5c;
-    color: #00e0ff;
-    border-color: rgba(0, 224, 255, 0.4);
+    background: #18181b;
+    color: #fafafa;
+    border-color: rgba(250, 250, 250, 0.4);
   }
   .contacts-count-pill {
     background: rgba(255, 255, 255, 0.08);
-    color: #e2e8f0;
+    color: #e4e4e7;
   }
   .contacts-tab-btn.active .contacts-count-pill {
-    background: rgba(0, 200, 248, 0.2);
-    color: #00e0ff;
+    background: rgba(24, 24, 27, 0.2);
+    color: #fafafa;
   }
   .contacts-search-box {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.12);
   }
   .contacts-search-input {
     background: transparent;
-    color: #f8fafc;
+    color: #fafafa;
   }
   .btn-export-csv {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.14);
-    color: #e2e8f0;
+    color: #e4e4e7;
   }
   .btn-export-csv:hover {
-    background: rgba(0, 200, 248, 0.12);
-    border-color: rgba(0, 200, 248, 0.4);
-    color: #00e0ff;
+    background: rgba(24, 24, 27, 0.12);
+    border-color: rgba(24, 24, 27, 0.4);
+    color: #fafafa;
   }
   .tx-data-table th {
-    background: #07101f;
-    color: #94a3b8;
+    background: #09090b;
+    color: #a1a1aa;
     border-color: rgba(255, 255, 255, 0.08);
   }
   .tx-table-row {
     border-color: rgba(255, 255, 255, 0.06);
   }
   .tx-table-row:hover {
-    background: rgba(0, 200, 248, 0.06);
+    background: rgba(24, 24, 27, 0.06);
   }
   .producer-name {
-    color: #f8fafc;
+    color: #fafafa;
   }
   .proposal-code {
-    color: #00e0ff;
+    color: #fafafa;
   }
   .proposal-value {
     color: #ffffff;
   }
   .term-badge {
-    background: #081224;
-    color: #cbd5e1;
+    background: #09090b;
+    color: #d4d4d8;
     border: 1px solid rgba(255, 255, 255, 0.1);
   }
   .purpose-pill {
-    background: rgba(0, 200, 248, 0.1);
-    color: #00e0ff;
-    border: 1px solid rgba(0, 200, 248, 0.25);
+    background: rgba(24, 24, 27, 0.1);
+    color: #fafafa;
+    border: 1px solid rgba(24, 24, 27, 0.25);
   }
   .btn-action-secondary {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.15);
-    color: #e2e8f0;
+    color: #e4e4e7;
   }
   .btn-action-secondary:hover {
-    background: rgba(0, 200, 248, 0.1);
-    border-color: rgba(0, 200, 248, 0.4);
-    color: #00e0ff;
+    background: rgba(24, 24, 27, 0.1);
+    border-color: rgba(24, 24, 27, 0.4);
+    color: #fafafa;
   }
   .chip-filter {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.12);
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .chip-filter:hover {
-    background: rgba(0, 200, 248, 0.1);
-    color: #00e0ff;
+    background: rgba(24, 24, 27, 0.1);
+    color: #fafafa;
   }
   .chip-filter.active {
-    background: #00c8f8;
-    color: #07101f;
-    border-color: #00c8f8;
+    background: #e4e4e7;
+    color: #09090b;
+    border-color: #e4e4e7;
   }
 
   
   dialog {
-    background: #0c1830;
-    border: 1px solid rgba(0, 224, 255, 0.3);
-    color: #f8fafc;
-    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 200, 248, 0.15);
+    background: #18181b;
+    border: 1px solid rgba(250, 250, 250, 0.3);
+    color: #fafafa;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8), 0 0 30px rgba(24, 24, 27, 0.15);
   }
   dialog h2 {
-    color: #00e0ff;
+    color: #fafafa;
   }
   .modal-desc {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   dialog label {
-    color: #cbd5e1;
+    color: #d4d4d8;
   }
   dialog input, dialog select, dialog textarea {
-    background: #07101f;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.15);
     color: #ffffff;
   }
   dialog input:focus, dialog select:focus, dialog textarea:focus {
-    border-color: #00c8f8;
-    box-shadow: 0 0 0 3px rgba(0, 200, 248, 0.25);
+    border-color: #e4e4e7;
+    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.25);
   }
   .demo-examples {
     border-color: rgba(255, 255, 255, 0.08);
   }
   .demo-examples > span {
-    color: #64748b;
+    color: #71717a;
   }
   .demo-examples button {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.08);
   }
   .demo-examples button:hover {
-    background: rgba(0, 200, 248, 0.12);
-    border-color: rgba(0, 200, 248, 0.4);
+    background: rgba(24, 24, 27, 0.12);
+    border-color: rgba(24, 24, 27, 0.4);
   }
   .demo-examples button strong {
     color: #ffffff;
   }
   .demo-examples button small {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .decision-summary {
-    background: #081224;
+    background: #09090b;
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
   .close-modal {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .close-modal:hover {
     background: rgba(255, 255, 255, 0.1);
     color: #ffffff;
   }
   button.outline {
-    background: #081224;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.15);
-    color: #e2e8f0;
+    color: #e4e4e7;
   }
   button.outline:hover {
-    background: rgba(0, 200, 248, 0.1);
-    border-color: rgba(0, 200, 248, 0.4);
-    color: #00e0ff;
+    background: rgba(24, 24, 27, 0.1);
+    border-color: rgba(24, 24, 27, 0.4);
+    color: #fafafa;
   }
 
   
   .login-screen {
-    background: #07101f;
+    background: #09090b;
   }
   .login-left-panel {
-    background: #0a1426;
+    background: #09090b;
   }
   .login-form-box {
-    color: #f8fafc;
+    color: #fafafa;
   }
   .login-field label {
-    color: #cbd5e1;
+    color: #d4d4d8;
   }
   .login-input {
-    background: #07101f;
+    background: #09090b;
     border-color: rgba(255, 255, 255, 0.15);
     color: #ffffff;
   }
   .login-input:focus {
-    border-color: #00c8f8;
-    box-shadow: 0 0 0 3px rgba(0, 200, 248, 0.25);
+    border-color: #e4e4e7;
+    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.25);
   }
   .btn-eye-toggle {
-    color: #94a3b8;
+    color: #a1a1aa;
   }
   .btn-eye-toggle:hover {
-    color: #00e0ff;
+    color: #fafafa;
   }
 }
