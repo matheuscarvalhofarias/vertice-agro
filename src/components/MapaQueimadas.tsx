@@ -340,7 +340,8 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
       setErroMapa('Este navegador não conseguiu iniciar o mapa. Os dados do dossiê seguem disponíveis.')
       return
     }
-    mapa.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right')
+    mapa.addControl(new mapboxgl.NavigationControl({ showCompass: true, visualizePitch: false }), 'top-right')
+    mapa.addControl(new mapboxgl.ScaleControl({ maxWidth: 120, unit: 'metric' }), 'bottom-left')
     instanciaRef.current = mapa
     observadorRef.current?.disconnect()
     observadorRef.current = new ResizeObserver(() => {

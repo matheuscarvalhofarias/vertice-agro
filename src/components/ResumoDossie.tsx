@@ -18,6 +18,21 @@ function decimal(valor: number, casas = 1): string {
   return valor.toFixed(casas).replace('.', ',')
 }
 
+function escalaDoMapa(bbox: [number, number, number, number]) {
+  const latitudeCentro = ((bbox[1] + bbox[3]) / 2) * (Math.PI / 180)
+  const larguraKm = (bbox[2] - bbox[0]) * 111.32 * Math.cos(latitudeCentro)
+  const alvoKm = larguraKm / 4
+  const potencia = 10 ** Math.floor(Math.log10(alvoKm))
+  const segmentoKm = [1, 2, 5, 10].map((fator) => fator * potencia).reduce((melhor, atual) =>
+    Math.abs(atual - alvoKm) < Math.abs(melhor - alvoKm) ? atual : melhor,
+  )
+  const rotulo = (km: number) => (km < 1 ? `${Math.round(km * 1000)} m` : `${decimal(km, km % 1 === 0 ? 0 : 1)} km`)
+  return {
+    larguraPct: (segmentoKm / larguraKm) * 100,
+    rotulos: ['0', rotulo(segmentoKm), rotulo(segmentoKm * 2)],
+  }
+}
+
 function ClimaResumo({ lugar }: { lugar: Lugar }) {
   const clima = useAsync(() => buscarClima(lugar), [lugar.latitude, lugar.longitude])
   const chuva = useAsync(
@@ -180,11 +195,43 @@ export function ResumoDossie({ person, parcela, totalMunicipio, lugar, mapa }: P
       <h2>Mapa da consulta · área visível no momento da geração</h2>
       {mapa ? (
         <figure className="resumo-mapa">
-          <img src={mapa.imagem} alt="Mapa da área visível na consulta, sem os controles da tela" />
+          <div className="resumo-mapa-quadro">
+            <img src={mapa.imagem} alt="Mapa da área visível na consulta, sem os controles da tela" />
+            <svg className="resumo-rosa-ventos" viewBox="0 0 44 56" aria-label="Rosa dos ventos, norte para cima" role="img">
+              <polygon points="22,2 28,26 22,21 16,26" fill="#0e2a5c" />
+              <polygon points="22,54 27,32 22,36 17,32" fill="#94a3b8" />
+              <polygon points="2,28 18,24 15,28 18,32" fill="#cbd5e1" />
+              <polygon points="42,28 26,24 29,28 26,32" fill="#cbd5e1" />
+              <text x="22" y="14" textAnchor="middle" fontSize="10" fontWeight="800" fill="#ffffff">N</text>
+            </svg>
+            <span className="resumo-coord resumo-coord-nw">
+              {mapa.bbox[3].toFixed(4)}, {mapa.bbox[0].toFixed(4)}
+            </span>
+            <span className="resumo-coord resumo-coord-se">
+              {mapa.bbox[1].toFixed(4)}, {mapa.bbox[2].toFixed(4)}
+            </span>
+            {(() => {
+              const escala = escalaDoMapa(mapa.bbox)
+              return (
+                <div className="resumo-escala" aria-label={`Escala gráfica, segmentos de ${escala.rotulos[1]}`}>
+                  <div className="resumo-escala-barra">
+                    <span style={{ width: `${escala.larguraPct}%` }} />
+                    <span style={{ width: `${escala.larguraPct}%` }} />
+                  </div>
+                  <div className="resumo-escala-rotulos">
+                    <span style={{ width: `${escala.larguraPct}%` }}>{escala.rotulos[0]}</span>
+                    <span style={{ width: `${escala.larguraPct}%` }}>{escala.rotulos[1]}</span>
+                    <span>{escala.rotulos[2]}</span>
+                  </div>
+                </div>
+              )
+            })()}
+          </div>
           <figcaption>
             Estilo {mapa.estilo} · zoom {decimal(mapa.zoom)} · bbox oeste {mapa.bbox[0].toFixed(5)},
             sul {mapa.bbox[1].toFixed(5)}, leste {mapa.bbox[2].toFixed(5)}, norte{' '}
-            {mapa.bbox[3].toFixed(5)}
+            {mapa.bbox[3].toFixed(5)} · datum SIRGAS 2000 (WGS 84) · projeção Web Mercator ·
+            norte para cima
           </figcaption>
           {mapa.legenda.length > 0 && (
             <>

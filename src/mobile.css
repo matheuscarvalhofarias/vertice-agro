@@ -1618,10 +1618,87 @@
     margin: 0 0 10px;
   }
 
+  .resumo-mapa-quadro {
+    position: relative;
+  }
+
   .resumo-mapa img {
+    display: block;
     width: 100%;
     border: 1px solid #bcc9da;
     border-radius: 8px;
+  }
+
+  .resumo-rosa-ventos {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: auto;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 8px;
+    padding: 4px;
+  }
+
+  .resumo-coord {
+    position: absolute;
+    font-size: 8pt;
+    font-family: monospace;
+    color: #0c1a30;
+    background: rgba(255, 255, 255, 0.82);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+
+  .resumo-coord-nw {
+    top: 8px;
+    left: 8px;
+  }
+
+  .resumo-coord-se {
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .resumo-escala {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    pointer-events: none;
+  }
+
+  .resumo-escala-barra {
+    display: flex;
+    height: 6px;
+    border: 1px solid #0c1a30;
+  }
+
+  .resumo-escala-barra span:first-child {
+    background: #0c1a30;
+  }
+
+  .resumo-escala-barra span:last-child {
+    background: #ffffff;
+  }
+
+  .resumo-escala-rotulos {
+    display: flex;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #0c1a30;
+    margin-top: 1px;
+    text-shadow: 0 0 3px #ffffff, 0 0 3px #ffffff;
+  }
+
+  .resumo-escala-rotulos span {
+    text-align: right;
+    transform: translateX(50%);
+  }
+
+  .resumo-escala-rotulos span:first-child {
+    text-align: left;
+    transform: none;
   }
 
   .resumo-mapa figcaption {
