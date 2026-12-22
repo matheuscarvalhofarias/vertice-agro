@@ -145,26 +145,14 @@ function montarCamadas(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, p
     paint: { 'line-color': '#8ee08a', 'line-width': 1.2, 'line-opacity': 0.9 },
   })
   mapa.addLayer({
-    id: 'focos-brilho',
-    type: 'circle',
-    source: 'focos',
-    paint: {
-      'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 9, 10, 18],
-      'circle-color': '#f54900',
-      'circle-opacity': 0.28,
-      'circle-blur': 0.7,
-    },
-  })
-  mapa.addLayer({
     id: 'focos',
-    type: 'circle',
+    type: 'symbol',
     source: 'focos',
-    paint: {
-      'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 3.5, 10, 7],
-      'circle-color': '#f54900',
-      'circle-opacity': 0.95,
-      'circle-stroke-color': '#ffffff',
-      'circle-stroke-width': 1,
+    layout: {
+      'text-field': '🔥',
+      'text-size': ['interpolate', ['linear'], ['zoom'], 5, 16, 10, 26],
+      'text-allow-overlap': true,
+      'text-ignore-placement': true,
     },
   })
   mapa.addLayer({
@@ -384,7 +372,7 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
       new mapboxgl.Popup({ offset: 12, closeButton: true, maxWidth: '280px' })
         .setLngLat(foco.geometry.coordinates as [number, number])
         .setHTML(
-          `<strong>${escaparHtml(String(propriedades.municipio ?? ''))} · ${escaparHtml(String(propriedades.estado ?? ''))}</strong><br>${escaparHtml(String(propriedades.satelite ?? ''))} · ${escaparHtml(String(propriedades.horarioGmt ?? ''))} GMT<br>${Number(propriedades.distanciaKm ?? 0).toFixed(0)} km daqui`,
+          `<strong>🔥 Possível queimada detectada</strong><br>${escaparHtml(String(propriedades.municipio ?? ''))} · ${escaparHtml(String(propriedades.estado ?? ''))} · ${Number(propriedades.distanciaKm ?? 0).toFixed(0)} km daqui<br><span style="opacity:.75">O satélite ${escaparHtml(String(propriedades.satelite ?? ''))} detectou um ponto quente aqui em ${escaparHtml(String(propriedades.horarioGmt ?? ''))} GMT. É um pixel de calor do INPE, não o traçado de uma propriedade: pode ser queimada, mas também forno ou outra fonte de calor. Não confirma área queimada.</span>`,
         )
         .addTo(mapa)
     })
