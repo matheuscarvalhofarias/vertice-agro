@@ -362,17 +362,18 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
         voarParaParcela(mapa, dadosRef.current.parcelas, dadosRef.current.foco)
       }
     })
-    mapa.on('sourcedata', (evento) => {
-      const fonte = evento.sourceId
-      if (!fonte?.startsWith('wms-') || !evento.isSourceLoaded) return
-      const id = fonte.slice(4)
+    const vigiaCarregamento = window.setInterval(() => {
       setCamadasCarregando((atuais) => {
-        if (!atuais.has(id)) return atuais
-        const novas = new Set(atuais)
-        novas.delete(id)
-        return novas
+        if (atuais.size === 0) return atuais
+        const restantes = new Set(
+          [...atuais].filter(
+            (id) => !(mapa.isSourceLoaded(`wms-${id}`) && mapa.areTilesLoaded()),
+          ),
+        )
+        return restantes.size === atuais.size ? atuais : restantes
       })
-    })
+    }, 400)
+    mapa.on('remove', () => window.clearInterval(vigiaCarregamento))
     mapa.on('click', 'focos', (evento) => {
       const foco = evento.features?.[0]
       if (!foco || foco.geometry.type !== 'Point') return
