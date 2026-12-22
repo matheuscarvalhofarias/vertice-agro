@@ -2343,3 +2343,11 @@
   max-width: calc(100% - 24px);
   box-sizing: border-box;
 }
+
+
+.login-right-panel {
+  background-image: url('/vertice-agro/assets/login-hero-2x.jpg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
