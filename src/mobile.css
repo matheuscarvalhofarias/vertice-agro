@@ -1808,7 +1808,7 @@
 .scores > div,
 .farm-card,
 .panel-callout {
-  animation: surgir 0.55s ease both;
+  animation: surgir 0.55s ease backwards;
 }
 
 .kpi-card:nth-child(2),
@@ -2069,7 +2069,7 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.18s ease, transform 0.18s ease;
-  z-index: 60;
+  z-index: 999;
 }
 
 .tooltip:hover::after,
@@ -2081,4 +2081,29 @@
 .tooltip:focus-visible {
   outline: 2px solid rgba(28, 36, 48, 0.45);
   outline-offset: 2px;
+}
+
+
+.tooltip:hover,
+.tooltip:focus-visible {
+  z-index: 999;
+}
+
+.dossier-top-bar,
+.dossier-producer-info,
+.environment-stats > div,
+.gauge {
+  position: relative;
+}
+
+.dossier-top-bar:hover,
+.dossier-top-bar:focus-within {
+  z-index: 80;
+}
+
+.environment-stats > div:hover,
+.environment-stats > div:focus-within,
+.gauge:hover,
+.gauge:focus-within {
+  z-index: 80;
 }
