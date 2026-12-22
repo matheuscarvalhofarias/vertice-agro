@@ -2537,3 +2537,15 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+.disponiveis-embutido {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.disponiveis-embutido .disponiveis-header {
+  margin-bottom: 10px;
+}

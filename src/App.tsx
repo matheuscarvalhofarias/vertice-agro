@@ -196,6 +196,7 @@ export default function App() {
     <Shell view={view} irPara={irPara} alternarTema={alternarTema} sair={sair}>
       {view === 'home' && (
         <Home
+          abrirProdutor={abrirProdutor}
           abrirPropriedade={abrirPropriedade}
           novaConsulta={() => setModal({ tipo: 'busca' })}
           creditos={creditos}

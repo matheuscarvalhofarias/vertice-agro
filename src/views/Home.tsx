@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import { IconeBusca } from '../components/Icones'
 import { PropriedadesDisponiveis } from '../components/PropriedadesDisponiveis'
+import { recentContacts } from '../data/poc'
 
 interface Props {
+  abrirProdutor: (personId: string, farmIndex?: number) => void
   abrirPropriedade: (personId: string, codigoParcela: string) => void
   novaConsulta: () => void
   creditos: number
@@ -11,6 +14,7 @@ interface Props {
 }
 
 export function Home({
+  abrirProdutor,
   abrirPropriedade,
   novaConsulta,
   creditos,
@@ -18,6 +22,13 @@ export function Home({
   desbloquearPropriedade,
   comprarCreditos,
 }: Props) {
+  const [aba, setAba] = useState<'properties' | 'contacts'>('properties')
+  const [filtro, setFiltro] = useState('')
+  const termo = filtro.toLowerCase().trim()
+  const contatos = recentContacts.filter(
+    (c) => !termo || `${c.name} ${c.location} ${c.area}`.toLowerCase().includes(termo),
+  )
+  const isProps = aba === 'properties'
   return (
     <div className="home-layout">
       <div className="home-dashboard-grid">
@@ -51,13 +62,94 @@ export function Home({
             </button>
           </div>
         </section>
-        <PropriedadesDisponiveis
-          abrirPropriedade={abrirPropriedade}
-          creditos={creditos}
-          desbloqueadas={desbloqueadas}
-          desbloquearPropriedade={desbloquearPropriedade}
-          comprarCreditos={comprarCreditos}
-        />
+        <section className="recent-card">
+          <div className="recent-header">
+            <h2 className="recent-title" style={{ fontSize: 15.2, lineHeight: '22.8px', fontWeight: 600, color: 'var(--text)' }}>
+              Consultas recentes
+            </h2>
+            <p className="recent-subtitle" style={{ fontSize: 12, color: 'var(--muted)' }}>
+              Propriedades reais do SIGEF/INCRA · contatos de demonstração (POC)
+            </p>
+          </div>
+          <div className="recent-search-wrap">
+            <span className="recent-search-icon">
+              <img src="assets/figma_3732_7109.svg" alt="" style={{ width: 16, height: 16 }} />
+            </span>
+            <input
+              type="text"
+              className="recent-search-input"
+              placeholder="Buscar..."
+              value={filtro}
+              onChange={(evento) => setFiltro(evento.target.value)}
+              aria-label="Buscar nas consultas recentes"
+              style={{ borderRadius: 14, fontSize: 14 }}
+            />
+          </div>
+          <div className="recent-tabs" role="tablist">
+            <button className={`recent-tab ${isProps ? 'active' : ''}`} onClick={() => setAba('properties')} role="tab" aria-selected={isProps}>
+              <img src="assets/figma_3732_7114.svg" alt="" style={{ width: 16, height: 16 }} />
+              <span>Propriedades</span>
+              <span
+                className="tab-badge"
+                style={
+                  isProps
+                    ? { background: '#e8f7ff', color: '#0284c7', border: '1px solid rgba(0, 200, 248, 0.25)' }
+                    : { background: 'var(--surface-muted)', color: 'var(--muted)' }
+                }
+              >
+                real
+              </span>
+            </button>
+            <button className={`recent-tab ${!isProps ? 'active' : ''}`} onClick={() => setAba('contacts')} role="tab" aria-selected={!isProps}>
+              <img src="assets/figma_3732_7121.svg" alt="" style={{ width: 16, height: 16 }} />
+              <span>Contatos</span>
+              <span
+                className="tab-badge"
+                style={
+                  !isProps
+                    ? { background: '#e8f7ff', color: '#0284c7', border: '1px solid rgba(0, 200, 248, 0.25)' }
+                    : { background: 'var(--surface-muted)', color: 'var(--muted)' }
+                }
+              >
+                {recentContacts.length}
+              </span>
+            </button>
+          </div>
+          {isProps ? (
+            <PropriedadesDisponiveis
+              embutido
+              filtro={filtro}
+              abrirPropriedade={abrirPropriedade}
+              creditos={creditos}
+              desbloqueadas={desbloqueadas}
+              desbloquearPropriedade={desbloquearPropriedade}
+              comprarCreditos={comprarCreditos}
+            />
+          ) : (
+            <div className="recent-list">
+              {contatos.length === 0 ? (
+                <div className="recent-empty">Nenhum contato encontrado para a busca.</div>
+              ) : (
+                contatos.map((c) => (
+                  <button key={c.id} className="recent-item-btn" onClick={() => abrirProdutor(c.personId)}>
+                    <div className="recent-item-left">
+                      <div className="recent-item-icon-box" style={{ background: '#e8f7ff', border: '1px solid rgba(0, 200, 248, 0.2)', borderRadius: 8 }}>
+                        <img src="assets/figma_3732_7131.svg" alt="" style={{ width: 16, height: 16 }} />
+                      </div>
+                      <div className="recent-item-info">
+                        <strong className="recent-item-name" style={{ fontSize: 14, fontWeight: 500, color: 'var(--text)' }}>{c.name}</strong>
+                        <span className="recent-item-meta" style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                          {c.location} · {c.area}
+                        </span>
+                      </div>
+                    </div>
+                    <span className="recent-item-date" style={{ fontSize: 12, color: 'var(--muted)' }}>{c.date}</span>
+                  </button>
+                ))
+              )}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   )

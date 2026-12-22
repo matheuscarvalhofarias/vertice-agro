@@ -32,6 +32,8 @@ interface Props {
   desbloqueadas: Set<string>
   desbloquearPropriedade: (codigo: string, custo: number) => boolean
   comprarCreditos: (quantidade: number) => void
+  embutido?: boolean
+  filtro?: string
 }
 
 export function PropriedadesDisponiveis({
@@ -40,6 +42,8 @@ export function PropriedadesDisponiveis({
   desbloqueadas,
   desbloquearPropriedade,
   comprarCreditos,
+  embutido = false,
+  filtro = '',
 }: Props) {
   const [pendente, setPendente] = useState<Item | null>(null)
   const [comprando, setComprando] = useState(false)
@@ -89,12 +93,17 @@ export function PropriedadesDisponiveis({
   }
 
   return (
-    <section className="disponiveis-card" aria-label="Propriedades disponíveis para consulta">
+    <section
+      className={embutido ? 'disponiveis-embutido' : 'disponiveis-card'}
+      aria-label="Propriedades disponíveis para consulta"
+    >
       <div className="disponiveis-header">
         <div>
-          <h2 className="recent-title" style={{ fontSize: 15.2, lineHeight: '22.8px', fontWeight: 600, color: 'var(--text)' }}>
-            Propriedades disponíveis para consulta
-          </h2>
+          {!embutido && (
+            <h2 className="recent-title" style={{ fontSize: 15.2, lineHeight: '22.8px', fontWeight: 600, color: 'var(--text)' }}>
+              Propriedades disponíveis para consulta
+            </h2>
+          )}
           <p className="recent-subtitle" style={{ fontSize: 12, color: 'var(--muted)' }}>
             Parcelas certificadas reais do SIGEF/INCRA
             {estado.status === 'pronto' &&
@@ -120,7 +129,13 @@ export function PropriedadesDisponiveis({
       {estado.status === 'pronto' && estado.dados.itens.length > 0 && (
         <>
           <div className="disponiveis-grid disponiveis-grid-coluna">
-            {estado.dados.itens.map((item) => {
+            {estado.dados.itens
+              .filter((item) =>
+                `${item.parcela.nome} ${item.municipio} ${item.uf}`
+                  .toLowerCase()
+                  .includes(filtro.toLowerCase().trim()),
+              )
+              .map((item) => {
               const liberada = desbloqueadas.has(item.parcela.codigo)
               return (
                 <button
