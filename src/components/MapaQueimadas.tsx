@@ -104,6 +104,10 @@ function enquadrar(mapa: mapboxgl.Map, lugar: Lugar, animar: boolean, raioKm: nu
 }
 
 function montarCamadas(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, parcelas: ParcelaSigef[], enquadrarMapa = true) {
+  if (mapa.getSource('raio')) {
+    atualizar(mapa, lugar, queimadas, parcelas)
+    return
+  }
   mapa.addSource('raio', { type: 'geojson', data: circulo(lugar, queimadas.raioKm) })
   mapa.addSource('focos', { type: 'geojson', data: focosGeoJson(queimadas) })
   mapa.addSource('centro', { type: 'geojson', data: centroGeoJson(lugar) })
@@ -296,7 +300,7 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
         style: ESTILOS_MAPA.find((item) => item.id === estilo)?.url ?? ESTILOS_MAPA[0].url,
         center: [lugar.longitude, lugar.latitude],
         zoom: 7,
-        scrollZoom: false,
+        scrollZoom: true,
         cooperativeGestures: false,
       })
     } catch {
@@ -395,13 +399,15 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
     if (!mapa || estiloAplicadoRef.current === estilo) return
     estiloAplicadoRef.current = estilo
     const url = ESTILOS_MAPA.find((item) => item.id === estilo)?.url ?? ESTILOS_MAPA[0].url
-    mapa.setStyle(url)
+    mapa.setStyle(url, { diff: false, localFontFamily: undefined, localIdeographFontFamily: undefined })
     mapa.once('style.load', () => {
       if (!dadosRef.current) return
       montarCamadas(mapa, dadosRef.current.lugar, dadosRef.current.queimadas, dadosRef.current.parcelas, false)
       montarCamadasGeoServer(mapa, camadasRef.current)
       aplicarCamadasGeoServer(mapa, camadasRef.current)
       destacar(mapa, dadosRef.current.destacada)
+      mapa.resize()
+      mapa.triggerRepaint()
     })
   }, [estilo])
 
