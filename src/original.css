@@ -523,17 +523,21 @@ a {
 
 .disponivel-item-topo {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
   width: 100%;
   min-width: 0;
 }
 
 .disponivel-item-topo .recent-item-name {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.disponivel-item-topo .badge {
+  flex-shrink: 0;
 }
 
 .disponivel-item-acao {
@@ -2126,15 +2130,23 @@ dialog textarea {
 
 .farm-card > span {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 12px;
   margin-bottom: 4px;
 }
 
 .farm-card strong {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 13px;
   font-weight: 600;
   color: #0f172a;
+}
+
+.farm-card .badge {
+  flex-shrink: 0;
 }
 
 .farm-card p {
