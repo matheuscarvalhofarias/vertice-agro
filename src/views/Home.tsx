@@ -24,6 +24,17 @@ export function Home({ abrirProdutor, abrirPropriedade, novaConsulta }: Props) {
     <div className="home-layout">
     <div className="home-dashboard-grid">
       <section className="tractor-card">
+        <video
+          className="tractor-card-video"
+          src="assets/home-video.mp4"
+          poster="assets/home-video-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        />
         <div className="tractor-card-overlay" />
         <div className="tractor-card-content">
           <span className="tractor-tag">NOVA CONSULTA</span>
