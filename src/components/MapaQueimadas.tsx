@@ -112,25 +112,8 @@ function montarCamadas(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, p
   mapa.addSource('focos', {
     type: 'geojson',
     data: focosGeoJson(queimadas),
-    cluster: true,
-    clusterMaxZoom: 11,
-    clusterRadius: 48,
   })
   mapa.addSource('focos-calor', { type: 'geojson', data: focosGeoJson(queimadas) })
-  mapa.addSource('parcelas-cluster', {
-    type: 'geojson',
-    data: {
-      type: 'FeatureCollection',
-      features: parcelas.map((parcela) => ({
-        type: 'Feature',
-        properties: { codigo: parcela.codigo, nome: parcela.nome },
-        geometry: { type: 'Point', coordinates: parcela.centro },
-      })),
-    },
-    cluster: true,
-    clusterMaxZoom: 10,
-    clusterRadius: 44,
-  })
   mapa.addSource('centro', { type: 'geojson', data: centroGeoJson(lugar) })
   mapa.addSource('parcelas', { type: 'geojson', data: parcelasGeoJson(parcelas) })
   mapa.addLayer({
@@ -166,12 +149,12 @@ function montarCamadas(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, p
     id: 'focos-heatmap',
     type: 'heatmap',
     source: 'focos-calor',
-    maxzoom: 12,
+    maxzoom: 13,
     paint: {
       'heatmap-weight': 1,
-      'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 5, 1, 11, 2.4],
-      'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 5, 22, 11, 46],
-      'heatmap-opacity': ['interpolate', ['linear'], ['zoom'], 10, 0.72, 12, 0],
+      'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 5, 1.6, 11, 3],
+      'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 5, 34, 11, 64],
+      'heatmap-opacity': ['interpolate', ['linear'], ['zoom'], 10, 0.9, 13, 0],
       'heatmap-color': [
         'interpolate',
         ['linear'],
@@ -192,60 +175,9 @@ function montarCamadas(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, p
     },
   })
   mapa.addLayer({
-    id: 'parcelas-cluster',
-    type: 'circle',
-    source: 'parcelas-cluster',
-    filter: ['has', 'point_count'],
-    paint: {
-      'circle-color': '#18181b',
-      'circle-opacity': 0.88,
-      'circle-stroke-color': '#8ee08a',
-      'circle-stroke-width': 2,
-      'circle-radius': ['step', ['get', 'point_count'], 16, 10, 21, 50, 27, 200, 34],
-    },
-  })
-  mapa.addLayer({
-    id: 'parcelas-cluster-contagem',
-    type: 'symbol',
-    source: 'parcelas-cluster',
-    filter: ['has', 'point_count'],
-    layout: {
-      'text-field': ['get', 'point_count_abbreviated'],
-      'text-size': 12,
-      'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold'],
-    },
-    paint: { 'text-color': '#ffffff' },
-  })
-  mapa.addLayer({
-    id: 'focos-cluster',
-    type: 'circle',
-    source: 'focos',
-    filter: ['has', 'point_count'],
-    paint: {
-      'circle-color': ['step', ['get', 'point_count'], '#f59e0b', 10, '#f54900', 50, '#b91c1c'],
-      'circle-opacity': 0.92,
-      'circle-stroke-color': '#ffffff',
-      'circle-stroke-width': 2,
-      'circle-radius': ['step', ['get', 'point_count'], 17, 10, 23, 50, 30, 200, 38],
-    },
-  })
-  mapa.addLayer({
-    id: 'focos-cluster-contagem',
-    type: 'symbol',
-    source: 'focos',
-    filter: ['has', 'point_count'],
-    layout: {
-      'text-field': ['get', 'point_count_abbreviated'],
-      'text-size': 13,
-      'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold'],
-    },
-    paint: { 'text-color': '#ffffff' },
-  })
-  mapa.addLayer({
     id: 'focos-brilho',
     type: 'circle',
     source: 'focos',
-    filter: ['!', ['has', 'point_count']],
     paint: {
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 9, 10, 18],
       'circle-color': '#f54900',
@@ -257,7 +189,6 @@ function montarCamadas(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, p
     id: 'focos',
     type: 'circle',
     source: 'focos',
-    filter: ['!', ['has', 'point_count']],
     paint: {
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 3.5, 10, 7],
       'circle-color': '#f54900',
@@ -291,14 +222,6 @@ function atualizar(mapa: mapboxgl.Map, lugar: Lugar, queimadas: Queimadas, parce
   ;(mapa.getSource('focos-calor') as mapboxgl.GeoJSONSource | undefined)?.setData(
     focosGeoJson(queimadas),
   )
-  ;(mapa.getSource('parcelas-cluster') as mapboxgl.GeoJSONSource | undefined)?.setData({
-    type: 'FeatureCollection',
-    features: parcelas.map((parcela) => ({
-      type: 'Feature',
-      properties: { codigo: parcela.codigo, nome: parcela.nome },
-      geometry: { type: 'Point', coordinates: parcela.centro },
-    })),
-  })
   fonteCentro.setData(centroGeoJson(lugar))
   fonteParcelas?.setData(parcelasGeoJson(parcelas))
 }
@@ -487,31 +410,6 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
       })
     }, 400)
     mapa.on('remove', () => window.clearInterval(vigiaCarregamento))
-    for (const [camada, fonte] of [
-      ['focos-cluster', 'focos'],
-      ['parcelas-cluster', 'parcelas-cluster'],
-    ] as const) {
-      mapa.on('click', camada, (evento) => {
-        const recurso = evento.features?.[0]
-        const clusterId = recurso?.properties?.cluster_id
-        if (recurso?.geometry.type !== 'Point' || clusterId == null) return
-        const origem = mapa.getSource(fonte) as mapboxgl.GeoJSONSource
-        origem.getClusterExpansionZoom(Number(clusterId), (erro, zoom) => {
-          if (erro || zoom == null) return
-          mapa.easeTo({
-            center: (recurso.geometry as Point).coordinates as [number, number],
-            zoom,
-            duration: 700,
-          })
-        })
-      })
-      mapa.on('mouseenter', camada, () => {
-        mapa.getCanvas().style.cursor = 'pointer'
-      })
-      mapa.on('mouseleave', camada, () => {
-        mapa.getCanvas().style.cursor = ''
-      })
-    }
     mapa.on('click', 'focos', (evento) => {
       const foco = evento.features?.[0]
       if (!foco || foco.geometry.type !== 'Point') return
