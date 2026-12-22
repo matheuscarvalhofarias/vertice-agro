@@ -2740,3 +2740,31 @@
 .dark .queimadas-fonte {
   color: #aab2bd;
 }
+
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #18181b transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 14px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #18181b;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #09090b;
+  background-clip: padding-box;
+}

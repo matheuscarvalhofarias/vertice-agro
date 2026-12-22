@@ -295,7 +295,7 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
   }, [])
   const visivelEfetivo = visivel || desktop
   const [raioKm, setRaioKm] = useState<number>(100)
-  const [estilo, setEstilo] = useState<EstiloMapa>('escuro')
+  const [estilo, setEstilo] = useState<EstiloMapa>('satelite')
   const estado = useAsync(
     () => buscarQueimadas(lugar, raioKm),
     [lugar.latitude, lugar.longitude, raioKm],
@@ -444,7 +444,7 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
     }
   }, [visivelEfetivo, foco, parcelas, lugar, raioKm])
 
-  const estiloAplicadoRef = useRef<EstiloMapa>('escuro')
+  const estiloAplicadoRef = useRef<EstiloMapa>('satelite')
   useEffect(() => {
     const mapa = instanciaRef.current
     if (!mapa || estiloAplicadoRef.current === estilo) return
