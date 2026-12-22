@@ -561,7 +561,9 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
                 aria-controls="camadas-geoserver"
               >
                 Camadas{camadasAtivas.size > 0 ? ` · ${camadasAtivas.size} ativa${camadasAtivas.size > 1 ? 's' : ''}` : ''}
-                <span aria-hidden="true">⌄</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
               </button>
             )}
             <span className="mapa-toque-dica">Arraste para explorar · pinça para zoom</span>
@@ -576,7 +578,9 @@ export function ModuloQueimadas({ lugar, parcelas, destacada, foco, visivel = tr
                     aria-label="Minimizar menu de camadas"
                     title="Minimizar"
                   >
-                    –
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
                   </button>
                 </div>
                 <input
